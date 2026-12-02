@@ -281,7 +281,7 @@ function renderHome(){
   const name = ((user.user_metadata || {}).full_name || '').split(' ')[0];
   let h = '<h1>' + (name ? 'Hola, ' + esc(name) : 'Tu curso') + '</h1><p class="sub">Estudia a tu ritmo, en el orden que quieras. Tu avance se guarda en tu cuenta.</p>';
   if (WELCOME) h += '<div class="welcome">' + WELCOME + '</div>';
-  if (UPG && UPG.eligible) {
+  if (false && UPG && UPG.eligible) {   // live course paused: no upgrade offer
     const dl = UPG.deadline ? new Date(UPG.deadline).toLocaleDateString('es-US', { day:'numeric', month:'long' }) : '';
     h += '<div class="upg"><b>🎓 ¿Quieres clases con maestro?</b><p>Pásate al curso en vivo por Zoom pagando solo la diferencia: <b style="display:inline">$' + UPG.amount + '</b>' +
       (dl ? ' (hasta el ' + esc(dl) + ')' : '') + '. Incluye las 4 clases, 90 días de Premium y tus entrevistas en vivo completas hasta 16.</p>' +
@@ -679,7 +679,7 @@ async function hasAccess(){
   if (q.get('comprado')) WELCOME = '🎉 ¡Bienvenido al curso a tu ritmo! Ya tienes 60 días de Premium y 10 entrevistas en vivo. Empieza por la Semana 1.';
   if (q.get('pase')) WELCOME = '🎉 ¡Listo! Ya estás inscrito en el curso en vivo. Te enviaremos el enlace de Zoom por correo antes de la primera clase.';
   if (q.get('comprado') || q.get('pase')) history.replaceState(null, '', 'mi-curso.html');
-  if (!(await hasAccess())) { locked('Esta parte es para los alumnos del curso. Aquí estudias a tu ritmo todo lo del curso: tu N-400 con pronunciación, cívica en bloques de 3, lectura, escritura y simulacros. Puedes comprar el curso a tu ritmo por $59 o inscribirte al curso en vivo.'); return; }
+  if (!(await hasAccess())) { locked('Esta parte es para los alumnos del curso. Aquí estudias a tu ritmo todo lo del curso: tu N-400 con pronunciación, cívica en bloques de 3, lectura, escritura y simulacros. Puedes comprar el curso a tu ritmo por $59.'); return; }
   buildSections();
   await loadProgress();
   await loadCivics();

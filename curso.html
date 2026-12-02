@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curso en vivo por Zoom: Camino a la Ciudadanía | Immigration Interviews</title>
-<meta name="description" content="Curso en vivo por Zoom para aprender a contestar tu entrevista de ciudadanía en inglés, aunque hables poco inglés. 4 sábados, 100% práctica, Premium y 16 entrevistas en vivo incluidas.">
+<title>Curso a tu ritmo: tu entrevista de ciudadanía en 4 partes | Immigration Interviews</title>
+<meta name="description" content="Curso a tu ritmo para aprender a contestar tu entrevista de ciudadanía en inglés, aunque hables poco inglés: Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. $59, 60 días de Premium y 10 entrevistas en vivo.">
 <link rel="canonical" href="https://www.immigrationinterviews.com/curso.html">
 <link href="/favicon-96.png" rel="icon" sizes="96x96" type="image/png">
 <link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48">
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.immigrationinterviews.com/curso.html">
-<meta property="og:title" content="Curso en vivo: Camino a la Ciudadanía">
-<meta property="og:description" content="Aprende a contestar tu entrevista de ciudadanía en inglés, aunque hables poco inglés. 4 sábados por Zoom, 100% práctica.">
+<meta property="og:title" content="Curso a tu ritmo: tu entrevista de ciudadanía en 4 partes">
+<meta property="og:description" content="Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. Estudia desde tu celular, a tu ritmo. Pago único de $59.">
 <meta property="og:image" content="https://www.immigrationinterviews.com/immigrationinterviews_logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -121,6 +121,8 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
 @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr} .grid3,.grid4,.demo,.inc,.wait{grid-template-columns:1fr} }
 @media (min-width:600px) and (max-width:900px){ .grid4{grid-template-columns:1fr 1fr} }
 .bf-bar{background:#0b0b0f;color:#fff;text-align:center;padding:.6rem 1rem;font-size:.95rem;line-height:1.8}.bf-bar[hidden]{display:none}.bf-code{background:#facc15;color:#111;font-weight:900;letter-spacing:.05em;padding:.2rem .6rem;border-radius:.4rem;border:0;cursor:pointer;font-size:.95rem}
+.cta.buyc{background:#ea580c;box-shadow:0 10px 24px rgba(234,88,12,.4)}
+.cta.buyc:hover{background:#c2410c}
 </style>
 </head>
 <body>
@@ -129,25 +131,23 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
   <a class="navbtn" id="navBtn" href="/dashboard.html" onclick="return navEnter()">Entrar</a>
 </div></nav>
 
-<div class="bf-bar" data-bf hidden>💻 <b>Cyber Monday:</b> 15% en los dos cursos con el código <button class="bf-code" data-bf-copy title="Copiar">BLACKFRIDAY15</button> · vence hoy a las 12:00 de la medianoche</div>
 <header class="hero"><div class="wrap">
   <div>
-    <span class="badge">🎙️ Nuevo · Curso en vivo por Zoom</span>
+    <span class="badge">📱 Curso a tu ritmo · desde tu celular</span>
     <h1>Aprende a contestar tu entrevista de ciudadanía en inglés, aunque hables poco inglés</h1>
-    <p class="sub">4 sábados de práctica en vivo: escuchas al oficial, repites, contestas con tus propios datos y practicas hasta que te salga solo.</p>
+    <p class="sub">Dividimos la entrevista en sus 4 partes: Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. Practicas cada una a tu ritmo, con la voz del oficial.</p>
     <ul>
       <li>Cada pregunta del N-400 con su significado, la respuesta modelo y cómo se pronuncia</li>
-      <li>Cívica en bloques de 3, con trivia para que no se te olvide</li>
-      <li>Premium y 16 entrevistas en vivo con oficial de IA incluidas</li>
+      <li>Cívica en bloques de 3 con trivia, prueba de lectura y dictado</li>
+      <li>60 días de Premium y 10 entrevistas en vivo con oficial de IA incluidas</li>
     </ul>
   </div>
-  <div class="buy" id="buy">
-    <p class="lbl" id="buyLabel">Precio de fundador</p>
-    <div class="price"><b id="priceNow">$99</b><s id="priceOld">$147</s></div>
-    <p class="seats" id="seatsTxt">Solo 10 lugares a este precio</p>
-    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-    <div class="when"><b id="schedTxt">Sábados de 10:00 a. m. a 12:00 p. m. (hora del centro, Texas)</b><span id="datesTxt">12 dic, 19 dic, 9 ene y 16 ene</span></div>
-    <button class="cta" id="enrollBtn" type="button">Inscribirme ahora</button>
+  <div class="buy" id="selfBox">
+    <p class="lbl">Pago único</p>
+    <div class="price"><b>$59</b></div>
+    <p class="seats">Sin suscripción · 60 días de acceso</p>
+    <div class="when"><b>Estudias cuando quieras</b><span>Unos 15 minutos al día, y tu avance se guarda</span></div>
+    <button class="cta buyc" id="buyBtn" type="button" onclick="buySelf()">Empieza hoy por $59 →</button>
     <p class="fine">Pago único y seguro con Stripe. Necesitas una cuenta (se crea en un minuto).</p>
     <div class="msg" id="buyMsg" role="status"></div>
   </div>
@@ -159,17 +159,17 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
   <div class="grid3">
     <div class="card"><h3>Hablas poco inglés</h3><p>Todo se explica en español. Lo que dices en la entrevista lo practicas en inglés, frase por frase.</p></div>
     <div class="card"><h3>Ya mandaste tu N-400</h3><p>O estás por mandarlo, y quieres llegar a la entrevista sabiendo qué te van a preguntar y cómo contestar.</p></div>
-    <div class="card"><h3>Aprendes mejor con guía</h3><p>Un maestro en vivo y un grupo pequeño, para que todos hablen en cada clase.</p></div>
+    <div class="card"><h3>No tienes horario fijo</h3><p>Estudias cuando puedas, desde tu celular o tu computadora. Sin clases a una hora fija.</p></div>
   </div>
 </div></section>
 
 <section class="block alt"><div class="wrap">
-  <p class="eyebrow">Cómo practicamos cada pregunta</p>
+  <p class="eyebrow">Cómo practicas cada pregunta</p>
   <h2>Cuatro pasos, de repetir a contestar solo</h2>
   <div class="grid4 steps">
     <div class="card"><div class="num">1</div><h3>Escuchas</h3><p>La pregunta con la voz del oficial y su significado en español.</p></div>
-    <div class="card"><div class="num">2</div><h3>Repites</h3><p>Todos juntos, despacio, con la pronunciación correcta.</p></div>
-    <div class="card"><div class="num">3</div><h3>Contestas</h3><p>Cada uno con sus propios datos, usando la respuesta modelo.</p></div>
+    <div class="card"><div class="num">2</div><h3>Repites</h3><p>En voz alta, despacio si lo necesitas, con la pronunciación escrita.</p></div>
+    <div class="card"><div class="num">3</div><h3>Contestas</h3><p>Con tus propios datos, usando la respuesta modelo.</p></div>
     <div class="card"><div class="num">4</div><h3>Como el día real</h3><p>El oficial pregunta a velocidad normal y tú contestas sin ayuda.</p></div>
   </div>
   <div class="demo">
@@ -181,86 +181,43 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
 
 <section class="block"><div class="wrap">
   <p class="eyebrow">El programa</p>
-  <h2>4 sábados, 2 horas cada uno</h2>
-  <div class="grid4" id="weeks">
-    <div class="card"><p class="wk">Sábado 1</p><p class="date" data-d="0"></p><h3>Tu N-400, parte 1</h3><p>Saludo y juramento, tu nombre y cómo deletrearlo, dirección, familia y trabajo.</p></div>
-    <div class="card"><p class="wk">Sábado 2</p><p class="date" data-d="1"></p><h3>Tu N-400, parte 2</h3><p>Viajes, impuestos, las preguntas “Have you ever…?” y las definiciones.</p></div>
-    <div class="card"><p class="wk">Sábado 3</p><p class="date" data-d="2"></p><h3>Cívica</h3><p>Las preguntas de tu examen (100 o 128) en bloques de 3, con trivia.</p></div>
-    <div class="card"><p class="wk">Sábado 4</p><p class="date" data-d="3"></p><h3>Leer, escribir y simulacro</h3><p>La prueba de lectura y de escritura, y una entrevista completa en vivo.</p></div>
+  <h2>Tu entrevista, dividida en 4 partes</h2>
+  <div class="grid4">
+    <div class="card"><p class="wk">Parte 1</p><h3>Cívica</h3><p>Las preguntas de tu examen (100 o 128) en bloques de 3, con trivia para que no se te olviden.</p></div>
+    <div class="card"><p class="wk">Parte 2</p><h3>Definiciones</h3><p>Las palabras difíciles del N-400, explicadas en español, con la definición oficial y una versión corta.</p></div>
+    <div class="card"><p class="wk">Parte 3</p><h3>Lectura y escritura</h3><p>La prueba de lectura con pronunciación y el dictado, que se califica solo.</p></div>
+    <div class="card"><p class="wk">Parte 4</p><h3>Entrevista con oficiales de IA</h3><p>Todo tu N-400, simulacros completos y 10 entrevistas en vivo por voz.</p></div>
   </div>
-  <p class="lead">Entre clase y clase practicas en la plataforma unos 15 minutos al día.</p>
+  <p class="lead">Lo haces en el orden que quieras. Tu avance se guarda y sigues donde te quedaste.</p>
 </div></section>
 
 <section class="block alt"><div class="wrap">
   <p class="eyebrow">Qué incluye</p>
   <h2>Todo lo que necesitas para practicar</h2>
   <div class="inc">
-    <div><span class="ic">🎥</span><p><b>4 clases en vivo por Zoom</b><span>2 horas cada sábado, con un maestro y un grupo pequeño.</span></p></div>
-    <div><span class="ic">⭐</span><p><b>90 días de Premium</b><span>Desde que te inscribes: para practicar antes, durante y después del curso.</span></p></div>
-    <div><span class="ic">🎙️</span><p><b>16 entrevistas en vivo con oficial de IA</b><span>El doble de las que trae Premium, para practicar por voz entre clases.</span></p></div>
+    <div><span class="ic">📱</span><p><b>El curso completo en tu celular</b><span>Con la voz del oficial, la pronunciación escrita y las respuestas modelo.</span></p></div>
+    <div><span class="ic">⭐</span><p><b>60 días de Premium</b><span>Desde que compras, para practicar todo lo que necesites.</span></p></div>
+    <div><span class="ic">🎙️</span><p><b>10 entrevistas en vivo con oficial de IA</b><span>Practicas por voz, como el día de tu entrevista.</span></p></div>
     <div><span class="ic">🎮</span><p><b>El juego y la práctica diaria</b><span>Cívica con fotos, Repaso de hoy, definiciones y escritura.</span></p></div>
   </div>
-  <p class="lead" id="haveMsg">Si ya tienes Premium, no pierdes nada: se suman los días y las entrevistas que te queden.</p>
-  <div class="self" id="selfBox">
-    <div>
-      <p class="eyebrow" style="margin:0 0 6px">¿No puedes los sábados o prefieres algo más económico?</p>
-      <h3>Curso a tu ritmo</h3>
-      <p style="margin:0;color:var(--muted)">El mismo programa del curso, sin clases en vivo: estudias cuando quieras desde tu celular, con la voz del oficial.</p>
-      <ul>
-        <li>Tu N-400 con significado, respuesta modelo y pronunciación</li>
-        <li>Cívica en bloques de 3 con trivia, lectura, dictado y simulacros</li>
-        <li>60 días de Premium y 10 entrevistas en vivo con oficial de IA</li>
-        <li>¿Después quieres maestro? Te pasas al curso en vivo pagando solo la diferencia (dentro de 14 días, si hay lugar)</li>
-      </ul>
-    </div>
-    <div>
-      <div class="pr">$59<small>Pago único · sin suscripción</small></div>
-      <button class="btn2" type="button" onclick="buySelf()">Empieza hoy por $59 →</button>
-      <div class="msg" id="selfMsg"></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <p class="eyebrow">Horarios y reglas claras</p>
-  <h2>¿No puedes los sábados? Avísanos</h2>
-  <div class="wait">
-    <div>
-      <p class="lead" style="margin-top:0">Estamos pensando abrir un grupo de noche: <b id="nightTxt">una noche entre semana, de 7:30 a 9:00 p. m. (hora del centro)</b>. Déjanos tus datos y te avisamos primero si se abre.</p>
-      <ul class="rules">
-        <li>El grupo de noche se abre cuando se juntan al menos <b id="minTxt">5</b> personas en la lista.</li>
-        <li>Los grupos con alumnos inscritos se dan en las fechas publicadas, aunque sean pequeños.</li>
-        <li>Reembolso solo si lo pides antes de la primera clase. Las clases perdidas no se repiten ni se reembolsan. <a href="/refunds.html">Ver la política</a>.</li>
-        <li>Este curso te prepara para la entrevista. No es asesoría legal y nadie puede garantizar que apruebes.</li>
-      </ul>
-    </div>
-    <form class="wl" id="waitForm" autocomplete="on">
-      <label for="wName">Nombre</label><input id="wName" name="name" required maxlength="120">
-      <label for="wEmail">Correo</label><input id="wEmail" name="email" type="email" required maxlength="200">
-      <label for="wPhone">WhatsApp (opcional)</label><input id="wPhone" name="phone" type="tel" maxlength="40">
-      <label for="wSched">¿Qué horario te sirve?</label>
-      <select id="wSched" name="schedule"><option value="noche">Noche entre semana</option><option value="sabado">Sábado (siguiente grupo)</option></select>
-      <button class="btn2" type="submit" id="waitBtn">Avísame</button>
-      <div class="msg" id="waitMsg" role="status"></div>
-    </form>
-  </div>
+  <p class="lead">Si ya tienes Premium, no pierdes nada: se suman los días y las entrevistas que te queden.</p>
 </div></section>
 
 <section class="block alt"><div class="wrap">
   <p class="eyebrow">Preguntas frecuentes</p>
   <h2>Lo que más nos preguntan</h2>
-  <details><summary>¿Necesito saber inglés para tomar el curso?</summary><p>No. Las explicaciones son en español y practicamos el inglés que necesitas para la entrevista, frase por frase.</p></details>
-  <details><summary>¿Qué necesito para conectarme?</summary><p>Un celular o computadora con Zoom, internet y, si puedes, audífonos con micrófono. El enlace de Zoom te llega por correo antes de la primera clase.</p></details>
-  <details><summary>¿Y si falto a una clase?</summary><p>La clase no se repite ni se cambia de fecha, y no hay reembolso por clases perdidas. Puedes seguir practicando ese tema en la plataforma con tu Premium, y en la siguiente clase empezamos con un repaso.</p></details>
-  <details><summary>¿Puedo pedir que me devuelvan mi dinero?</summary><p>Sí, pero solo si lo pides antes de que empiece la primera clase. Lo procesamos cuando tu pago ya llegó a nuestro banco (unos 3 días hábiles después de pagar) y luego tu banco tarda de 5 a 10 días hábiles en mostrarlo. Si no llegas a la primera clase y no nos avisaste antes, o si ya empezó el curso, no hay reembolso.</p></details>
-  <details><summary>Ya tengo Premium, ¿me conviene?</summary><p>Sí. Al inscribirte se suman los días y las 16 entrevistas en vivo a lo que ya tienes, y además tienes las clases con maestro.</p></details>
+  <details><summary>¿Necesito saber inglés para tomar el curso?</summary><p>No. Las explicaciones son en español y practicas el inglés que necesitas para la entrevista, frase por frase.</p></details>
+  <details><summary>¿Cuándo y desde dónde estudio?</summary><p>Cuando quieras, durante 60 días, desde tu celular o tu computadora. Solo necesitas internet y, si puedes, audífonos con micrófono para las entrevistas en vivo.</p></details>
+  <details><summary>¿Qué pasa cuando terminan los 60 días?</summary><p>Tu avance queda guardado. Si necesitas más tiempo, renuevas Premium desde la plataforma y sigues donde te quedaste.</p></details>
+  <details><summary>¿Puedo pedir que me devuelvan mi dinero?</summary><p>Sí, si lo pides dentro de los 7 días siguientes a tu primera compra. <a href="/refunds.html">Ver la política de reembolsos</a>.</p></details>
+  <details><summary>Ya tengo Premium, ¿me conviene?</summary><p>Sí. Se suman los 60 días y las 10 entrevistas en vivo a lo que ya tienes, y además tienes el curso completo.</p></details>
   <details><summary>¿Me garantizan que voy a pasar la entrevista?</summary><p>Nadie puede garantizarlo. Te preparamos para que entiendas al oficial y contestes con seguridad y con la verdad. Si tu caso tiene algo especial, como un arresto, consulta con un abogado o representante acreditado.</p></details>
 </div></section>
 
 <section class="final"><div class="wrap">
   <h2>Empieza a soltar el inglés de tu entrevista</h2>
-  <p id="finalTxt">Quedan pocos lugares de fundador.</p>
-  <button class="cta" type="button" onclick="enroll()">Inscribirme ahora</button>
+  <p>Pago único de $59. Sin suscripción.</p>
+  <button class="cta buyc" type="button" onclick="buySelf()">Empieza hoy por $59 →</button>
 </div></section>
 
 <footer><div class="wrap">© Immigration Interviews · <a href="/terms.html">Términos</a> · <a href="/refunds.html">Reembolsos</a> · <a href="/privacy.html">Privacidad</a></div></footer>
@@ -287,55 +244,20 @@ const SUPABASE_URL = 'https://vugvnqapdxyewxyfaayl.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_vFFY4GL2f8PIGrArW05ncg_PVkcgV4M';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
-let INFO = null, session = null, enrolled = false, mode = 'signup';
-
-const MONTHS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-function fmtDate(iso){ const [y,m,d] = iso.split('-').map(Number); return d + ' ' + MONTHS[m-1]; }
-function fmtLong(iso){ const [y,m,d] = iso.split('-').map(Number); return 'sábado ' + d + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]; }
+let session = null, owned = false, mode = 'signup';
 function show(el, cls, text){ el.className = 'msg ' + cls; el.textContent = text; }
 
+// Buyers of the self-paced course see a shortcut to their course instead of the buy button.
 function paint(){
-  if (!INFO) return;
-  const founder = INFO.founderLeft > 0;
-  $('priceNow').textContent = '$' + INFO.price;
-  $('priceOld').textContent = founder ? '$' + INFO.regularPrice : '';
-  $('buyLabel').textContent = founder ? 'Precio de fundador' : 'Precio del curso';
-  $('schedTxt').textContent = INFO.schedule;
-  $('datesTxt').textContent = INFO.dates.map(fmtDate).join(', ').replace(/, ([^,]*)$/, ' y $1');
-  document.querySelectorAll('#weeks .date').forEach(el => { const d = INFO.dates[+el.dataset.d]; el.textContent = d ? fmtLong(d) : ''; });
-  $('nightTxt').textContent = INFO.nightGroup.charAt(0).toLowerCase() + INFO.nightGroup.slice(1);
-  $('minTxt').textContent = INFO.minSeats;
-  let seats;
-  if (INFO.closed) seats = 'Las inscripciones de este grupo ya cerraron.';
-  else if (INFO.full) seats = 'Este grupo ya está lleno.';
-  else if (!INFO.countKnown) seats = 'Solo ' + INFO.founderLeft + ' lugares a precio de fundador';
-  else if (founder) seats = INFO.founderLeft === 1 ? '¡Queda 1 lugar a precio de fundador!' : 'Quedan ' + INFO.founderLeft + ' de 10 lugares a precio de fundador';
-  else seats = INFO.seatsLeft === 1 ? 'Queda 1 lugar' : 'Quedan ' + INFO.seatsLeft + ' lugares';
-  $('seatsTxt').textContent = seats;
-  const filled = founder ? (10 - INFO.founderLeft) / 10 : 1;
-  $('meter').style.width = Math.round(Math.max(.06, filled) * 100) + '%';
-  $('finalTxt').textContent = INFO.closed || INFO.full ? 'Déjanos tus datos y te avisamos del próximo grupo.' : seats + '. Las inscripciones cierran el ' + fmtLong(INFO.enrollmentCloses).replace('sábado ','') + '.';
-  const btns = [$('enrollBtn'), document.querySelector('.final .cta')];
-  btns.forEach(b => {
-    if (enrolled) { b.disabled = true; b.textContent = '✓ Ya estás inscrito'; }
-    else if (!INFO.open) { b.disabled = false; b.textContent = 'Avísame del próximo grupo'; }
-    else { b.disabled = false; b.textContent = 'Reservar mi lugar por $' + INFO.price + ' →'; }
-  });
+  document.querySelectorAll('.buyc').forEach(b => { b.textContent = owned ? 'Ir a mi curso →' : 'Empieza hoy por $59 →'; });
 }
-
-async function loadInfo(){
-  try { const r = await fetch('/api/course', {cache:'no-store'}); if (r.ok) INFO = await r.json(); } catch(e) {}
-  if (!INFO) INFO = { schedule:$('schedTxt').textContent, dates:['2026-12-12','2026-12-19','2027-01-09','2027-01-16'], enrollmentCloses:'2026-12-10', minSeats:5, founderPrice:99, regularPrice:147, liveInterviews:16, nightGroup:'Una noche entre semana, de 7:30 a 9:00 p. m. (hora del centro)', countKnown:false, founderLeft:10, seatsLeft:13, price:99, open:true, full:false, closed:false };
-  paint();
-}
-
 async function checkSession(){
   try { const { data } = await sb.auth.getSession(); session = data.session; } catch(e) { session = null; }
   if (session) {
     $('navBtn').textContent = 'Ir al Hub';
     try {
-      const { data } = await sb.from('course_enrollments').select('id').eq('user_id', session.user.id).eq('cohort', INFO ? INFO.cohort : '').limit(1);
-      enrolled = !!(data && data.length);
+      const { data } = await sb.from('course_enrollments').select('id').eq('user_id', session.user.id).eq('cohort', 'self').limit(1);
+      owned = !!(data && data.length);
     } catch(e) {}
   }
   paint();
@@ -344,23 +266,15 @@ async function checkSession(){
 async function goCheckout(userId, email, msgEl){
   show(msgEl, 'ok', 'Te llevamos al pago…');
   try {
-    const r = await fetch('/api/checkout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId, email, plan: buyPlan }) });
+    const r = await fetch('/api/checkout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId, email, plan: 'self' }) });
     const d = await r.json();
     if (d && d.url) { window.location.href = d.url; return; }
     show(msgEl, 'err', (d && d.error) || 'No se pudo abrir el pago. Inténtalo de nuevo.');
   } catch(e) { show(msgEl, 'err', 'No se pudo abrir el pago. Revisa tu conexión e inténtalo de nuevo.'); }
 }
 
-let buyPlan = 'course';   // 'course' = live course; 'self' = curso a tu ritmo
 function buySelf(){
-  buyPlan = 'self';
-  if (session) { goCheckout(session.user.id, session.user.email, $('selfMsg')); return; }
-  intent = 'buy'; setMode('signup'); $('authTitle').textContent = 'Crea tu cuenta para comprar'; $('authModal').classList.add('on'); setTimeout(() => $('aName').focus(), 50);
-}
-function enroll(){
-  buyPlan = 'course';
-  if (enrolled) return;
-  if (INFO && !INFO.open) { $('wSched').value = 'sabado'; $('waitForm').scrollIntoView({behavior:'smooth', block:'center'}); $('wName').focus({preventScroll:true}); return; }
+  if (owned) { location.href = '/mi-curso.html'; return; }
   if (session) { window.scrollTo({top:0, behavior:'smooth'}); goCheckout(session.user.id, session.user.email, $('buyMsg')); return; }
   intent = 'buy'; setMode('signup'); $('authModal').classList.add('on'); setTimeout(() => $('aName').focus(), 50);
 }
@@ -375,7 +289,7 @@ function setMode(m){
   mode = m;
   const su = m === 'signup';
   const only = intent === 'login';
-  $('authTitle').textContent = su ? (only ? 'Crea tu cuenta' : 'Crea tu cuenta para inscribirte') : (only ? 'Inicia sesión' : 'Inicia sesión para inscribirte');
+  $('authTitle').textContent = su ? (only ? 'Crea tu cuenta' : 'Crea tu cuenta para comprar') : (only ? 'Inicia sesión' : 'Inicia sesión para comprar');
   $('aName').style.display = su ? '' : 'none';
   $('aPass').setAttribute('autocomplete', su ? 'new-password' : 'current-password');
   $('authBtn').textContent = su ? (only ? 'Crear cuenta' : 'Crear cuenta y continuar') : (only ? 'Entrar' : 'Entrar y continuar');
@@ -407,31 +321,12 @@ $('authForm').addEventListener('submit', async e => {
 });
 $('authModal').addEventListener('click', e => { if (e.target.id === 'authModal') closeAuth(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
-$('enrollBtn').addEventListener('click', enroll);
-
-$('waitForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = $('waitBtn'), msg = $('waitMsg');
-  btn.disabled = true;
-  try {
-    const r = await fetch('/api/course', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ action:'waitlist', name:$('wName').value, email:$('wEmail').value, phone:$('wPhone').value, schedule:$('wSched').value }) });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok) { show(msg, 'ok', '¡Listo! Te avisamos primero cuando se abra ese horario.'); $('waitForm').reset(); }
-    else show(msg, 'err', d.error || 'No se pudo guardar. Inténtalo de nuevo.');
-  } catch(err) { show(msg, 'err', 'No se pudo guardar. Revisa tu conexión.'); }
-  btn.disabled = false;
-});
-
 (async function init(){
   const q = new URLSearchParams(location.search);
-  await loadInfo();
   await checkSession();
-  if (q.get('inscrito')) { enrolled = true; paint(); show($('buyMsg'), 'ok', '¡Bienvenido al curso! Tu Premium y tus 16 entrevistas se activan en unos segundos. Te enviaremos el enlace de Zoom por correo antes de la primera clase.'); }
-  else if (q.get('cancelado')) show($('buyMsg'), 'err', 'El pago no se completó. Puedes intentarlo de nuevo cuando quieras.');
+  if (q.get('cancelado')) show($('buyMsg'), 'err', 'El pago no se completó. Puedes intentarlo de nuevo cuando quieras.');
 })();
 </script>
 <script src="/pw-eye.js" defer></script>
-<script src="/bf.js" defer></script>
 </body>
 </html>

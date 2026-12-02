@@ -200,7 +200,6 @@
             <div class="cb-main"><span class="cb-ic">📱</span><div><p class="cb-tag" id="cbTag">NUEVO · CURSO A TU RITMO · $59</p><h3 id="cbTitle">Tu entrevista dividida en 4 partes, para practicar mejor</h3><p id="cbSub">Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. Estudia cada parte en tu celular, a tu ritmo. 60 días de Premium y 10 entrevistas en vivo incluidas.</p></div></div>
             <span class="cb-btn" id="cbBtn">Empieza hoy por $59 →</span>
         </a>
-        <a class="course-live-link" id="courseLiveLink" href="curso.html" hidden>🎙️ ¿Prefieres clases en vivo con maestro? <b>Reserva tu lugar en el curso por Zoom</b><span id="cllSeats"></span> →</a>
 
         <div class="stats-grid">
             <div class="stat-card"><div class="icon">🎤</div><div class="value" id="statSessions">0</div><div class="label">Practice sessions</div></div>
@@ -623,7 +622,6 @@
     let i = null;
     try { const r = await fetch('/api/course', {cache:'no-store'}); i = r.ok ? await r.json() : null; } catch (e) {}
     const card = document.getElementById('courseBanner');
-    const live = document.getElementById('courseLiveLink');
     let enrolled = false, selfPaced = false;
     try {
       const { data: { session } } = await supabaseClient.auth.getSession();
@@ -649,9 +647,6 @@
       document.getElementById('cbSub').textContent = 'Las 4 partes de tu entrevista: Cívica, Definiciones, Escritura y Entrevista con oficiales de IA, con tu avance guardado.';
       document.getElementById('cbBtn').textContent = 'Ir a mi curso →';
       card.href = 'mi-curso.html';
-    } else if (i && i.open) {
-      if (i.countKnown) document.getElementById('cllSeats').textContent = ' · ' + (i.founderLeft > 0 ? 'quedan ' + i.founderLeft + ' lugares de fundador a $' + i.founderPrice : 'quedan ' + i.seatsLeft + ' lugares') + (first ? ', empieza el ' + first : '');
-      live.hidden = false;
     }
     card.hidden = false;
   } catch (e) {}
