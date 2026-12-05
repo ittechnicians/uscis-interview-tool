@@ -979,9 +979,9 @@
                     if (user) {
                         const n = conversationHistory.filter(m => m.role === 'user').length;
                         await supabaseClient.from('practice_sessions').insert({
-                            user_id: user.id, mode: 'live_interview', questions: n,
+                            duration_minutes: Math.min(180, Math.max(1, Math.round((Date.now() - (window.__sessStart || performance.timeOrigin)) / 60000))), user_id: user.id, mode: 'live_interview', questions: n,
                             correct: null, score: data.report.score
-                        });
+                        }); window.__sessStart = Date.now();
                     }
                 } catch(e) { console.log('stats skip:', e); }
 
