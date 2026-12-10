@@ -5,7 +5,50 @@
 // The OpenAI key is read from the server environment (OPENAI_API_KEY in Vercel).
 // It is NEVER sent to the browser.
 
-const MODEL = 'gpt-4.1-mini';
+// The text model is chosen in api/_openai.js (gpt-6-luna, with gpt-4.1-mini as a fallback until it shuts down).
+const { chat } = require('./_openai.js');
+
+// HOW THE SCORE WORKS (it is counted, not guessed):
+// the model only marks each part of the transcript (each civics answer right/wrong, reading and writing pass/fail,
+// how many N-400 questions were answered clearly, each definition right/wrong). The code below turns those counts
+// into the score, with fixed weights, so the same interview always gets the same score.
+const WEIGHTS = { civics: 35, n400: 35, reading: 10, writing: 10, definitions: 10 };
+const LABELS = {
+  civics: { en: 'Civics', es: 'Cívica' }, n400: { en: 'N-400 in English', es: 'N-400 en inglés' },
+  reading: { en: 'Reading', es: 'Lectura' }, writing: { en: 'Writing', es: 'Escritura' }, definitions: { en: 'Definitions', es: 'Definiciones' }
+};
+function int(v) { const n = Math.round(Number(v)); return isFinite(n) && n > 0 ? n : 0; }
+
+function scoreFrom(p, civicsServer, lang) {
+  const parts = [];
+  // Civics: the live officer's answers graded by our server win over the model's reading of the transcript.
+  let civ = Array.isArray(p.civics) ? p.civics.filter(x => x && typeof x.correct === 'boolean') : [];
+  const fromServer = Array.isArray(civicsServer) ? civicsServer.filter(x => x && typeof x.correct === 'boolean') : [];
+  if (fromServer.length) {
+    const byN = {}; fromServer.forEach(x => { byN[String(x.n)] = x; });   // the last grade of each question
+    civ = Object.keys(byN).map(k => byN[k]);
+  }
+  if (civ.length) {
+    const ok = civ.filter(x => x.correct).length, asked = civ.length;
+    const pass = ok >= 6 ? true : (asked - ok > 4 ? false : null);   // USCIS: 6 right out of up to 10
+    parts.push({ key: 'civics', pct: ok / asked, value: ok + '/' + asked, pass });
+  }
+  const n4 = p.n400 || {};
+  const asked4 = int(n4.asked), clear4 = Math.min(int(n4.clear), asked4);
+  if (asked4) parts.push({ key: 'n400', pct: clear4 / asked4, value: clear4 + '/' + asked4, pass: clear4 / asked4 >= 0.8 });
+  ['reading', 'writing'].forEach(k => {
+    if (p[k] === 'pass' || p[k] === 'fail') parts.push({ key: k, pct: p[k] === 'pass' ? 1 : 0, value: p[k] === 'pass' ? (lang === 'es' ? 'Aprobó' : 'Passed') : (lang === 'es' ? 'No aprobó' : 'Not passed'), pass: p[k] === 'pass' });
+  });
+  const defs = Array.isArray(p.definitions) ? p.definitions.filter(x => x && typeof x.correct === 'boolean') : [];
+  if (defs.length) { const ok = defs.filter(x => x.correct).length; parts.push({ key: 'definitions', pct: ok / defs.length, value: ok + '/' + defs.length, pass: ok === defs.length }); }
+
+  const wsum = parts.reduce((a, x) => a + WEIGHTS[x.key], 0);
+  const score = wsum ? Math.round(100 * parts.reduce((a, x) => a + WEIGHTS[x.key] * x.pct, 0) / wsum) : 0;
+  const failed = parts.some(x => (x.key === 'civics' || x.key === 'reading' || x.key === 'writing') && x.pass === false);
+  const verdict = !parts.length ? 'practice' : (score >= 85 && !failed) ? 'ready' : (score < 60 || failed) ? 'practice' : 'almost';
+  const sections = parts.map(x => ({ key: x.key, label: LABELS[x.key][lang], value: x.value, pass: x.pass }));
+  return { score, verdict, sections };
+}
 
 // Cap how much transcript we send — keeps cost bounded on very long interviews.
 const MAX_TRANSCRIPT_MESSAGES = 80;
@@ -70,52 +113,40 @@ module.exports = async function handler(req, res) {
 
     const systemPrompt = `You are an experienced USCIS naturalization interview coach reviewing a transcript of ${modeContext}.
 
-Grade the applicant's performance based ONLY on what is in the transcript below. Be fair, encouraging, and specific — reference actual answers they gave.
+Your job is to MARK what happened, accurately and strictly, based ONLY on the transcript. Do not give an overall score.
 
-Return STRICT JSON ONLY (no markdown, no code fences, no commentary) with exactly this shape:
+Return STRICT JSON ONLY (no markdown, no commentary) with exactly this shape:
 {
-  "verdict": "ready" | "almost" | "practice",
-  "score": <integer 0-100>,
-  "strengths": [<up to 3 short strings, things the applicant did well>],
-  "improvements": [<up to 3 short strings, specific things to focus on before the real interview>],
+  "civics": [ { "question": "<civics question asked>", "answer": "<what the applicant said>", "correct": true | false } ],
+  "reading": "pass" | "fail" | "not_tested",
+  "writing": "pass" | "fail" | "not_tested",
+  "n400": { "asked": <number of N-400 / personal-information questions the officer asked>, "clear": <how many of those the applicant answered clearly, in understandable English, actually answering what was asked> },
+  "definitions": [ { "term": "<word the officer asked to define>", "correct": true | false } ],
+  "strengths": [<up to 3 short strings>],
+  "improvements": [<up to 3 short strings>],
   "note": "<one short encouraging sentence>"
 }
 
-Guidance:
-- "ready" (score roughly 85-100): answered clearly, confidently, and accurately with few or no mistakes.
-- "almost" (score roughly 60-84): mostly solid but with a few notable gaps or mistakes.
-- "practice" (score roughly 0-59): significant gaps, needs meaningfully more practice.
-- Base the score on accuracy, completeness, and clarity of the applicant's actual answers in the transcript.
-- Keep each strength/improvement short (under ~15 words), concrete, and specific to what happened in the transcript — not generic advice.
+Rules:
+- civics: one entry per civics question the applicant answered. "correct" is true ONLY if the answer matches an official USCIS accepted answer for THAT question. An answer that belongs to a different question is wrong (e.g. "the Constitution" for "Name one branch or part of the government"). Use [] if there was no civics test.
+- reading / writing: "pass" if they read (or wrote) at least one of the sentences correctly, "fail" if they were tested and did not, "not_tested" otherwise.
+- n400: count only questions about the applicant and their application (name, address, travel, work, family, "Have you ever…", oath questions). Answers like "I don't understand", silence, or an answer to a different question are NOT clear. Use 0 and 0 if there were none.
+- definitions: only if the officer asked the applicant to explain words; otherwise [].
+- strengths / improvements: short (under ~15 words), concrete, about what actually happened — e.g. which civics questions to study.
 - ${languageInstruction}
-- Output ONLY the JSON object, nothing else.`;
+- Output ONLY the JSON object.`;
 
-    const openaiRes = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: 'TRANSCRIPT:\n' + transcript }
-        ],
-        temperature: 0.4,
-        max_tokens: 500,
-        response_format: { type: 'json_object' }
-      })
+    const out = await chat({
+      json: true, temperature: 0, maxTokens: 1200,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: 'TRANSCRIPT:\n' + transcript }
+      ]
     });
-
-    if (!openaiRes.ok) {
-      const errText = await openaiRes.text();
-      console.error('OpenAI error (report):', errText);
+    if (!out.ok) {
       return res.status(502).json({ error: 'The report service had a problem. Please try again.' });
     }
-
-    const data = await openaiRes.json();
-    const raw = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '{}';
+    const raw = out.text || '{}';
 
     let parsed;
     try {
@@ -125,14 +156,15 @@ Guidance:
       return res.status(502).json({ error: 'Could not generate the report. Please try again.' });
     }
 
-    const verdict = ['ready', 'almost', 'practice'].includes(parsed.verdict) ? parsed.verdict : 'almost';
-    const score = Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0)));
+    const counted = scoreFrom(parsed, mode === 'live' ? body.civicsResults : null, lang);
+    const verdict = counted.verdict;
+    const score = counted.score;
     const strengths = Array.isArray(parsed.strengths) ? parsed.strengths.slice(0, 3).map(String) : [];
     const improvements = Array.isArray(parsed.improvements) ? parsed.improvements.slice(0, 3).map(String) : [];
     const note = typeof parsed.note === 'string' ? parsed.note.slice(0, 300) : '';
 
     return res.status(200).json({
-      report: { verdict, score, strengths, improvements, note }
+      report: { verdict, score, sections: counted.sections, strengths, improvements, note }
     });
   } catch (err) {
     console.error('report.js error:', err);

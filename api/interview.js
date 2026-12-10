@@ -3,9 +3,8 @@
 // The OpenAI key is read from the server environment (OPENAI_API_KEY in Vercel).
 // It is NEVER sent to the browser.
 
-// If this model name ever errors with "model not found",
-// swap it for 'gpt-4o-mini' or 'gpt-5.4-mini'.
-const MODEL = 'gpt-4.1-mini';
+// The text model is chosen in api/_openai.js (gpt-6-luna, with gpt-4.1-mini as a fallback until it shuts down).
+const { chat } = require('./_openai.js');
 
 // Hard safety cap so a single interview can never loop forever (protects cost).
 // A full mock (oath + N-400 + up to 20 civics + English + closing) fits well under this.
@@ -83,30 +82,11 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const openaiRes = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: messages,
-        temperature: 0.7,
-        max_tokens: 220
-      })
-    });
-
-    if (!openaiRes.ok) {
-      const errText = await openaiRes.text();
-      console.error('OpenAI error:', errText);
+    const out = await chat({ messages: messages, temperature: 0.7, maxTokens: 220 });
+    if (!out.ok) {
       return res.status(502).json({ error: 'The interviewer service had a problem. Please try again.' });
     }
-
-    const data = await openaiRes.json();
-    const raw = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content)
-      ? data.choices[0].message.content.trim()
-      : "Let's continue. Please tell me a little about yourself.";
+    const raw = out.text || "Let's continue. Please tell me a little about yourself.";
 
     // Three versions of the officer's message:
     //  - historyContent: kept for the next request (keeps [[OFFTRACK]] + dictation so the officer remembers)

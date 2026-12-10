@@ -314,6 +314,28 @@
         let userRepliedAfterClosing = false;
         let firstResponseHandled = false;
         let offTopicStrikes = 0;
+        // Civics answers are graded by our server (tool check_civics_answer), never by the voice model alone.
+        let civicsResults = [];          // [{ n, question, answer, correct }] — also sent to the report
+        let responseActive = false;      // a response is being generated: wait before asking for the next one
+        let afterResponse = [];          // things to send as soon as the current response finishes
+        function whenIdle(fn) { if (responseActive) afterResponse.push(fn); else fn(); }
+        async function gradeCivicsCall(item) {
+            let args = {};
+            try { args = JSON.parse(item.arguments || '{}'); } catch (e) {}
+            let result = { correct: null, accepted: '', reason: 'checker unavailable' };
+            try {
+                const r = await fetch('/api/realtime-session', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'grade', civicsVersion: civicsVersion, state: selectedState, n: args.question_number, answer: args.applicant_answer }) });
+                if (r.ok) result = await r.json();
+            } catch (e) {}
+            civicsResults.push({ n: args.question_number, question: result.question || '', answer: String(args.applicant_answer || ''), correct: result.correct });
+            whenIdle(function () {
+                if (!dataChannel || dataChannel.readyState !== 'open') return;
+                dataChannel.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: item.call_id,
+                    output: JSON.stringify({ correct: result.correct, accepted: result.accepted, question: result.question }) } }));
+                dataChannel.send(JSON.stringify({ type: 'response.create' }));
+            });
+        }
         let strike3WarningSent = false;
         // A real full mock interview (oath + all N-400 sections + civics + English)
         // routinely runs 40-60+ user turns just from normal completion — this is a
@@ -701,6 +723,10 @@
                 if (item.type === 'function_call' && item.name === 'end_interview') {
                     officerRequestedEnd = true;
                 }
+                // The officer wants to know if a civics answer is correct: ask our server, then hand back the result.
+                if (item.type === 'function_call' && item.name === 'check_civics_answer') {
+                    gradeCivicsCall(item);
+                }
                 // The applicant went off-topic / asked a personal question — count it.
                 if (item.type === 'function_call' && item.name === 'off_topic_strike') {
                     offTopicStrikes++;
@@ -735,6 +761,12 @@
                 }
             }
 
+            if (type === 'response.created') responseActive = true;
+            if (type === 'response.done') {
+                responseActive = false;
+                const q = afterResponse; afterResponse = [];
+                q.forEach(function (fn) { try { fn(); } catch (e) {} });
+            }
             if (type === 'response.audio.started' || type === 'response.created') {
                 setOfficerSpeaking(true);
             }
@@ -968,7 +1000,7 @@
                 const res = await fetch('/api/report', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ history: conversationHistory, lang: lang, mode: 'live' })
+                    body: JSON.stringify({ history: conversationHistory, lang: lang, mode: 'live', civicsResults: civicsResults })
                 });
                 const data = await res.json();
                 if (!res.ok || !data.report) throw new Error('report failed');
@@ -1002,11 +1034,21 @@
             generateReport(targetLang);
         }
 
+        // Section-by-section results (counted, like the real USCIS test): e.g. "✅ Civics 7/10".
+        function sectionsHtml(r) {
+            if (!r.sections || !r.sections.length) return '';
+            return '<div style="margin:0.6rem 0 0.4rem;border:1px solid #e2e8f0;border-radius:0.7rem;overflow:hidden;">' + r.sections.map(function (s) {
+                const ic = s.pass === true ? '✅' : s.pass === false ? '❌' : '⏳';
+                return '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.8rem;border-top:1px solid #f1f5f9;font-size:0.95rem;color:#0f172a;">' +
+                    '<span>' + ic + ' ' + escapeHtml(s.label) + '</span><b>' + escapeHtml(s.value) + '</b></div>';
+            }).join('') + '</div>';
+        }
         function renderReport(r, L, lang) {
             const v = L.verdicts[r.verdict] || L.verdicts.almost;
             let html = '<div style="font-size:2.5rem;text-align:center;">' + v[0] + '</div>' +
                 '<div style="font-size:1.35rem;font-weight:800;text-align:center;margin:0.25rem 0 0.1rem;color:#0f172a;">' + escapeHtml(v[1]) + '</div>' +
                 '<div style="font-size:2.2rem;font-weight:800;color:#1e40af;text-align:center;margin-bottom:0.5rem;">' + r.score + '%</div>';
+            html += sectionsHtml(r);
             if (r.strengths && r.strengths.length) {
                 html += '<div style="font-weight:800;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;color:#64748b;margin:0.9rem 0 0.3rem;">' + escapeHtml(L.strengths) + '</div><ul style="margin:0;padding-left:1.2rem;color:#334155;font-size:0.95rem;">' +
                     r.strengths.map(x => '<li style="margin-bottom:0.35rem;">' + escapeHtml(x) + '</li>').join('') + '</ul>';

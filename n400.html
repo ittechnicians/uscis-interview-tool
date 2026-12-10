@@ -675,11 +675,21 @@
             const targetLang = currentLang === 'es' ? 'en' : 'es';
             generateReport(targetLang);
         }
+        // Section-by-section results (counted, like the real USCIS test): e.g. "✅ Civics 7/10".
+        function sectionsHtml(r) {
+            if (!r.sections || !r.sections.length) return '';
+            return '<div style="margin:0.6rem 0 0.4rem;border:1px solid #e2e8f0;border-radius:0.7rem;overflow:hidden;">' + r.sections.map(function (s) {
+                const ic = s.pass === true ? '✅' : s.pass === false ? '❌' : '⏳';
+                return '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.8rem;border-top:1px solid #f1f5f9;font-size:0.95rem;color:#0f172a;">' +
+                    '<span>' + ic + ' ' + escapeHtml(s.label) + '</span><b>' + escapeHtml(s.value) + '</b></div>';
+            }).join('') + '</div>';
+        }
         function renderReport(r, L, lang) {
             const v = L.verdicts[r.verdict] || L.verdicts.almost;
             let html = '<div class="report-emoji">' + v[0] + '</div>' +
                 '<div class="report-title">' + escapeHtml(v[1]) + '</div>' +
                 '<div class="report-score">' + r.score + '%</div>';
+            html += sectionsHtml(r);
             if (r.strengths && r.strengths.length) {
                 html += '<div class="report-sec">' + escapeHtml(L.strengths) + '</div><ul>' +
                     r.strengths.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>';
