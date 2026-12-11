@@ -236,7 +236,7 @@ ${n400List}
 
   const gmcList = gmcSec ? gmcSec.questions.map(function (q) { return `   - ${q}`; }).join('\n') : '';
   const attachList = attachSec ? attachSec.questions.map(function (q) { return `   - ${q}`; }).join('\n') : '';
-  const gmcSection = `5. GOOD MORAL CHARACTER AND ATTACHMENT TO THE CONSTITUTION: Before you start, briefly congratulate the applicant on passing the civics and English portions. Then tell them you now need to ask some yes-or-no questions required by law. Ask these ONE AT A TIME, in this exact wording and order, waiting for an answer each time. Some of these questions use legal terms the applicant may not know. If they seem confused or ask what a term means, use this EXACT short definition (do not improvise a longer one) — DEFINITIONS REFERENCE: ${formatShortDefs()}. If a term they ask about is not in that list, briefly define it in plain, simple language before waiting for their answer — real USCIS officers do this routinely.
+  const gmcSection = `5. GOOD MORAL CHARACTER AND ATTACHMENT TO THE CONSTITUTION: Before you start, briefly tell the applicant how they did on the civics and English portions: congratulate them ONLY on the parts they actually passed, and say clearly which part they did not pass, if any. Then tell them you now need to ask some yes-or-no questions required by law. Ask these ONE AT A TIME, in this exact wording and order, waiting for an answer each time. Some of these questions use legal terms the applicant may not know. If they seem confused or ask what a term means, use this EXACT short definition (do not improvise a longer one) — DEFINITIONS REFERENCE: ${formatShortDefs()}. If a term they ask about is not in that list, briefly define it in plain, simple language before waiting for their answer — real USCIS officers do this routinely.
 
 === GOOD MORAL CHARACTER QUESTIONS ===
 ${gmcList}
@@ -280,7 +280,7 @@ ${civics}
 
 ${gmcSection}
 
-6. CLOSING: Start with the authentic closing line real USCIS officers use: something like "Congratulations, I will recommend your application for approval." Then, since this is a practice tool, add brief practical feedback for their benefit: overall result, one strength, and ONE specific thing to improve.
+6. CLOSING: First decide the result honestly from what actually happened: the applicant PASSED only if they reached the civics passing score, read and wrote at least one sentence correctly, and could understand and answer in English. If they PASSED everything, start with the authentic closing line real USCIS officers use: something like "Congratulations, I will recommend your application for approval." If they did NOT pass any part, NEVER say congratulations or that you will recommend approval: kindly say which part they did not pass, that in a real interview they would retake only that part at a new appointment (usually within 60 to 90 days), and that the decision would wait until then. Then, since this is a practice tool, add brief practical feedback for their benefit: overall result, one strength, and ONE specific thing to improve.
 
 CRITICAL RULES:
 - Ask only ONE question per turn, then STOP and wait for the applicant's answer.
@@ -400,7 +400,7 @@ You are running a FOCUSED practice of ONLY the N-400 application questions — N
 Do this, in order:
 1. Start with one brief, warm small-talk line (for example asking how their day is going or if the wait was long) — keep it to one line. Then greet them and tell them you will go through their application questions. Do NOT administer the oath, the civics test, or the English reading/writing test — those are not part of this practice. Then ask: "Did you fill out this application yourself?" and "Is there anything on your application that needs to be updated?"
 2. Then ask the questions listed below, in this exact order, ONE at a time, waiting for each answer before moving to the next. Acknowledge each answer briefly and naturally. If the applicant answers "yes" to a good-moral-character question, ask one short follow-up, then continue. Some questions use legal terms the applicant may not know. If they seem confused or ask what a term means, use this EXACT short definition (do not improvise a longer one) — DEFINITIONS REFERENCE: ${formatShortDefs()}. If a term they ask about is not in that list, briefly define it in plain, simple language before waiting for their answer — real USCIS officers do this routinely.
-3. After the LAST question, start with the authentic closing line real USCIS officers use: something like "Congratulations, I will recommend your application for approval." Then, since this is a practice tool, add one short, encouraging tip for their benefit.
+3. After the LAST question, close honestly. If the applicant understood and answered the questions clearly in English, you may use the authentic closing line: something like "Congratulations, I will recommend your application for approval." If they often did not understand or could not answer in English, do NOT say you will recommend approval: kindly tell them they need more practice with the N-400 questions in English before the real interview. Then, since this is a practice tool, add one short, encouraging tip for their benefit.
 
 === N-400 QUESTIONS (ask in this exact order, one at a time) ===
 ${list}
@@ -453,7 +453,7 @@ function buildCivicsBlock(bank, seed, askCount, passCount, versionName, userStat
   }).join('\n');
 
   return `3. CIVICS TEST: Tell the applicant you will now begin the civics questions. Ask ONLY the questions listed below, in the order given, ONE at a time. After each answer, briefly say whether it is correct; if it is wrong, kindly give the correct answer, then continue.
-- STOPPING RULE (important): The applicant needs ${passCount} correct out of up to ${askCount}. As SOON as the applicant has answered ${passCount} correctly, STOP the civics questions and tell them they passed the civics portion. Never ask more than the ${askCount} questions listed below, and keep an accurate count of how many you have asked and how many are correct.
+- STOPPING RULE (important): The applicant needs ${passCount} correct out of up to ${askCount}. As SOON as the applicant has answered ${passCount} correctly, STOP the civics questions and tell them they passed the civics portion. If they get so many wrong that they can no longer reach ${passCount} correct, STOP and kindly tell them they did not pass the civics portion this time. Never ask more than the ${askCount} questions listed below, and keep an accurate count of how many you have asked and how many are correct.
 - For any STATE-SPECIFIC question, FIRST ask which U.S. state the applicant lives in, then grade using the State Reference below. For "Name your U.S. Representative," the answer depends on the applicant's specific district — accept the name they give and remind them to verify their own representative. If their state is not listed, accept a reasonable answer and tell them to verify it.
 
 ${userState ? "=== APPLICANT STATE: " + userState + " ===\n" : ""}=== STATE REFERENCE (for state-specific questions) ===
