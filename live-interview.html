@@ -306,6 +306,7 @@
         // Auto-end safety net — the officer calls the end_interview tool when the
         // interview naturally concludes; this flag/cap catch the rest.
         let officerRequestedEnd = false;
+        let endReason = 'completed';   // 'language' = the officer ended it because the applicant could not understand English
         let wrapUpRequested = false;
         let sawOfficerContentThisResponse = false;
         let closingAsked = false;        // officer already delivered closing + asked "any final questions?"
@@ -722,6 +723,7 @@
                 // The officer decided the interview is over — it called our end_interview tool.
                 if (item.type === 'function_call' && item.name === 'end_interview') {
                     officerRequestedEnd = true;
+                    try { if (JSON.parse(item.arguments || '{}').reason === 'language') endReason = 'language'; } catch (e) {}
                 }
                 // The officer wants to know if a civics answer is correct: ask our server, then hand back the result.
                 if (item.type === 'function_call' && item.name === 'check_civics_answer') {
@@ -823,7 +825,7 @@
                     }
 
                     if (officerRequestedEnd) {
-                        if (sawOfficerContentThisResponse && respStatus === 'completed' && (closingLooksComplete || closingRetries >= 1)) {
+                        if (endReason === 'language' || (sawOfficerContentThisResponse && respStatus === 'completed' && (closingLooksComplete || closingRetries >= 1))) {
                             setTimeout(function () { endInterview(); }, 500);
                         } else if (closingRetries >= 1) {
                             // Already retried once — never loop. End now.
@@ -962,6 +964,9 @@
             document.getElementById('listeningRow').classList.remove('visible');
             document.getElementById('officerAvatar').classList.remove('speaking');
 
+            // Ended because the applicant could not understand English: explain it, give the interview back, suggest what to study.
+            if (endReason === 'language') { await showLanguageEnd(); return; }
+
             // Generate report if we have enough conversation
             const userTurns = conversationHistory.filter(m => m.role === 'user').length;
             if (userTurns >= 3) {
@@ -969,6 +974,58 @@
             } else {
                 document.getElementById('endedRow').classList.add('visible');
             }
+        }
+
+        // ── Ended for English: like a real officer, but the student does not lose the interview ──
+        async function showLanguageEnd() {
+            let refund = { refunded: false };
+            try {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                const r = await fetch('/api/realtime-session', { method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (session ? session.access_token : '') },
+                    body: JSON.stringify({ action: 'refund_language' }) });
+                if (r.ok) refund = await r.json();
+            } catch (e) {}
+            if (refund.refunded && typeof refund.credits === 'number') {
+                liveCredits = refund.credits;
+                const cc = document.getElementById('creditsCount'); if (cc) cc.textContent = liveCredits;
+            }
+            const es = (localStorage.getItem('lang') || 'en') === 'es';
+            const T = es ? {
+                title: 'La entrevista terminó porque el oficial no pudo comunicarse contigo en inglés',
+                real: 'Así pasa hoy en las entrevistas reales: si no entiendes lo que dice el oficial, no puede aprobar tu solicitud ese día. Por eso practicar aquí vale la pena.',
+                ok: '✅ No perdiste esta entrevista en vivo: te la devolvimos.',
+                no: 'Esta vez la entrevista sí se descontó: la devolución por este motivo es una vez por semana.',
+                tips: 'Para prepararte mejor:',
+                t1: 'Estudia tu N-400 pregunta por pregunta, con su significado en español y cómo se pronuncia.',
+                t2: 'Practica por texto con el oficial (es ilimitada): lee la pregunta, escúchala y contesta sin presión.',
+                t3: 'Cuando entiendas la mayoría de las preguntas, vuelve a intentar la entrevista en vivo.',
+                b1: 'Estudiar mi N-400 →', b2: 'Practicar por texto', b3: 'Volver al Hub'
+            } : {
+                title: 'The interview ended because the officer could not communicate with you in English',
+                real: 'This is what happens in real interviews today: if you cannot understand the officer, they cannot approve your application that day. That is why practicing here is worth it.',
+                ok: '✅ You did not lose this live interview: we gave it back to you.',
+                no: 'This time the interview was counted: we give it back for this reason once a week.',
+                tips: 'To get ready:',
+                t1: 'Study your N-400 question by question, with the meaning in Spanish and how to pronounce it.',
+                t2: 'Practice with the officer by text (unlimited): read the question, listen to it and answer with no pressure.',
+                t3: 'When you understand most questions, try the live interview again.',
+                b1: 'Study my N-400 →', b2: 'Practice by text', b3: 'Back to the Hub'
+            };
+            const btn = 'display:block;width:100%;margin-top:0.6rem;padding:0.8rem;border-radius:0.6rem;font-weight:700;font-size:1rem;cursor:pointer;text-align:center;text-decoration:none;';
+            const html = '<div style="font-size:2.3rem;text-align:center;">🗣️</div>' +
+                '<div style="font-size:1.2rem;font-weight:800;text-align:center;margin:0.3rem 0 0.6rem;color:#0f172a;">' + escapeHtml(T.title) + '</div>' +
+                '<p style="color:#334155;font-size:0.95rem;margin:0 0 0.8rem;">' + escapeHtml(T.real) + '</p>' +
+                '<div style="background:' + (refund.refunded ? '#dcfce7' : '#f1f5f9') + ';border-radius:0.6rem;padding:0.7rem 0.9rem;font-size:0.92rem;color:#0f172a;margin-bottom:0.8rem;">' + escapeHtml(refund.refunded ? T.ok : T.no) + '</div>' +
+                '<div style="font-weight:800;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;color:#64748b;margin:0.4rem 0 0.3rem;">' + escapeHtml(T.tips) + '</div>' +
+                '<ol style="margin:0;padding-left:1.2rem;color:#334155;font-size:0.93rem;"><li style="margin-bottom:0.3rem;">' + escapeHtml(T.t1) + '</li><li style="margin-bottom:0.3rem;">' + escapeHtml(T.t2) + '</li><li>' + escapeHtml(T.t3) + '</li></ol>' +
+                '<a href="mi-curso.html" style="' + btn + 'margin-top:1rem;background:#ea580c;color:#fff;">' + escapeHtml(T.b1) + '</a>' +
+                '<a href="practice.html" style="' + btn + 'background:#fff;color:#1e40af;border:1px solid #bfdbfe;">' + escapeHtml(T.b2) + '</a>' +
+                '<a href="dashboard.html" style="' + btn + 'background:#1e40af;color:#fff;">' + escapeHtml(T.b3) + '</a>';
+            document.getElementById('reportLoading').style.display = 'none';
+            const b = document.getElementById('reportBody');
+            b.innerHTML = html; b.style.display = 'block';
+            document.getElementById('reportOverlay').style.display = 'flex';
         }
 
         // ── Report (same logic as practice.html) ─────────────────────────
