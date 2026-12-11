@@ -317,7 +317,22 @@ const STATE_INFO = {
 // Resolve the state-specific questions in a bank for a given state name.
 // Senators/Governor/Capital come from STATE_INFO; the U.S. Representative
 // depends on the applicant's congressional district, so it stays a reminder.
+// The pages send the 2-letter code ("TX"); STATE_INFO uses the full name ("Texas"). Accept both.
+const STATE_CODES = { AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California', CO:'Colorado', CT:'Connecticut', DE:'Delaware',
+  FL:'Florida', GA:'Georgia', HI:'Hawaii', ID:'Idaho', IL:'Illinois', IN:'Indiana', IA:'Iowa', KS:'Kansas', KY:'Kentucky', LA:'Louisiana',
+  ME:'Maine', MD:'Maryland', MA:'Massachusetts', MI:'Michigan', MN:'Minnesota', MS:'Mississippi', MO:'Missouri', MT:'Montana', NE:'Nebraska',
+  NV:'Nevada', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NY:'New York', NC:'North Carolina', ND:'North Dakota', OH:'Ohio',
+  OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island', SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas',
+  UT:'Utah', VT:'Vermont', VA:'Virginia', WA:'Washington', WV:'West Virginia', WI:'Wisconsin', WY:'Wyoming' };
+function stateFullName(s) {
+  s = String(s || '').trim();
+  if (STATE_CODES[s.toUpperCase()]) return STATE_CODES[s.toUpperCase()];
+  const k = Object.keys(STATE_INFO).find(n => n.toLowerCase() === s.toLowerCase());
+  return k || s;
+}
+
 function resolveStateAnswers(bank, stateName) {
+  stateName = stateFullName(stateName);
   const info = STATE_INFO[stateName];
   if (!info) return bank; // unknown/blank state: keep the generic guidance
   return bank.map(function (item) {
@@ -368,6 +383,7 @@ module.exports = {
   STATE_INFO,
   STATE,
   resolveStateAnswers,
+  stateFullName,
   CIVICS_2008: resolveBank(CIVICS_2008),
   CIVICS_2020: resolveBank(CIVICS_2020)
 };

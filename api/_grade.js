@@ -12,7 +12,8 @@ function norm(s) {
 // "Congress (legislative); President (executive)" -> ["congress legislative","congress","legislative","president executive",...]
 function alternatives(a) {
   const out = [];
-  String(a || '').split(/;/).forEach(seg => {
+  // also split names after ":" and "," ("Texas U.S. Senators: John Cornyn, Ted Cruz" -> each name)
+  String(a || '').split(/;/).concat(/:/.test(a || '') ? String(a).replace(/^[^:]*:/, '').split(/[;,]/) : []).forEach(seg => {
     const full = norm(seg); if (full) out.push(full);
     const outside = norm(seg.replace(/\([^)]*\)/g, ' ')); if (outside) out.push(outside);
     (seg.match(/\(([^)]*)\)/g) || []).forEach(p => { const n = norm(p); if (n) out.push(n); });
