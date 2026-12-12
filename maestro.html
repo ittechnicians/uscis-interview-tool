@@ -135,6 +135,7 @@ main{overflow:auto;padding:22px 28px 90px;display:flex;flex-direction:column;gap
 .help kbd{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-family:inherit;font-weight:700}
 @media (max-width:900px){#app{grid-template-columns:1fr}aside{display:none}.nav{left:0}}
 </style>
+<script src="/voices.js"></script>
 </head>
 <body>
 
@@ -155,6 +156,7 @@ main{overflow:auto;padding:22px 28px 90px;display:flex;flex-direction:column;gap
     <label>Grupo <input id="group" list="groupList" spellcheck="false"><datalist id="groupList"></datalist></label>
     <label>Examen <select id="test"><option value="128">128 preguntas (2025)</option><option value="100">100 preguntas (2008)</option></select></label>
     <label>Estado <select id="state"></select></label>
+    <label>Voz <select id="voiceSel"><option value="1">Voz 1 · mujer</option><option value="2">Voz 2 · hombre, sur</option><option value="3">Voz 3 · acento extranjero</option><option value="mix">🔀 Variar</option></select></label>
     <div class="spacer"></div>
     <div id="saveState"></div>
     <button class="hbtn" id="cleanBtn" title="Ocultar el menú (H)">Pantalla limpia</button>
@@ -226,20 +228,27 @@ function sayable(t){ return String(t||'').replace(/\[([A-Z])(-[A-Z])+\]/g, m => 
 // the next ones are downloaded ahead of time (preloadTexts) while the student reads.
 const audioCache = new Map();
 function fileFor(text){ const raw = String(text || '').trim(), t = sayable(text); return manifest && (manifest['en|' + raw] || manifest['en|' + t]); }
+// The recording plays in the voice the student picked ("Voz del oficial", voices.js); Voz 1 is the original in /audio.
 function audioEl(file){
-  let a = audioCache.get(file);
-  if (!a) { a = new Audio('/audio/' + file); a.preload = 'auto'; audioCache.set(file, a); if (audioCache.size > 80) audioCache.delete(audioCache.keys().next().value); }
+  const src = window.OfficerVoice ? OfficerVoice.url(file) : '/audio/' + file;
+  let a = audioCache.get(src);
+  if (!a) { a = new Audio(src); a.preload = 'auto'; audioCache.set(src, a); if (audioCache.size > 80) audioCache.delete(audioCache.keys().next().value); }
   return a;
+}
+// If another voice fails to load, play the original recording instead of the browser voice.
+function playFile(file, slow, t){
+  const a = audioEl(file); curAudio = a; try { a.currentTime = 0; } catch(e) {} a.playbackRate = slow ? 0.72 : 1;
+  a.play().catch(() => {
+    if (a.src.indexOf('/audio/' + file) !== -1 && a.src.indexOf('supabase') === -1) return tts(t, slow);
+    const b = new Audio('/audio/' + file); curAudio = b; b.playbackRate = slow ? 0.72 : 1; b.play().catch(() => tts(t, slow));
+  });
 }
 function preloadTexts(list){ if (!manifest) return; (list || []).forEach(t => { const f = fileFor(t); if (f) audioEl(f); }); }
 function speak(text, slow){
   const raw = String(text || '').trim(), t = sayable(text); if (!t) return;
   stopAudio();
   const file = manifest && (manifest['en|' + raw] || manifest['en|' + t]);
-  if (file) {
-    const a = audioEl(file); curAudio = a; try { a.currentTime = 0; } catch(e) {} a.playbackRate = slow ? 0.72 : 1;
-    a.play().catch(() => tts(t, slow)); return;
-  }
+  if (file) { playFile(file, slow, t); return; }
   tts(t, slow);
 }
 function tts(t, slow){
@@ -634,6 +643,8 @@ $('nextBtn').onclick = next;
 $('prevBtn').onclick = prev;
 $('test').onchange = async () => { S.test = $('test').value; civRevealed = {}; trivia = null; await loadCivics(); if (S.sec === 'civica') S.idx = Math.min(P.civ[S.test] || 0, Math.max(civBlocks().length - 1, 0)); renderSide(); render(); saveProgress(); };
 $('state').onchange = async () => { S.state = $('state').value; await loadCivics(); render(); saveProgress(); };
+// Officer voice for the recordings (voices.js): the teacher can switch voices in class.
+if (window.OfficerVoice) { $('voiceSel').value = OfficerVoice.get(); $('voiceSel').onchange = () => { OfficerVoice.set($('voiceSel').value); audioCache.clear(); }; }
 $('group').onchange = async () => {
   const g = $('group').value.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40); if (!g) { $('group').value = S.group; return; }
   $('group').value = g; S.group = g; sim = null; civRevealed = {};

@@ -75,9 +75,14 @@
       var file = m[key];
       if (!file) { browserSpeak(text, lang, rate); return; }
       try {
-        var a = new Audio('/audio/' + file);
+        // In the voice the student picked (voices.js); if that voice fails, the original recording, then the browser voice.
+        var src = (window.OfficerVoice && key.indexOf('en|') === 0) ? window.OfficerVoice.url(file) : '/audio/' + file;
+        var a = new Audio(src);
         currentAudio = a;
-        a.onerror = function () { browserSpeak(text, lang, rate); };
+        a.onerror = function () {
+          if (src.indexOf('/audio/') === 0) { browserSpeak(text, lang, rate); return; }
+          var b = new Audio('/audio/' + file); currentAudio = b; b.onerror = function () { browserSpeak(text, lang, rate); }; b.play().catch(function () { browserSpeak(text, lang, rate); });
+        };
         var p = a.play();
         if (p && p.catch) p.catch(function () { browserSpeak(text, lang, rate); });
       } catch (e) { browserSpeak(text, lang, rate); }

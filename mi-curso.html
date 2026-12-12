@@ -128,6 +128,7 @@ textarea{width:100%;font-family:inherit;font-size:20px;padding:12px;border:2px s
 .center{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center}
 .center .card{max-width:460px}
 </style>
+<script src="/voices.js"></script>
 </head>
 <body>
 <div class="top">
@@ -183,17 +184,27 @@ function sayable(t){ return String(t||'').replace(/\[([A-Z])(-[A-Z])+\]/g, m => 
 // the next ones are downloaded ahead of time (preloadTexts) while the student reads.
 const audioCache = new Map();
 function fileFor(text){ const raw = String(text || '').trim(), t = sayable(text); return manifest && (manifest['en|' + raw] || manifest['en|' + t]); }
+// The recording plays in the voice the student picked ("Voz del oficial", voices.js); Voz 1 is the original in /audio.
 function audioEl(file){
-  let a = audioCache.get(file);
-  if (!a) { a = new Audio('/audio/' + file); a.preload = 'auto'; audioCache.set(file, a); if (audioCache.size > 80) audioCache.delete(audioCache.keys().next().value); }
+  const src = window.OfficerVoice ? OfficerVoice.url(file) : '/audio/' + file;
+  let a = audioCache.get(src);
+  if (!a) { a = new Audio(src); a.preload = 'auto'; audioCache.set(src, a); if (audioCache.size > 80) audioCache.delete(audioCache.keys().next().value); }
   return a;
+}
+// If another voice fails to load, play the original recording instead of the browser voice.
+function playFile(file, slow, t){
+  const a = audioEl(file); curAudio = a; try { a.currentTime = 0; } catch(e) {} a.playbackRate = slow ? 0.72 : 1;
+  a.play().catch(() => {
+    if (a.src.indexOf('/audio/' + file) !== -1 && a.src.indexOf('supabase') === -1) return tts(t, slow);
+    const b = new Audio('/audio/' + file); curAudio = b; b.playbackRate = slow ? 0.72 : 1; b.play().catch(() => tts(t, slow));
+  });
 }
 function preloadTexts(list){ if (!manifest) return; (list || []).forEach(t => { const f = fileFor(t); if (f) audioEl(f); }); }
 function speak(text, slow){
   const raw = String(text || '').trim(), t = sayable(text); if (!t) return;
   stopAudio();
   const file = manifest && (manifest['en|' + raw] || manifest['en|' + t]);
-  if (file) { const a = audioEl(file); curAudio = a; try { a.currentTime = 0; } catch(e) {} a.playbackRate = slow ? 0.72 : 1; a.play().catch(() => tts(t, slow)); return; }
+  if (file) { playFile(file, slow, t); return; }
   tts(t, slow);
 }
 function tts(t, slow){
@@ -290,6 +301,7 @@ function renderHome(){
   if (last) h += '<div class="cont"><div><b>Sigue donde te quedaste</b><small>' + esc(SECTIONS[last.sec].title) + '</small></div><button class="btn" id="contBtn">Continuar →</button></div>';
   h += '<div class="setup">Tu examen de cívica: <select id="selTest"><option value="128"' + (P.test === '128' ? ' selected' : '') + '>128 preguntas (2025)</option><option value="100"' + (P.test === '100' ? ' selected' : '') + '>100 preguntas (2008)</option></select>' +
     ' Estado: <select id="selState">' + STATES.map(s => '<option' + (s === P.state ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></div>';
+  h += '<div class="setup" id="voicePick"></div>';
   M.days.forEach(d => {
     h += '<div class="week"><h2>Semana ' + d.n + ' · ' + esc(d.title) + '</h2>';
     d.sections.forEach(id => {
@@ -307,6 +319,7 @@ function renderHome(){
   if ($('upgBtn')) $('upgBtn').onclick = startUpgrade;
   $('selTest').onchange = async () => { P.test = $('selTest').value; await loadCivics(); saveProgress(); renderHome(); };
   $('selState').onchange = async () => { P.state = $('selState').value; await loadCivics(); saveProgress(); renderHome(); };
+  if (window.OfficerVoice) { OfficerVoice.onchange = () => audioCache.clear(); OfficerVoice.picker($('voicePick'), 'es'); audioCache.clear(); }
   window.scrollTo({ top:0 });
 }
 
