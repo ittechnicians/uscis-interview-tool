@@ -3,6 +3,7 @@
 //   POST /api/course {action:"waitlist"}  -> saves name/email/phone for a group that is not open yet
 //   GET  /api/course?progress=<group>     -> teacher only: saved class progress for that group
 //   POST /api/course {action:"progress"}  -> teacher only: saves class progress for a group
+//   GET  /api/course?offer=1               -> signed-in free user: starts/reads their 24-hour welcome offer
 // Writes go through the service key (server only); the tables are closed to the browser.
 const { COURSE, SUPABASE_URL, soldSeats, publicInfo } = require('./_course.js');
 
@@ -42,6 +43,15 @@ function clean(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u00
 
 module.exports = async function handler(req, res) {
   try {
+    if (req.method === 'GET' && req.query && req.query.offer !== undefined) {
+      const u = await userFrom(req);
+      res.setHeader('Cache-Control', 'no-store');
+      if (!u || !u.id) return res.status(401).json({ eligible: false });
+      const { offerInfo } = require('./_course.js');
+      const o = await offerInfo(u.id, !!process.env.STRIPE_COUPON_OFFER);   // the clock never starts before the coupon exists
+      return res.status(200).json({ eligible: o.eligible && !!process.env.STRIPE_COUPON_OFFER, expiresAt: o.expiresAt, price: o.price, regularPrice: o.regularPrice, reason: o.reason });
+    }
+
     if (req.method === 'GET' && req.query && req.query.upgrade !== undefined) {
       const u = await userFrom(req);
       if (!u || !u.id) return res.status(401).json({ eligible: false });

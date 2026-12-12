@@ -124,4 +124,54 @@ function publicInfo(sold) {
   };
 }
 
-module.exports = { COURSE, SELF, SUPABASE_URL, soldSeats, alreadyEnrolled, publicInfo, isOpen, lastClassEnd, selfPurchase, upgradeInfo };
+// ---- Welcome offer for free users: the self-paced course $10 off, for 24 hours from the first time they see it ----
+// The clock starts on the server (profiles.offer_started_at) the first time the Hub asks for it, so it is the same on every device.
+// The discount is a Stripe coupon (env STRIPE_COUPON_OFFER) that the server applies only while the 24 hours are running.
+const OFFER = { hours: 24, discount: 10 };
+
+// The signed-in user from a "Bearer <token>" header, or null.
+async function userFrom(req) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const token = String((req.headers && (req.headers.authorization || req.headers.Authorization)) || '').replace(/^Bearer\s+/i, '');
+  if (!key || !token) return null;
+  try {
+    const r = await fetch(SUPABASE_URL + '/auth/v1/user', { headers: { apikey: key, Authorization: 'Bearer ' + token } });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+
+// { eligible, reason, expiresAt, price, regularPrice }. start=true starts the 24 hours if they have not started yet.
+async function offerInfo(userId, start) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const out = { eligible: false, reason: '', expiresAt: null, price: SELF.price - OFFER.discount, regularPrice: SELF.price };
+  if (!key || !userId) { out.reason = 'config'; return out; }
+  const H = { apikey: key, Authorization: 'Bearer ' + key };
+  try {
+    // Only for free users: no course bought and no paid plan running now.
+    const er = await fetch(SUPABASE_URL + '/rest/v1/course_enrollments?user_id=eq.' + encodeURIComponent(userId) + '&select=id&limit=1', { headers: H });
+    const rows = er.ok ? await er.json() : [];
+    if (Array.isArray(rows) && rows.length) { out.reason = 'buyer'; return out; }
+    const pr = await fetch(SUPABASE_URL + '/rest/v1/profiles?id=eq.' + encodeURIComponent(userId) + '&select=plan,plan_expires_at,offer_started_at', { headers: H });
+    if (!pr.ok) { out.reason = 'profile'; return out; }
+    const p = (await pr.json())[0];
+    if (!p) { out.reason = 'profile'; return out; }
+    const paid = p.plan && p.plan !== 'free' && (!p.plan_expires_at || new Date(p.plan_expires_at).getTime() > Date.now());
+    if (paid) { out.reason = 'paid'; return out; }
+    let startedAt = p.offer_started_at ? new Date(p.offer_started_at).getTime() : 0;
+    if (!startedAt) {
+      if (!start) { out.reason = 'not_started'; return out; }
+      startedAt = Date.now();
+      await fetch(SUPABASE_URL + '/rest/v1/profiles?id=eq.' + encodeURIComponent(userId) + '&offer_started_at=is.null', {
+        method: 'PATCH', headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, H),
+        body: JSON.stringify({ offer_started_at: new Date(startedAt).toISOString() })
+      });
+    }
+    const end = startedAt + OFFER.hours * 3600 * 1000;
+    out.expiresAt = new Date(end).toISOString();
+    if (Date.now() >= end) { out.reason = 'expired'; return out; }
+    out.eligible = true;
+    return out;
+  } catch (e) { out.reason = 'error'; return out; }
+}
+
+module.exports = { COURSE, SELF, OFFER, SUPABASE_URL, soldSeats, alreadyEnrolled, publicInfo, isOpen, lastClassEnd, selfPurchase, upgradeInfo, userFrom, offerInfo };

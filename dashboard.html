@@ -148,8 +148,11 @@
         .course-live-link{display:block;margin:-1.4rem 0 2rem;padding:.6rem 1rem;color:#1e3a8a;font-size:.92rem;text-decoration:none;text-align:center}
         .course-live-link b{text-decoration:underline}
         .course-live-link[hidden]{display:none}
+        .course-banner.offer{background:linear-gradient(120deg,#7c2d12 0%,#c2410c 60%,#ea580c 120%);box-shadow:0 14px 32px rgba(234,88,12,.35)}
+        .course-banner.offer .cb-btn{background:#fff;color:#c2410c}
         .course-banner .cb-btn{background:#ea580c;color:#fff;box-shadow:0 8px 20px rgba(234,88,12,.45);font-weight:800;padding:.7rem 1.2rem;border-radius:.7rem;white-space:nowrap}
     </style>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1e40af"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Immigration AI"><script src="/pwa.js" defer></script>
 </head>
 <body>
     <div class="loading-overlay" id="loadingOverlay">
@@ -196,6 +199,7 @@
         </div>
 
         <div class="bf-box" data-bf hidden><div><h4>💻 Cyber Monday: 15% en todos los planes, solo hoy</h4><p>Premium, Professional, recargas y los dos cursos. Usa el código al pagar. Vence hoy a las 12:00 de la medianoche.</p></div><button class="bf-code" data-bf-copy title="Copiar">BLACKFRIDAY15</button></div>
+        <div id="installCard" hidden></div>
         <a class="course-banner" id="courseBanner" href="curso.html#selfBox" hidden>
             <div class="cb-main"><span class="cb-ic">📱</span><div><p class="cb-tag" id="cbTag">NUEVO · CURSO A TU RITMO · $59</p><h3 id="cbTitle">Tu entrevista dividida en 4 partes, para practicar mejor</h3><p id="cbSub">Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. Estudia cada parte en tu celular, a tu ritmo. 60 días de Premium y 10 entrevistas en vivo incluidas.</p></div></div>
             <span class="cb-btn" id="cbBtn">Empieza hoy por $59 →</span>
@@ -647,10 +651,56 @@
       document.getElementById('cbSub').textContent = 'Las 4 partes de tu entrevista: Cívica, Definiciones, Escritura y Entrevista con oficiales de IA, con tu avance guardado.';
       document.getElementById('cbBtn').textContent = 'Ir a mi curso →';
       card.href = 'mi-curso.html';
+    } else {
+      await showOffer(card);
     }
     card.hidden = false;
   } catch (e) {}
 })();
+
+// Free users: the self-paced course $10 off for 24 hours from the first time they see it.
+// The server keeps the clock and applies the discount; this only shows it and counts down.
+async function showOffer(card){
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) return;
+    const r = await fetch('/api/course?offer=1', { headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store' });
+    const o = r.ok ? await r.json() : null;
+    if (!o || !o.eligible || !o.expiresAt) return;
+    const end = new Date(o.expiresAt).getTime();
+    const $ = id => document.getElementById(id);
+    const orig = { tag: $('cbTag').textContent, title: $('cbTitle').textContent, sub: $('cbSub').textContent, btn: $('cbBtn').textContent, ic: card.querySelector('.cb-ic').textContent };
+    card.classList.add('offer');
+    card.querySelector('.cb-ic').textContent = '🎁';
+    $('cbTitle').textContent = 'Solo para ti: el Curso a tu ritmo a $' + o.price + ' (antes $' + o.regularPrice + ')';
+    $('cbSub').textContent = 'Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. 60 días de Premium y 10 entrevistas en vivo. El descuento se aplica solo al pagar.';
+    $('cbBtn').textContent = 'Empieza hoy por $' + o.price + ' →';
+    const tick = () => {
+      const left = end - Date.now();
+      if (left <= 0) {
+        clearInterval(t); card.classList.remove('offer'); card.onclick = null;
+        $('cbTag').textContent = orig.tag; $('cbTitle').textContent = orig.title; $('cbSub').textContent = orig.sub; $('cbBtn').textContent = orig.btn; card.querySelector('.cb-ic').textContent = orig.ic;
+        return;
+      }
+      const h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000), s = Math.floor(left % 60000 / 1000);
+      $('cbTag').textContent = 'OFERTA SOLO PARA TI · TERMINA EN ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    };
+    tick(); const t = setInterval(tick, 1000);
+    card.onclick = async (e) => {
+      if (!card.classList.contains('offer')) return;
+      e.preventDefault();
+      $('cbBtn').textContent = 'Te llevamos al pago…';
+      try {
+        const { data: { session: s2 } } = await supabaseClient.auth.getSession();
+        const cr = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s2.access_token },
+          body: JSON.stringify({ userId: s2.user.id, email: s2.user.email, plan: 'self', offer: true }) });
+        const d = await cr.json();
+        if (d && d.url) { location.href = d.url; return; }
+        $('cbBtn').textContent = (d && d.error) || 'No se pudo abrir el pago';
+      } catch (err) { $('cbBtn').textContent = 'No se pudo abrir el pago'; }
+    };
+  } catch (e) {}
+}
 </script>
 <script src="/bf.js" defer></script>
 </body>

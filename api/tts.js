@@ -3,22 +3,23 @@
 // using OpenAI Text-to-Speech. The OpenAI key is read from the server
 // environment (OPENAI_API_KEY in Vercel) and is NEVER sent to the browser.
 //
-// The browser sends { text, officer } and gets back { audio } as base64 MP3,
-// which it plays. If anything fails, the browser falls back to its own voice.
-
-// Model: tts-1 is fast and inexpensive (~$15 / 1M characters). For higher
-// fidelity you could switch to 'tts-1-hd'. Premium (ElevenLabs) is a separate step.
+// The browser sends { text, officer } and gets back { audio (base64), mime }, which it plays.
+// If anything fails, the browser falls back to its own voice.
+//
+// Voice model: gpt-realtime-2.1-mini through the Realtime API (see api/_speak.js), because tts-1 shuts down on
+// Jan 6, 2027. Until that date, tts-1 stays as a backup if the new voice ever fails.
 const TTS_MODEL = 'tts-1';
+const { speak } = require('./_speak.js');
 
-// Each officer gets a distinct OpenAI voice (all supported by tts-1).
-// Voices available: alloy, ash, coral, echo, fable, nova, onyx, sage, shimmer.
+// Each officer gets the SAME voice as in the live interview (realtime voices: alloy, ash, ballad, coral, echo, sage, shimmer, verse, marin, cedar).
 const OFFICER_VOICES = {
   martinez:  'coral',   // Warm & thorough  (Miami) — female
-  johnson:   'onyx',    // Strict & deep    (Washington DC) — male
-  chen:      'nova',    // Modern & patient (San Francisco) — female
+  johnson:   'ash',     // Strict           (Washington DC) — male
+  chen:      'sage',    // Modern & patient (San Francisco) — female
   rodriguez: 'shimmer', // Empathetic & Bilingual (Los Angeles) — female
   williams:  'echo'     // Diplomatic       (Atlanta) — male
 };
+const TTS1_VOICE = { ash: 'onyx', sage: 'nova' };   // tts-1 backup: closest voices it has
 const DEFAULT_VOICE = 'alloy';
 
 function pickVoice(officer) {
@@ -50,6 +51,12 @@ module.exports = async function handler(req, res) {
     // tts-1 accepts up to 4,096 characters per request; keep a safe margin.
     const input = text.slice(0, 4000);
 
+    // 1) New voice (Realtime API).
+    const sp = await speak(input, voice, 15000);
+    if (sp.ok) return res.status(200).json({ audio: sp.wav.toString('base64'), mime: 'audio/wav', voice: voice });
+    console.error('Realtime speech failed, trying tts-1:', sp.error);
+
+    // 2) Backup until Jan 6, 2027: the old speech endpoint.
     const ttsRes = await fetch('https://api.openai.com/v1/audio/speech', {
       method: 'POST',
       headers: {
@@ -58,7 +65,7 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         model: TTS_MODEL,
-        voice: voice,
+        voice: TTS1_VOICE[voice] || voice,
         input: input,
         response_format: 'mp3',
         speed: 1.0
@@ -75,7 +82,7 @@ module.exports = async function handler(req, res) {
     const arrayBuf = await ttsRes.arrayBuffer();
     const base64 = Buffer.from(arrayBuf).toString('base64');
 
-    return res.status(200).json({ audio: base64, voice: voice });
+    return res.status(200).json({ audio: base64, mime: 'audio/mp3', voice: voice });
   } catch (err) {
     console.error('TTS handler error:', err);
     return res.status(500).json({ error: 'Unexpected server error.' });

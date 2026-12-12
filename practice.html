@@ -171,6 +171,7 @@
             .brand-text { display: inline-block; white-space: normal; width: min-content; font-size: 1.05rem; font-weight: 800; line-height: 1.15; }
         }
     </style>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1e40af"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Immigration AI"><script src="/pwa.js" defer></script>
 </head>
 <body>
     <div class="loading-overlay" id="loadingOverlay">
@@ -365,7 +366,7 @@
                 if (!res.ok) throw new Error('tts http ' + res.status);
                 const data = await res.json();
                 if (!data || !data.audio) throw new Error('no audio');
-                const audio = new Audio('data:audio/mp3;base64,' + data.audio);
+                const audio = new Audio('data:' + (data.mime || 'audio/mp3') + ';base64,' + data.audio);
                 currentAudio = audio;
                 audio.onended = () => { currentAudio = null; done(); };
                 audio.onerror = () => { currentAudio = null; speakBrowser(text, done); };

@@ -50,7 +50,20 @@ module.exports = async function handler(req, res) {
       sp.append('line_items[0][quantity]', '1');
       sp.append('success_url', originH + '/mi-curso.html?comprado=1');
       sp.append('cancel_url', originH + '/curso.html?cancelado=1');
-      sp.append('allow_promotion_codes', 'true');
+      // Welcome offer: the server checks the user's 24 hours are still running and applies the coupon itself.
+      // (Stripe does not allow a coupon and the promotion-code box at the same time.)
+      let offerApplied = false;
+      if (body.offer) {
+        const { userFrom, offerInfo } = require('./_course.js');
+        const u = await userFrom(req);
+        if (!u || u.id !== userId) return res.status(401).json({ error: 'Inicia sesión de nuevo para usar tu oferta.' });
+        const o = await offerInfo(userId, false);
+        if (!o.eligible || !process.env.STRIPE_COUPON_OFFER) return res.status(400).json({ error: 'Esta oferta ya terminó.', expired: true });
+        sp.append('discounts[0][coupon]', process.env.STRIPE_COUPON_OFFER);
+        sp.append('metadata[offer]', 'welcome24');
+        offerApplied = true;
+      }
+      if (!offerApplied) sp.append('allow_promotion_codes', 'true');
       sp.append('customer_creation', 'always');
       if (email) sp.append('customer_email', email);
       sp.append('client_reference_id', userId);

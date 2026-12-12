@@ -6,7 +6,7 @@
 // This "record then transcribe" approach works reliably on iPhone/Safari, where the
 // browser's live dictation stops after the first turn.
 
-const TRANSCRIBE_MODEL = 'whisper-1'; // $0.006 / minute of audio
+const TRANSCRIBE_MODEL = 'gpt-transcribe'; // replaces whisper-1 (shuts down Feb 26, 2027); $0.0045 / minute
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {

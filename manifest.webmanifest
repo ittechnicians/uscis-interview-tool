@@ -1,0 +1,17 @@
+{
+  "name": "Immigration Interviews AI",
+  "short_name": "Immigration AI",
+  "description": "Practica tu entrevista de ciudadanía con oficiales de IA: N-400, cívica, lectura y escritura.",
+  "lang": "es",
+  "start_url": "/dashboard.html?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
