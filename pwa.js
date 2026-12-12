@@ -23,8 +23,10 @@
     document.getElementById('installX').onclick = function () { dismiss(14); el.hidden = true; el.innerHTML = ''; };
   }
   function showAndroid() {
-    card('<b style="display:block;color:#0f172a">📲 Instala la app Immigration AI</b><span style="font-size:14px;color:#475569">Practica desde la pantalla de inicio de tu celular, como cualquier app.</span>' +
-      '<button type="button" id="installBtn" style="display:block;margin-top:8px;background:#ea580c;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer">Instalar gratis</button>');
+    card('<b style="display:block;color:#0f172a">📲 Instala la app Immigration AI</b><span style="font-size:14px;color:#475569">' + (isMobile
+        ? 'Practica desde la pantalla de inicio de tu celular, como cualquier app.'
+        : 'Instálala en tu computadora y ábrela con un clic desde el escritorio, sin buscar la página. También la puedes instalar en tu celular.') + '</span>' +
+      '<button type="button" id="installBtn" style="display:block;margin-top:8px;background:#ea580c;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer">' + (isMobile ? 'Instalar gratis' : 'Instalar en esta computadora') + '</button>');
     var b = document.getElementById('installBtn');
     if (b) b.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; var el = document.getElementById('installCard'); if (el) el.hidden = true; }); };
   }
