@@ -29,7 +29,11 @@
     if (b) b.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; var el = document.getElementById('installCard'); if (el) el.hidden = true; }); };
   }
   function showIOS() {
-    card('<b style="display:block;color:#0f172a">📲 Instala la app Immigration AI</b><span style="font-size:14px;color:#475569">En Safari toca <b>Compartir</b> <span style="font-size:16px">⬆️</span> y luego <b>"Agregar a inicio"</b>. Te queda el ícono en tu pantalla.</span>');
+    // Safari, Chrome and Edge on iPhone can all add the app (iOS 16.4+); the Share button is in a different place in each.
+    var where = /CriOS/i.test(ua) ? 'En Chrome toca <b>Compartir</b> <span style="font-size:16px">⬆️</span> (arriba, junto a la dirección) y luego <b>"Agregar a la pantalla de inicio"</b>.'
+      : /EdgiOS|FxiOS/i.test(ua) ? 'Toca el menú del navegador, luego <b>Compartir</b> <span style="font-size:16px">⬆️</span> y <b>"Agregar a la pantalla de inicio"</b>.'
+      : 'En Safari toca <b>Compartir</b> <span style="font-size:16px">⬆️</span> (abajo) y luego <b>"Agregar a inicio"</b>.';
+    card('<b style="display:block;color:#0f172a">📲 Instala la app Immigration AI</b><span style="font-size:14px;color:#475569">' + where + ' Te queda el ícono en tu pantalla.</span>');
   }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (document.readyState !== 'loading') showAndroid(); else document.addEventListener('DOMContentLoaded', showAndroid); });
   window.addEventListener('appinstalled', function () { var el = document.getElementById('installCard'); if (el) el.hidden = true; });
