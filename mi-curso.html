@@ -127,6 +127,7 @@ textarea{width:100%;font-family:inherit;font-size:20px;padding:12px;border:2px s
 .welcome{background:var(--greenbg);border:2px solid #86efac;color:#166534;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-weight:700}
 .center{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center}
 .center .card{max-width:460px}
+.simnav{display:flex;gap:8px;align-items:center;margin:0 0 10px}.simnav select{flex:1;font:inherit;font-weight:800;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff}.simnav .btn{padding:10px 16px}
 </style>
 <script src="/voices.js"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1e40af"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Immigration AI"><script src="/pwa.js" defer></script>
@@ -254,7 +255,7 @@ async function loadProgress(){
       // keep the most advanced copy (counts of completed cards)
       if (Object.keys(s.done || {}).length >= Object.keys(l.done || {}).length) P = Object.assign({ done:{}, civ:{}, sim:{} }, s);
       // the simulacro history goes with whichever copy has done more simulacros
-      if ((l.simCount || 0) > (P.simCount || 0)) { P.simCount = l.simCount; P.simSeen = l.simSeen; }
+      if ((l.simCount || 0) > (P.simCount || 0)) { P.simCount = l.simCount; P.simNum = l.simNum; }
     }
   } catch(e) {}
   P.done = P.done || {}; P.civ = P.civ || {}; P.sim = P.sim || {}; P.test = P.test === '100' ? '100' : '128'; P.state = P.state || 'Texas';
@@ -339,7 +340,7 @@ function openSection(id, idx){
     V.idx = 0;
   }
   if (id === 'civica') V.idx = Math.min(P.civ[P.test] || 0, Math.max(civBlocks().length - 1, 0));
-  if (id === 'simulacro') newSim();
+  if (id === 'simulacro') newSim(P.simNum || P.simCount || 1);
   if (id === 'cambio') buildCambio();
   if (V.sec !== 'civica' && V.sec !== 'simulacro' && V.idx >= list().length) V.idx = 0;
   if (isMix()) V.step = 4;
@@ -507,39 +508,44 @@ function civicsHtml(){
     '<div class="play"><button class="btn gold block" data-act="trivia">🎲 Trivia de este bloque</button></div>';
   return h;
 }
-// Every simulacro is different: each part takes questions the student has NOT had in earlier simulacros first
-// (saved in their progress, P.simSeen). When a part runs out of new questions, that part starts over.
-function freshPick(key, pool, n, idOf){
-  P.simSeen = P.simSeen || {};
-  const seen = new Set(P.simSeen[key] || []);
-  let fresh = shuffle(pool.filter(x => !seen.has(idOf(x))));
-  let out = fresh.slice(0, n);
-  if (out.length < n) {                                   // this part is used up: start a new round with the rest
-    const taken = new Set(out.map(idOf));
-    out = out.concat(shuffle(pool.filter(x => !taken.has(idOf(x)))).slice(0, n - out.length));
-    P.simSeen[key] = out.map(idOf);
-  } else {
-    P.simSeen[key] = Array.from(seen).concat(out.map(idOf));
-  }
+// Numbered simulacros: Simulacro N is always the same questions (so you can go back to it), and consecutive
+// simulacros use different questions: each part is shuffled once with a fixed seed and Simulacro N takes the N-th slice.
+function seededOrder(arr, seedStr){
+  let h = 1779033703; for (let i = 0; i < seedStr.length; i++) { h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  let a = h >>> 0; const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const out = arr.slice(); for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out;
+}
+function slice(pool, n, num, seedStr){
+  if (!pool.length) return [];
+  const order = seededOrder(pool, seedStr), start = ((num - 1) * n) % order.length, out = [];
+  for (let k = 0; k < Math.min(n, order.length); k++) out.push(order[(start + k) % order.length]);
   return out;
 }
-function newSim(){
+function newSim(num){
+  num = Math.max(1, num || P.simNum || P.simCount || 1);
+  const seed = 'u:' + (user ? user.id : 'anon') + ':';
   const card = id => { for (const s of Object.values(SECTIONS)) { const c = (s.cards||[]).find(x => x.id === id); if (c) return c; } return null; };
   const items = [];
   ['s1','s2','s3','s4','s5','s6','n1'].forEach(id => items.push({ part:'Saludo y juramento', card:card(id) }));
-  freshPick('civ' + P.test, CIV[P.test] || [], 6, q => String(q.n || q.q)).forEach(q => items.push({ part:'Cívica', civ:q }));
-  freshPick('read', SECTIONS.lectura.cards, 1, c => c.id).forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
-  freshPick('write', SECTIONS.escritura.cards, 1, c => typeof c === 'string' ? c : (c.id || c.q)).forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
-  freshPick('n400', ['nombre','datos','direccion','familia','trabajo','viajes','impuestos'].flatMap(id => SECTIONS[id].cards.filter(c => !c.student && c.id !== 'n2')), 7, c => c.id).forEach(c => items.push({ part:'Tu N-400', card:c }));
-  freshPick('hye', SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'c1'), 4, c => c.id).forEach(c => items.push({ part:'Have you ever…?', card:c }));
-  freshPick('jur', SECTIONS.juramento.cards.filter(c => c.kind !== 'rule'), 2, c => c.id).forEach(c => items.push({ part:'Juramento', card:c }));
+  slice(CIV[P.test] || [], 6, num, seed + 'civ' + P.test).forEach(q => items.push({ part:'Cívica', civ:q }));
+  slice(SECTIONS.lectura.cards, 1, num, seed + 'read').forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
+  slice(SECTIONS.escritura.cards, 1, num, seed + 'write').forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
+  slice(['nombre','datos','direccion','familia','trabajo','viajes','impuestos'].flatMap(id => SECTIONS[id].cards.filter(c => !c.student && c.id !== 'n2')), 7, num, seed + 'n400').forEach(c => items.push({ part:'Tu N-400', card:c }));
+  slice(SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'c1'), 4, num, seed + 'hye').forEach(c => items.push({ part:'Have you ever…?', card:c }));
+  slice(SECTIONS.juramento.cards.filter(c => c.kind !== 'rule'), 2, num, seed + 'jur').forEach(c => items.push({ part:'Juramento', card:c }));
   ['e1','e4'].forEach(id => items.push({ part:'Resultado', card:card(id) }));
-  P.simCount = (P.simCount || 0) + 1;
+  P.simNum = num; P.simCount = Math.max(P.simCount || 0, num);
   saveProgress();
-  V.sim = { items:items.filter(x => x.card || x.civ), good:0, miss:[], num:P.simCount };
-  // each simulacro is a different officer: voices 1, 2, 3 in turn
+  V.sim = { items:items.filter(x => x.card || x.civ), good:0, miss:[], num:num };
   // "Variar" chosen: every phrase in a different voice, also here. Otherwise each simulacro is a different officer.
-  if (window.OfficerVoice) { V.sim.voice = OfficerVoice.get() === 'mix' ? null : OfficerVoice.forSim(P.simCount); OfficerVoice.force(V.sim.voice); audioCache.clear(); }
+  if (window.OfficerVoice) { V.sim.voice = OfficerVoice.get() === 'mix' ? null : OfficerVoice.forSim(num); OfficerVoice.force(V.sim.voice); audioCache.clear(); }
+}
+// Choose a simulacro: ‹ Simulacro N › with a list to jump to any of them.
+function simPickerHtml(){
+  const n = V.sim.num, max = Math.max(12, (P.simCount || 1) + 1);
+  return '<div class="simnav"><button class="btn ghost" data-act="prevSim"' + (n <= 1 ? ' disabled' : '') + '>‹</button>' +
+    '<select id="simSel">' + Array.from({ length:max }, (_, i) => '<option value="' + (i + 1) + '"' + (i + 1 === n ? ' selected' : '') + '>Simulacro ' + (i + 1) + ((i + 1) <= (P.simCount || 0) && (i + 1) !== n ? ' ✓' : '') + '</option>').join('') + '</select>' +
+    '<button class="btn ghost" data-act="nextSim">›</button></div>';
 }
 function buildCambio(){
   const no = shuffle(SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'h12' && c.id !== 'c1')).slice(0, 8);
@@ -551,7 +557,7 @@ function simEndHtml(){
   return '<div class="banner green">🎉 Terminaste el simulacro ' + (S.num || '') + ': te salieron bien <b>' + S.good + ' de ' + n + '</b>.</div>' +
     (S.miss.length ? '<div class="card"><b>Para repasar:</b><ul>' + S.miss.map(t => '<li lang="en">' + esc(t) + '</li>').join('') + '</ul></div>' : '') +
     '<p class="sub" style="margin-top:10px">El próximo simulacro trae preguntas distintas a las que ya te salieron.</p>' +
-    '<div class="self"><button class="btn ghost" data-act="home">Volver al curso</button><button class="btn" data-act="newSim">Otro simulacro</button></div>';
+    '<div class="self"><button class="btn ghost" data-act="home">Volver al curso</button><button class="btn" data-act="newSim">Siguiente simulacro →</button></div>';
 }
 
 function render(){
@@ -560,7 +566,7 @@ function render(){
   if (V.sec === 'simulacro' && V.idx >= L.length) { $('app').innerHTML = h + simEndHtml(); bottom.classList.add('hidden'); wire(); return; }
   if (V.sec === 'civica') h += civicsHtml();
   else if (V.sec === 'simulacro') {
-    const it = L[V.idx]; h += '<div class="banner blue">Simulacro ' + (V.sim.num || '') + (V.sim.voice ? ' · 🎧 Voz ' + V.sim.voice : '') + ' · ' + esc(it.part) + ' · ' + (V.idx + 1) + ' de ' + L.length + '</div>';
+    const it = L[V.idx]; if (V.idx === 0) h += simPickerHtml(); h += '<div class="banner blue">Simulacro ' + (V.sim.num || '') + (V.sim.voice ? ' · 🎧 Voz ' + V.sim.voice : '') + ' · ' + esc(it.part) + ' · ' + (V.idx + 1) + ' de ' + L.length + '</div>';
     if (it.civ) h += civItem(it.civ, 'sim', { hideQ:true, reveal:V.reveal }) + (V.reveal ? '<div class="self"><button class="btn ghost" data-act="bad">❌ No me salió</button><button class="btn green" data-act="good">✅ Me salió</button></div>' : '<div class="play"><button class="btn block gold" data-act="reveal">Revisar</button></div>');
     else if (it.kind === 'read') h += readHtml(it.card);
     else if (it.kind === 'write') h += writeHtml(it.card);
@@ -597,6 +603,7 @@ function preloadCurrent(){
 function wire(){
   const A = $('app');
   A.querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
+  const ss = document.getElementById('simSel'); if (ss) ss.onchange = () => { newSim(+ss.value); V.idx = 0; V.reveal = false; V.step = 4; V.askFor = null; render(); autoPlay(); };
   A.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const c = cur(); speak(c.a[+b.dataset.ans].en, true); });
   A.querySelectorAll('[data-nat]').forEach(b => b.onclick = () => { const c = cur(); const [i, j] = b.dataset.nat.split(':').map(Number); const n = naturalFor(c.a[i])[j]; if (n) speak(n.en, true); });
   A.querySelectorAll('[data-alt]').forEach(b => b.onclick = () => { const c = cur(); speak(c.v[+b.dataset.alt]); });
@@ -631,7 +638,7 @@ function act(a){
     return;
   }
   if (a === 'home') return goHome();
-  if (a === 'newSim') { newSim(); V.idx = 0; V.reveal = false; V.step = 4; render(); autoPlay(); return; }
+  if (a === 'newSim' || a === 'nextSim' || a === 'prevSim') { newSim(a === 'prevSim' ? V.sim.num - 1 : V.sim.num + 1); V.idx = 0; V.reveal = false; V.step = 4; V.askFor = null; render(); autoPlay(); return; }
 }
 function markAndNext(ok){
   const c = cur();
