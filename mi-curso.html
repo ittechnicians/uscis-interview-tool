@@ -330,6 +330,7 @@ function renderHome(){
 function openSection(id, idx){
   stopAudio();
   V = Object.assign(V, { screen:'study', sec:id, idx:idx || 0, step:1, reveal:false, askFor:null, trivia:null, typed:'', fb:null, shuf:null });
+  if (window.OfficerVoice && id !== 'simulacro') OfficerVoice.force(null);   // outside the simulacro: the student's own voice choice
   // Reading and dictation come in random order, like the officer picks them: first the ones not done yet.
   const sk = SECTIONS[id] && SECTIONS[id].kind;
   if (sk === 'read' || sk === 'write') {
@@ -354,7 +355,9 @@ function kindOf(){ const s = SECTIONS[V.sec]; if (V.sec === 'simulacro') { const
 function askText(c){
   if (!c || !c.q || c.kind === 'rule') return c ? c.q : '';
   if (V.step === 4 && !V.reveal) {
-    if (V.askFor !== c.id) { const all = [c.q].concat(c.v || []); V.askFor = c.id; V.askText = all[Math.floor(Math.random() * all.length)]; }
+    // In the simulacro the officer says each question a different way in each simulacro (1st: the usual form, 2nd: another way…).
+    const all = [c.q].concat(c.v || []);
+    if (V.askFor !== c.id) { V.askFor = c.id; V.askText = V.sec === 'simulacro' && V.sim && V.sim.num ? all[(V.sim.num - 1) % all.length] : all[Math.floor(Math.random() * all.length)]; }
     return V.askText;
   }
   return c.q;
@@ -523,7 +526,7 @@ function freshPick(key, pool, n, idOf){
 function newSim(){
   const card = id => { for (const s of Object.values(SECTIONS)) { const c = (s.cards||[]).find(x => x.id === id); if (c) return c; } return null; };
   const items = [];
-  ['s1','s3','s4','s5','s6','n1'].forEach(id => items.push({ part:'Saludo y juramento', card:card(id) }));
+  ['s1','s2','s3','s4','s5','s6','n1'].forEach(id => items.push({ part:'Saludo y juramento', card:card(id) }));
   freshPick('civ' + P.test, CIV[P.test] || [], 6, q => String(q.n || q.q)).forEach(q => items.push({ part:'Cívica', civ:q }));
   freshPick('read', SECTIONS.lectura.cards, 1, c => c.id).forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
   freshPick('write', SECTIONS.escritura.cards, 1, c => typeof c === 'string' ? c : (c.id || c.q)).forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
@@ -534,6 +537,9 @@ function newSim(){
   P.simCount = (P.simCount || 0) + 1;
   saveProgress();
   V.sim = { items:items.filter(x => x.card || x.civ), good:0, miss:[], num:P.simCount };
+  // each simulacro is a different officer: voices 1, 2, 3 in turn
+  // "Variar" chosen: every phrase in a different voice, also here. Otherwise each simulacro is a different officer.
+  if (window.OfficerVoice) { V.sim.voice = OfficerVoice.get() === 'mix' ? null : OfficerVoice.forSim(P.simCount); OfficerVoice.force(V.sim.voice); audioCache.clear(); }
 }
 function buildCambio(){
   const no = shuffle(SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'h12' && c.id !== 'c1')).slice(0, 8);
@@ -554,7 +560,7 @@ function render(){
   if (V.sec === 'simulacro' && V.idx >= L.length) { $('app').innerHTML = h + simEndHtml(); bottom.classList.add('hidden'); wire(); return; }
   if (V.sec === 'civica') h += civicsHtml();
   else if (V.sec === 'simulacro') {
-    const it = L[V.idx]; h += '<div class="banner blue">Simulacro ' + (V.sim.num || '') + ' · ' + esc(it.part) + ' · ' + (V.idx + 1) + ' de ' + L.length + '</div>';
+    const it = L[V.idx]; h += '<div class="banner blue">Simulacro ' + (V.sim.num || '') + (V.sim.voice ? ' · 🎧 Voz ' + V.sim.voice : '') + ' · ' + esc(it.part) + ' · ' + (V.idx + 1) + ' de ' + L.length + '</div>';
     if (it.civ) h += civItem(it.civ, 'sim', { hideQ:true, reveal:V.reveal }) + (V.reveal ? '<div class="self"><button class="btn ghost" data-act="bad">❌ No me salió</button><button class="btn green" data-act="good">✅ Me salió</button></div>' : '<div class="play"><button class="btn block gold" data-act="reveal">Revisar</button></div>');
     else if (it.kind === 'read') h += readHtml(it.card);
     else if (it.kind === 'write') h += writeHtml(it.card);
