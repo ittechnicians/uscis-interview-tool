@@ -253,6 +253,8 @@ async function loadProgress(){
       const s = data.course, l = P;
       // keep the most advanced copy (counts of completed cards)
       if (Object.keys(s.done || {}).length >= Object.keys(l.done || {}).length) P = Object.assign({ done:{}, civ:{}, sim:{} }, s);
+      // the simulacro history goes with whichever copy has done more simulacros
+      if ((l.simCount || 0) > (P.simCount || 0)) { P.simCount = l.simCount; P.simSeen = l.simSeen; }
     }
   } catch(e) {}
   P.done = P.done || {}; P.civ = P.civ || {}; P.sim = P.sim || {}; P.test = P.test === '100' ? '100' : '128'; P.state = P.state || 'Texas';
@@ -502,19 +504,36 @@ function civicsHtml(){
     '<div class="play"><button class="btn gold block" data-act="trivia">🎲 Trivia de este bloque</button></div>';
   return h;
 }
+// Every simulacro is different: each part takes questions the student has NOT had in earlier simulacros first
+// (saved in their progress, P.simSeen). When a part runs out of new questions, that part starts over.
+function freshPick(key, pool, n, idOf){
+  P.simSeen = P.simSeen || {};
+  const seen = new Set(P.simSeen[key] || []);
+  let fresh = shuffle(pool.filter(x => !seen.has(idOf(x))));
+  let out = fresh.slice(0, n);
+  if (out.length < n) {                                   // this part is used up: start a new round with the rest
+    const taken = new Set(out.map(idOf));
+    out = out.concat(shuffle(pool.filter(x => !taken.has(idOf(x)))).slice(0, n - out.length));
+    P.simSeen[key] = out.map(idOf);
+  } else {
+    P.simSeen[key] = Array.from(seen).concat(out.map(idOf));
+  }
+  return out;
+}
 function newSim(){
-  const pick = (arr, n) => shuffle(arr).slice(0, n);
   const card = id => { for (const s of Object.values(SECTIONS)) { const c = (s.cards||[]).find(x => x.id === id); if (c) return c; } return null; };
   const items = [];
   ['s1','s3','s4','s5','s6','n1'].forEach(id => items.push({ part:'Saludo y juramento', card:card(id) }));
-  pick(CIV[P.test] || [], 6).forEach(q => items.push({ part:'Cívica', civ:q }));
-  pick(SECTIONS.lectura.cards, 1).forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
-  pick(SECTIONS.escritura.cards, 1).forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
-  pick(['nombre','datos','direccion','familia','trabajo','viajes','impuestos'].flatMap(id => SECTIONS[id].cards.filter(c => !c.student && c.id !== 'n2')), 7).forEach(c => items.push({ part:'Tu N-400', card:c }));
-  pick(SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'c1'), 4).forEach(c => items.push({ part:'Have you ever…?', card:c }));
-  pick(SECTIONS.juramento.cards.filter(c => c.kind !== 'rule'), 2).forEach(c => items.push({ part:'Juramento', card:c }));
+  freshPick('civ' + P.test, CIV[P.test] || [], 6, q => String(q.n || q.q)).forEach(q => items.push({ part:'Cívica', civ:q }));
+  freshPick('read', SECTIONS.lectura.cards, 1, c => c.id).forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
+  freshPick('write', SECTIONS.escritura.cards, 1, c => typeof c === 'string' ? c : (c.id || c.q)).forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
+  freshPick('n400', ['nombre','datos','direccion','familia','trabajo','viajes','impuestos'].flatMap(id => SECTIONS[id].cards.filter(c => !c.student && c.id !== 'n2')), 7, c => c.id).forEach(c => items.push({ part:'Tu N-400', card:c }));
+  freshPick('hye', SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'c1'), 4, c => c.id).forEach(c => items.push({ part:'Have you ever…?', card:c }));
+  freshPick('jur', SECTIONS.juramento.cards.filter(c => c.kind !== 'rule'), 2, c => c.id).forEach(c => items.push({ part:'Juramento', card:c }));
   ['e1','e4'].forEach(id => items.push({ part:'Resultado', card:card(id) }));
-  V.sim = { items:items.filter(x => x.card || x.civ), good:0, miss:[] };
+  P.simCount = (P.simCount || 0) + 1;
+  saveProgress();
+  V.sim = { items:items.filter(x => x.card || x.civ), good:0, miss:[], num:P.simCount };
 }
 function buildCambio(){
   const no = shuffle(SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2.cards).filter(c => c.kind !== 'rule' && c.id !== 'h12' && c.id !== 'c1')).slice(0, 8);
@@ -523,8 +542,9 @@ function buildCambio(){
 }
 function simEndHtml(){
   const S = V.sim, n = S.items.length;
-  return '<div class="banner green">🎉 Terminaste el simulacro: te salieron bien <b>' + S.good + ' de ' + n + '</b>.</div>' +
+  return '<div class="banner green">🎉 Terminaste el simulacro ' + (S.num || '') + ': te salieron bien <b>' + S.good + ' de ' + n + '</b>.</div>' +
     (S.miss.length ? '<div class="card"><b>Para repasar:</b><ul>' + S.miss.map(t => '<li lang="en">' + esc(t) + '</li>').join('') + '</ul></div>' : '') +
+    '<p class="sub" style="margin-top:10px">El próximo simulacro trae preguntas distintas a las que ya te salieron.</p>' +
     '<div class="self"><button class="btn ghost" data-act="home">Volver al curso</button><button class="btn" data-act="newSim">Otro simulacro</button></div>';
 }
 
@@ -534,7 +554,7 @@ function render(){
   if (V.sec === 'simulacro' && V.idx >= L.length) { $('app').innerHTML = h + simEndHtml(); bottom.classList.add('hidden'); wire(); return; }
   if (V.sec === 'civica') h += civicsHtml();
   else if (V.sec === 'simulacro') {
-    const it = L[V.idx]; h += '<div class="banner blue">Simulacro · ' + esc(it.part) + ' · ' + (V.idx + 1) + ' de ' + L.length + '</div>';
+    const it = L[V.idx]; h += '<div class="banner blue">Simulacro ' + (V.sim.num || '') + ' · ' + esc(it.part) + ' · ' + (V.idx + 1) + ' de ' + L.length + '</div>';
     if (it.civ) h += civItem(it.civ, 'sim', { hideQ:true, reveal:V.reveal }) + (V.reveal ? '<div class="self"><button class="btn ghost" data-act="bad">❌ No me salió</button><button class="btn green" data-act="good">✅ Me salió</button></div>' : '<div class="play"><button class="btn block gold" data-act="reveal">Revisar</button></div>');
     else if (it.kind === 'read') h += readHtml(it.card);
     else if (it.kind === 'write') h += writeHtml(it.card);

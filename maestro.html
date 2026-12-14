@@ -490,27 +490,42 @@ function civicsView(){
     '<div class="tip">💡 Primero el oficial pregunta, todos repiten la respuesta corta en inglés, y luego cada uno contesta solo. Al final del bloque, la trivia pregunta las mismas 3 en otro orden y sin mostrar la pregunta.</div>';
   return h;
 }
+// Every simulacro is different for the group: each part takes questions the group has NOT had in earlier simulacros first
+// (saved with the group's progress, P.simSeen). When a part runs out of new questions, that part starts over.
+function freshPick(key, pool, n, idOf){
+  P.simSeen = P.simSeen || {};
+  const shuffle = a => a.slice().sort(() => Math.random() - 0.5);
+  const seen = new Set(P.simSeen[key] || []);
+  let out = shuffle(pool.filter(x => !seen.has(idOf(x)))).slice(0, n);
+  if (out.length < n) {
+    const taken = new Set(out.map(idOf));
+    out = out.concat(shuffle(pool.filter(x => !taken.has(idOf(x)))).slice(0, n - out.length));
+    P.simSeen[key] = out.map(idOf);
+  } else P.simSeen[key] = Array.from(seen).concat(out.map(idOf));
+  return out;
+}
 function newSim(){
   // Order seen in real interviews: greeting/oath → civics → reading/writing → N-400 → result.
-  const pick = (arr, n) => arr.slice().sort(() => Math.random() - 0.5).slice(0, n);
   const card = id => { for (const s of Object.values(SECTIONS)) { const c = (s.cards||[]).find(x => x.id === id); if (c) return c; } return null; };
   const items = [];
   ['s1','s3','s4','s5','s6','n1'].forEach(id => items.push({ part:'Saludo y juramento', card:card(id) }));
-  const covered = civBlocks().slice(0, Math.max(P.civ[S.test] || 0, 1)).flat();
-  pick(covered.length >= 6 ? covered : (CIV[S.test] || []), 6).forEach(q => items.push({ part:'Cívica', civ:q }));
-  pick(SECTIONS.lectura.cards, 1).forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
-  pick(SECTIONS.escritura.cards, 1).forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
+  const covered = civBlocks().slice(0, Math.max(P.civ[S.test] || 0, 1)).flat();   // civics: only what the group has already studied
+  freshPick('civ' + S.test, covered.length >= 6 ? covered : (CIV[S.test] || []), 6, q => String(q.n || q.q)).forEach(q => items.push({ part:'Cívica', civ:q }));
+  freshPick('read', SECTIONS.lectura.cards, 1, c => c.id).forEach(c => items.push({ part:'Lectura', card:c, kind:'read' }));
+  freshPick('write', SECTIONS.escritura.cards, 1, c => typeof c === 'string' ? c : (c.id || c.q)).forEach(c => items.push({ part:'Escritura', card:c, kind:'write' }));
   const n400 = ['nombre','datos','direccion','familia','trabajo','viajes','impuestos'].flatMap(id => SECTIONS[id].cards.filter(c => !c.student && c.id !== 'n2'));
-  pick(n400, 7).forEach(c => items.push({ part:'Tu N-400', card:c }));
-  pick(SECTIONS.haveyouever.cards.filter(c => c.kind !== 'rule'), 4).forEach(c => items.push({ part:'Have you ever…?', card:c }));
-  pick(SECTIONS.juramento.cards.filter(c => c.kind !== 'rule'), 2).forEach(c => items.push({ part:'Juramento', card:c }));
+  freshPick('n400', n400, 7, c => c.id).forEach(c => items.push({ part:'Tu N-400', card:c }));
+  freshPick('hye', SECTIONS.haveyouever.cards.concat(SECTIONS.haveyouever2 ? SECTIONS.haveyouever2.cards : []).filter(c => c.kind !== 'rule' && c.id !== 'c1'), 4, c => c.id).forEach(c => items.push({ part:'Have you ever…?', card:c }));
+  freshPick('jur', SECTIONS.juramento.cards.filter(c => c.kind !== 'rule'), 2, c => c.id).forEach(c => items.push({ part:'Juramento', card:c }));
   ['e1','e4'].forEach(id => items.push({ part:'Resultado', card:card(id) }));
-  sim = { items:items.filter(x => x.card || x.civ), i:0 };
+  P.simCount = (P.simCount || 0) + 1;
+  sim = { items:items.filter(x => x.card || x.civ), i:0, num:P.simCount };
+  saveProgress();
 }
 function simView(){
   if (!sim) newSim();
   const it = sim.items[sim.i];
-  let h = '<div class="banner blue">Simulacro: ' + esc(it.part) + ' · ' + (sim.i + 1) + ' de ' + sim.items.length +
+  let h = '<div class="banner blue">Simulacro ' + (sim.num || '') + ': ' + esc(it.part) + ' · ' + (sim.i + 1) + ' de ' + sim.items.length +
     ' <button class="pbtn sm ghost" style="float:right" data-act="newSim">Nuevo simulacro</button></div>';
   if (it.civ) return h + '<div class="block">' + civItem(it.civ, 'sim', { hideQ:true, reveal:S.reveal }) + '</div>';
   if (it.kind === 'read') return h + readCard(it.card);
