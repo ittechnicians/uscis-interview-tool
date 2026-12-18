@@ -431,10 +431,7 @@ const SENTENCES = [
 function whereRef(d, es){
   if (!d || !d.where) return '';
   let r = d.where.ref;
-  if (es) r = r.replace(/Form N-400/g,'Formulario N-400').replace(/N-400 Instructions/g,'Instrucciones del N-400').replace(/\bPart\b/g,'Parte').replace(/\bItems?\b/g,'punto').replace(/ and /g,' y ')
-    .replace('Civics test (official USCIS questions)','Examen de cívica (preguntas oficiales de USCIS)').replace('Civics test','examen de cívica').replace(/^Interview$/,'Entrevista').replace('table of results','tabla de resultados')
-    .replace('title:','título:').replace(/^Law:/,'Ley:').replace('header','encabezado').replace('all parts','todas las partes').replace('(eligibility)','(elegibilidad)').replace('Good Moral Character questions','preguntas de buen carácter moral');
-  if (/^Form N-400/.test(d.where.ref)) r += es ? ' (edición 04/01/24)' : ' (edition 04/01/24)';
+  if (es) r = r.replace(/N-400 Instructions/g,'Instrucciones del N-400').replace(/Form N-400/g,'Formulario N-400').replace('(good moral character questions)','(preguntas de buen carácter moral)').replace('eligibility and "Information About You" sections','secciones de elegibilidad e "Information About You"').replace('eligibility section','sección de elegibilidad').replace('marital history section','sección de historial matrimonial').replace('residence section','sección de residencia').replace('(other names used)','(otros nombres usados)').replace('(all parts)','(todas las partes)').replace('title:','título:').replace('header','encabezado').replace('Civics test (official USCIS questions)','Examen de cívica (preguntas oficiales de USCIS)').replace('; Civics test','; examen de cívica').replace(/^Interview$/,'Entrevista').replace(/^Law:/,'Ley:').replace('(good moral character)','(buen carácter moral)');
   return r;
 }
 function whereHtml(d, es, cls){

@@ -10,7 +10,7 @@
 //   gmc:true             officer gives this exact short definition if the applicant asks what the term means
 //   interview:true       officer may ask the applicant to explain this term
 //   quiz:false           hide from the student quiz/study list
-//   where {ref,en,es,q}  where the word appears on Form N-400 (edition 04/01/24) or other official source; q = exact form wording
+//   where {ref,en,es,q}  where the word appears on Form N-400 (section name only: item numbers change between editions) or other official source; q = exact form wording
 //   src                  where the "official" wording comes from (USCIS page, N-400 Instructions, law), or plain-language when USCIS gives none
 (function (root, factory) {
   var data = factory();
@@ -60,7 +60,7 @@
   },
   "src": "USCIS Glossary",
   "where": {
-   "ref": "Form N-400, Part 1 and Part 2",
+   "ref": "Form N-400 — eligibility and \"Information About You\" sections",
    "en": "The form asks when you became a lawful permanent resident.",
    "es": "El formulario pregunta cuándo te hiciste residente permanente legal."
   }
@@ -97,7 +97,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 1 — Information About Your Eligibility",
+   "ref": "Form N-400 — eligibility section",
    "en": "The first part asks on what basis you are eligible.",
    "es": "La primera parte pregunta con qué base eres elegible."
   }
@@ -125,7 +125,7 @@
   },
   "src": "USCIS – A Guide to Naturalization (M-476); USCIS – Naturalization Oath of Allegiance (INA 337)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 32 and 34",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you understand the full Oath of Allegiance and are willing to take it.",
    "es": "Pregunta si entiendes el Juramento de Lealtad completo y si estás dispuesto a hacerlo."
   }
@@ -145,7 +145,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 32 and 34",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Part of the Oath of Allegiance questions.",
    "es": "Parte de las preguntas del Juramento de Lealtad."
   }
@@ -161,9 +161,9 @@
    "en": "Behaving honestly and following the law.",
    "es": "Comportarse con honestidad y respetar la ley."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24); USCIS – A Guide to Naturalization (M-476)",
+  "src": "USCIS – Form N-400 Instructions; USCIS – A Guide to Naturalization (M-476)",
   "where": {
-   "ref": "Form N-400, Part 9 (Good Moral Character questions); N-400 Instructions",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "All of Part 9 checks your good moral character.",
    "es": "Toda la Parte 9 revisa tu buen carácter moral."
   }
@@ -184,7 +184,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 7.g",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever harmed people because of their race, religion, national origin, social group, or political opinion.",
    "es": "Pregunta si alguna vez hiciste daño a personas por su raza, religión, origen nacional, grupo social u opinión política."
   }
@@ -206,9 +206,9 @@
    "en": "A government with total control.",
    "es": "Un gobierno con control total."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "src": "USCIS – Form N-400 Instructions",
   "where": {
-   "ref": "Form N-400, Part 9, Item 5.a",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about the Communist or totalitarian party.",
    "es": "Pregunta por el partido comunista o totalitario.",
    "q": "Have you EVER been a member of, involved in, or in any way associated with any Communist or totalitarian party anywhere in the world?"
@@ -227,9 +227,9 @@
    "en": "A government with no private property.",
    "es": "Un gobierno sin propiedad privada."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "src": "USCIS – Form N-400 Instructions",
   "where": {
-   "ref": "Form N-400, Part 9, Item 5.a",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about the Communist or totalitarian party.",
    "es": "Pregunta por el partido comunista o totalitario.",
    "q": "Have you EVER been a member of, involved in, or in any way associated with any Communist or totalitarian party anywhere in the world?"
@@ -254,7 +254,7 @@
   ],
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 6.a to 6.c",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about using weapons or explosives to harm people, kidnapping, hijacking, or sabotage.",
    "es": "Pregunta por usar armas o explosivos para hacer daño, secuestros o sabotajes."
   }
@@ -279,7 +279,7 @@
   },
   "src": "18 U.S.C. 1091 (federal law)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 7.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever involved in genocide.",
    "es": "Pregunta si alguna vez participaste en genocidio."
   }
@@ -299,7 +299,7 @@
   },
   "src": "18 U.S.C. 2340 (federal law)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 7.a",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever involved in torture.",
    "es": "Pregunta si alguna vez participaste en tortura."
   }
@@ -324,7 +324,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever arrested, cited, detained, or charged.",
    "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
   }
@@ -353,7 +353,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever arrested, cited, detained, or charged.",
    "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
   }
@@ -374,7 +374,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever arrested, cited, detained, or charged.",
    "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
   }
@@ -394,7 +394,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "If you answer Yes to 15.b, you list what happened, for example if you were convicted.",
    "es": "Si contestas Sí al 15.b, anotas qué pasó, por ejemplo si te declararon culpable."
   },
@@ -423,7 +423,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.a and 15.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about crimes, even ones you were not arrested for.",
    "es": "Pregunta por delitos, incluso si no te arrestaron."
   }
@@ -444,7 +444,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 16",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you finished any suspended sentence, probation, or parole.",
    "es": "Pregunta si terminaste una sentencia suspendida, probatoria o libertad condicional."
   },
@@ -468,7 +468,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 16",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you finished any suspended sentence, probation, or parole.",
    "es": "Pregunta si terminaste una sentencia suspendida, probatoria o libertad condicional."
   },
@@ -498,7 +498,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 20 and 21",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever in removal or deportation proceedings, or deported.",
    "es": "Pregunta si alguna vez estuviste en proceso de deportación o te deportaron."
   },
@@ -521,7 +521,7 @@
   },
   "src": "USCIS – Refugees and Asylum",
   "where": {
-   "ref": "Form N-400, Part 1 (eligibility)",
+   "ref": "Form N-400 — eligibility section",
    "en": "Some applicants became permanent residents through asylum.",
    "es": "Algunos solicitantes se hicieron residentes permanentes por asilo."
   }
@@ -540,7 +540,7 @@
   },
   "src": "INA 101(a)(42) – refugee definition",
   "where": {
-   "ref": "Form N-400, Part 1 (eligibility)",
+   "ref": "Form N-400 — eligibility section",
    "en": "Some applicants became permanent residents as refugees.",
    "es": "Algunos solicitantes se hicieron residentes permanentes como refugiados."
   }
@@ -566,7 +566,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 5.a and 8",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever a member of or associated with certain parties or groups.",
    "es": "Pregunta si alguna vez fuiste miembro o estuviste asociado a ciertos partidos o grupos."
   }
@@ -594,7 +594,7 @@
   },
   "src": "USCIS – Naturalization Oath of Allegiance (INA 337)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 35",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you are willing to bear arms for the U.S. when the law requires it.",
    "es": "Pregunta si estás dispuesto a portar armas por EE. UU. cuando la ley lo requiera."
   }
@@ -618,7 +618,7 @@
   },
   "src": "USCIS – A Guide to Naturalization (M-476)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 22.a to 22.c",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks men who lived in the U.S. between ages 18 and 26 if they registered.",
    "es": "Pregunta a los hombres que vivieron en EE. UU. entre los 18 y 26 años si se inscribieron.",
    "q": "Are you a person born as a male who lived in the United States at any time between your 18th and 26th birthdays?"
@@ -640,7 +640,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "Asks about your current spouse.",
    "es": "Pregunta por tu cónyuge actual."
   }
@@ -658,9 +658,9 @@
    "en": "Living in the U.S. without long trips away.",
    "es": "Vivir en EE. UU. sin viajes largos."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24); USCIS – A Guide to Naturalization (M-476)",
+  "src": "USCIS – Form N-400 Instructions; USCIS – A Guide to Naturalization (M-476)",
   "where": {
-   "ref": "Form N-400, Part 8 — Time Outside the United States; N-400 Instructions",
+   "ref": "Form N-400 — \"Time Outside the United States\"; N-400 Instructions",
    "en": "Your trips outside the U.S. show if you kept continuous residence.",
    "es": "Tus viajes fuera de EE. UU. muestran si mantuviste la residencia continua."
   }
@@ -683,7 +683,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 3 and 4",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about overdue taxes and about calling yourself a nonresident on a tax return.",
    "es": "Pregunta por impuestos atrasados y por declararte no residente en los impuestos."
   }
@@ -710,7 +710,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.b and 17.e",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about smuggling drugs, and about helping anyone enter the U.S. illegally.",
    "es": "Pregunta por pasar drogas y por ayudar a alguien a entrar ilegalmente a EE. UU."
   }
@@ -731,8 +731,8 @@
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
    "ref": "Law: INA 101(f) (good moral character)",
-   "en": "It is no longer a question on the current N-400 (edition 04/01/24), but the law still says a habitual drunkard cannot show good moral character.",
-   "es": "Ya no es una pregunta del N-400 actual (edición 04/01/24), pero la ley sigue diciendo que un \"habitual drunkard\" no puede demostrar buen carácter moral."
+   "en": "It is not a question on the current N-400, but the law still says a habitual drunkard cannot show good moral character.",
+   "es": "No es una pregunta del N-400 actual, pero la ley sigue diciendo que un \"habitual drunkard\" no puede demostrar buen carácter moral."
   }
  },
  {
@@ -749,7 +749,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.h",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever misrepresented facts to get a public benefit.",
    "es": "Pregunta si alguna vez diste datos falsos para obtener un beneficio público."
   }
@@ -767,7 +767,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 7.f",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever stopped someone from practicing their religion.",
    "es": "Pregunta si alguna vez le impediste a alguien practicar su religión."
   }
@@ -788,7 +788,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 6.a, 10 and 11",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever used, sold, or gave weapons to harm people.",
    "es": "Pregunta si alguna vez usaste, vendiste o diste armas para hacer daño.",
    "q": "Have you EVER used a weapon or explosive with intent to harm another person or cause damage to property?"
@@ -807,9 +807,9 @@
    "en": "No freedom.",
    "es": "Sin libertad."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "src": "USCIS – Form N-400 Instructions",
   "where": {
-   "ref": "Form N-400, Part 9, Item 5.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever supported world communism or ending all government.",
    "es": "Pregunta si alguna vez apoyaste el comunismo mundial o acabar con todo gobierno."
   }
@@ -828,7 +828,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 32 and 34",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Part of the Oath of Allegiance questions.",
    "es": "Parte de las preguntas del Juramento de Lealtad."
   }
@@ -851,7 +851,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 2",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "q": "Have you EVER registered to vote or voted in any Federal, state, or local election in the United States?"
   }
  },
@@ -868,7 +868,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 19",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever lied to U.S. officials to enter the U.S. or get an immigration benefit.",
    "es": "Pregunta si alguna vez le mentiste a funcionarios de EE. UU. para entrar al país o recibir un beneficio migratorio."
   }
@@ -893,7 +893,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 9 and 15.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about places where people were detained, and about your own arrests.",
    "es": "Pregunta por lugares donde retenían a personas y por tus propios arrestos."
   }
@@ -917,7 +917,7 @@
   },
   "src": "USCIS – A Guide to Naturalization (M-476); USCIS – Civics test, official answers",
   "where": {
-   "ref": "Form N-400, Part 9, Item 31; Civics test",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions); Civics test",
    "en": "Asks if you support the Constitution and form of government of the United States.",
    "es": "Pregunta si apoyas la Constitución y la forma de gobierno de Estados Unidos."
   }
@@ -941,7 +941,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "Asks about your prior spouses.",
    "es": "Pregunta por tus cónyuges anteriores."
   }
@@ -965,7 +965,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "Asks how your previous marriages ended.",
    "es": "Pregunta cómo terminaron tus matrimonios anteriores."
   }
@@ -1080,7 +1080,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 2 — Information About You",
+   "ref": "Form N-400 — \"Information About You\" (other names used)",
    "en": "Asks for other names you have used since birth.",
    "es": "Pide otros nombres que hayas usado desde que naciste."
   }
@@ -1116,7 +1116,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 3 — Biographic Information",
+   "ref": "Form N-400 — \"Biographic Information\"",
    "en": "Asks your ethnicity and race.",
    "es": "Pregunta tu etnia y raza."
   }
@@ -1140,7 +1140,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 4 — Information About Your Residence",
+   "ref": "Form N-400 — residence section",
    "en": "Asks where you live now and where you lived before.",
    "es": "Pregunta dónde vives ahora y dónde viviste antes."
   }
@@ -1164,7 +1164,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.d and 19",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about marrying, or lying, to get an immigration benefit.",
    "es": "Pregunta por casarse, o mentir, para obtener un beneficio migratorio."
   }
@@ -1215,7 +1215,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 4",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you did not file a tax return because you considered yourself a nonresident.",
    "es": "Pregunta si no declaraste impuestos por considerarte no residente."
   }
@@ -1243,7 +1243,7 @@
    "owe overdue taxes"
   ],
   "where": {
-   "ref": "Form N-400, Part 9, Item 3",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "q": "Do you currently owe any overdue Federal, state, or local taxes in the United States?"
   }
  },
@@ -1266,7 +1266,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 2",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "q": "Have you EVER registered to vote or voted in any Federal, state, or local election in the United States?"
   }
  },
@@ -1285,7 +1285,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 2 and 22.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you registered to vote, and (for men) if you registered with Selective Service.",
    "es": "Pregunta si te inscribiste para votar y (los hombres) si se inscribieron en el Servicio Selectivo."
   }
@@ -1312,7 +1312,7 @@
   },
   "src": "USCIS – Civics test, official answers",
   "where": {
-   "ref": "Form N-400, Part 9, Item 31",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you support the Constitution and form of government of the United States.",
    "es": "Pregunta si apoyas la Constitución y la forma de gobierno de Estados Unidos."
   }
@@ -1330,9 +1330,9 @@
    "en": "Time you spent inside the U.S.",
    "es": "Tiempo que estuviste dentro de EE. UU."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "src": "USCIS – Form N-400 Instructions",
   "where": {
-   "ref": "Form N-400, Part 8 — Time Outside the United States; N-400 Instructions",
+   "ref": "Form N-400 — \"Time Outside the United States\"; N-400 Instructions",
    "en": "Your trips outside the U.S. are used to count your physical presence.",
    "es": "Tus viajes fuera de EE. UU. se usan para contar tu presencia física."
   }
@@ -1400,7 +1400,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.g",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever failed to support your dependents or pay court-ordered alimony.",
    "es": "Pregunta si alguna vez no mantuviste a tus dependientes o no pagaste la pensión ordenada por la corte."
   }
@@ -1424,7 +1424,7 @@
   },
   "src": "18 U.S.C. 3559 (federal law)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Used when you list the type of crime.",
    "es": "Se usa al anotar el tipo de delito."
   },
@@ -1452,7 +1452,7 @@
   },
   "src": "18 U.S.C. 3559 (federal law)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Used when you list the type of crime.",
    "es": "Se usa al anotar el tipo de delito."
   },
@@ -1476,7 +1476,7 @@
   },
   "src": "Form N-400 (question wording)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 1",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "q": "Have you EVER claimed to be a U.S. citizen (in writing or any other way)?"
   }
  },
@@ -1495,7 +1495,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.g",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever failed to support your dependents.",
    "es": "Pregunta si alguna vez no mantuviste a tus dependientes."
   }
@@ -1514,7 +1514,7 @@
   },
   "src": "USCIS – Naturalization Oath of Allegiance (INA 337) (must be given up at the oath)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 30.a and 30.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you have a hereditary title or order of nobility, and if you will give it up.",
    "es": "Pregunta si tienes un título hereditario u orden de nobleza, y si estás dispuesto a renunciar a él."
   }
@@ -1533,7 +1533,7 @@
   },
   "src": "USCIS – Naturalization Oath of Allegiance (INA 337) (must be given up at the oath)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 30.a and 30.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you have a hereditary title or order of nobility, and if you will give it up.",
    "es": "Pregunta si tienes un título hereditario u orden de nobleza, y si estás dispuesto a renunciar a él."
   }
@@ -1552,7 +1552,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 24",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever applied for an exemption from military service.",
    "es": "Pregunta si alguna vez pediste que te exoneraran del servicio militar."
   }
@@ -1571,7 +1571,7 @@
   },
   "src": "USCIS – Naturalization Oath of Allegiance (INA 337)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 36",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you are willing to do noncombatant service in the armed forces when the law requires it.",
    "es": "Pregunta si estás dispuesto a hacer servicio no combatiente cuando la ley lo requiera."
   }
@@ -1590,7 +1590,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.g",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever failed to pay court-ordered alimony.",
    "es": "Pregunta si alguna vez no pagaste la pensión ordenada por la corte."
   }
@@ -1614,7 +1614,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever arrested, cited, detained, or charged.",
    "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
   },
@@ -1641,7 +1641,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "If you answer Yes to 15.b, you list what happened in court.",
    "es": "Si contestas Sí al 15.b, anotas qué pasó en la corte."
   },
@@ -1669,7 +1669,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 15.a",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about any crime or offense you were not arrested for.",
    "es": "Pregunta por cualquier delito o infracción por la que no te arrestaron."
   }
@@ -1694,7 +1694,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever made, sold, or smuggled illegal drugs.",
    "es": "Pregunta si alguna vez fabricaste, vendiste o pasaste drogas ilegales."
   }
@@ -1718,7 +1718,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever made, sold, or smuggled illegal drugs.",
    "es": "Pregunta si alguna vez fabricaste, vendiste o pasaste drogas ilegales."
   }
@@ -1741,7 +1741,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.a",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about prostitution.",
    "es": "Pregunta sobre prostitución."
   }
@@ -1765,7 +1765,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.f",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about illegal gambling.",
    "es": "Pregunta sobre apuestas ilegales."
   }
@@ -1789,7 +1789,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.c",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you were ever married to more than one person at the same time.",
    "es": "Pregunta si alguna vez estuviste casado con más de una persona al mismo tiempo."
   },
@@ -1813,7 +1813,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "Asks your current marital status.",
    "es": "Pregunta tu estado civil actual."
   }
@@ -1836,7 +1836,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "One of the marital status options.",
    "es": "Una de las opciones de estado civil."
   },
@@ -1864,7 +1864,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "One of the marital status options.",
    "es": "Una de las opciones de estado civil."
   },
@@ -1891,7 +1891,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "ref": "Form N-400 — marital history section",
    "en": "One of the marital status options.",
    "es": "Una de las opciones de estado civil."
   },
@@ -1914,7 +1914,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 2 — Information About You",
+   "ref": "Form N-400 — \"Information About You\" (other names used)",
    "en": "Asks for other names you have used since birth.",
    "es": "Pide otros nombres que hayas usado desde que naciste."
   }
@@ -1940,7 +1940,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 18",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever gave false, fraudulent, or misleading information to U.S. government officials.",
    "es": "Pregunta si alguna vez diste información falsa, fraudulenta o engañosa a funcionarios del gobierno de EE. UU."
   }
@@ -1962,7 +1962,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 18 and 19",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about false information or lies told to U.S. government officials.",
    "es": "Pregunta por información falsa o mentiras a funcionarios del gobierno de EE. UU."
   }
@@ -1984,7 +1984,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 17.h",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever misrepresented facts to get a public benefit.",
    "es": "Pregunta si alguna vez diste datos falsos para obtener un beneficio público."
   }
@@ -2014,7 +2014,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 8.b",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about armed groups that are not the official army, such as rebel or paramilitary groups.",
    "es": "Pregunta por grupos armados que no son el ejército oficial, como grupos rebeldes o paramilitares."
   }
@@ -2037,7 +2037,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 8.a",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever served in a military or police unit.",
    "es": "Pregunta si alguna vez serviste en una unidad militar o de policía.",
    "q": "Have you EVER served in, been a member of, assisted (helped), or participated in any military or police unit?"
@@ -2064,7 +2064,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 9",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever worked in a place where people were detained (forced to stay).",
    "es": "Pregunta si alguna vez trabajaste en un lugar donde retenían a personas (las obligaban a quedarse)."
   }
@@ -2087,7 +2087,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 13 and 14",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever recruited or used anyone under 15 in an armed group.",
    "es": "Pregunta si alguna vez reclutaste o usaste a menores de 15 años en un grupo armado."
   }
@@ -2109,7 +2109,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 12",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever received weapons or military-type training.",
    "es": "Pregunta si alguna vez recibiste entrenamiento con armas o de tipo militar."
   }
@@ -2133,7 +2133,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 29",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever deserted from the U.S. armed forces.",
    "es": "Pregunta si alguna vez desertaste de las fuerzas armadas de EE. UU."
   }
@@ -2157,7 +2157,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 23",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever left the U.S. to avoid being drafted.",
    "es": "Pregunta si alguna vez saliste de EE. UU. para evitar que te reclutaran."
   }
@@ -2176,7 +2176,7 @@
   },
   "src": "USCIS – Naturalization Oath of Allegiance (INA 337)",
   "where": {
-   "ref": "Form N-400, Part 9, Item 37",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you are willing to do work of national importance under civilian direction when the law requires it.",
    "es": "Pregunta si estás dispuesto a hacer trabajo de importancia nacional bajo dirección civil cuando la ley lo requiera."
   }
@@ -2200,7 +2200,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 4",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if, since becoming a permanent resident, you called yourself a \"nonresident alien\" on a tax return or did not file because you considered yourself a nonresident.",
    "es": "Pregunta si, desde que eres residente permanente, te declaraste \"nonresident alien\" en tus impuestos o no los declaraste por considerarte no residente."
   },
@@ -2226,7 +2226,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 4",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you did not file a tax return because you considered yourself a nonresident.",
    "es": "Pregunta si no declaraste impuestos por considerarte no residente."
   }
@@ -2248,7 +2248,7 @@
   },
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
-   "ref": "Form N-400, Part 9, Item 7.e",
+   "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you ever forced someone into sexual contact.",
    "es": "Pregunta si alguna vez obligaste a alguien a tener contacto sexual."
   }

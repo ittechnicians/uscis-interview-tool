@@ -313,10 +313,7 @@
             if (it.where) {
                 const W = it.where, es = lang === 'es';
                 let ref = W.ref;
-                if (es) ref = ref.replace(/Form N-400/g,'Formulario N-400').replace(/N-400 Instructions/g,'Instrucciones del N-400').replace(/\bPart\b/g,'Parte').replace(/\bItems?\b/g,'punto').replace(/ and /g,' y ')
-                    .replace('Civics test (official USCIS questions)','Examen de cívica (preguntas oficiales de USCIS)').replace('Civics test','examen de cívica').replace(/^Interview$/,'Entrevista').replace('table of results','tabla de resultados')
-                    .replace('title:','título:').replace(/^Law:/,'Ley:').replace('header','encabezado').replace('all parts','todas las partes').replace('(eligibility)','(elegibilidad)').replace('Good Moral Character questions','preguntas de buen carácter moral');
-                if (/^Form N-400/.test(W.ref)) ref += es ? ' (edición 04/01/24)' : ' (edition 04/01/24)';
+                if (es) ref = ref.replace(/N-400 Instructions/g,'Instrucciones del N-400').replace(/Form N-400/g,'Formulario N-400').replace('(good moral character questions)','(preguntas de buen carácter moral)').replace('eligibility and "Information About You" sections','secciones de elegibilidad e "Information About You"').replace('eligibility section','sección de elegibilidad').replace('marital history section','sección de historial matrimonial').replace('residence section','sección de residencia').replace('(other names used)','(otros nombres usados)').replace('(all parts)','(todas las partes)').replace('title:','título:').replace('header','encabezado').replace('Civics test (official USCIS questions)','Examen de cívica (preguntas oficiales de USCIS)').replace('; Civics test','; examen de cívica').replace(/^Interview$/,'Entrevista').replace(/^Law:/,'Ley:').replace('(good moral character)','(buen carácter moral)');
                 const wt = es ? (W.es || '') : (W.en || '');
                 h += '<div class="rv-row"><span class="rv-lbl">' + t('whereLbl') + '</span>' + escapeHtml(ref) + (wt ? '<div class="rv-muted">' + escapeHtml(wt) + '</div>' : '') +
                      (W.q ? '<div class="rv-muted"><i>\u201c' + escapeHtml(W.q) + '\u201d</i></div>' : '') + '</div>';
