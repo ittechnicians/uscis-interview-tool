@@ -216,6 +216,22 @@ function tts(t, slow){
 }
 
 // ===================================================== content
+// Where a definition word appears on Form N-400 (or other official source), from definitions.js "where".
+function whereRef(d, es){
+  if (!d || !d.where) return '';
+  let r = d.where.ref;
+  if (es) r = r.replace(/Form N-400/g,'Formulario N-400').replace(/N-400 Instructions/g,'Instrucciones del N-400').replace(/\bPart\b/g,'Parte').replace(/\bItems?\b/g,'punto').replace(/ and /g,' y ')
+    .replace('Civics test (official USCIS questions)','Examen de cívica (preguntas oficiales de USCIS)').replace('Civics test','examen de cívica').replace(/^Interview$/,'Entrevista').replace('table of results','tabla de resultados')
+    .replace('title:','título:').replace(/^Law:/,'Ley:').replace('header','encabezado').replace('all parts','todas las partes').replace('(eligibility)','(elegibilidad)').replace('Good Moral Character questions','preguntas de buen carácter moral');
+  if (/^Form N-400/.test(d.where.ref)) r += es ? ' (edición 04/01/24)' : ' (edition 04/01/24)';
+  return r;
+}
+function whereHtml(d, es, cls){
+  if (!d || !d.where) return '';
+  const w = d.where, txt = es ? (w.es || '') : (w.en || '');
+  return '<div class="' + (cls||'') + '" style="margin-top:8px">📄 <b>' + (es ? 'Dónde aparece' : 'Where it appears') + ':</b> ' + esc(whereRef(d, es)) +
+    (txt ? '<br>' + esc(txt) : '') + (w.q ? '<br><i lang="en">“' + esc(w.q) + '”</i>' : '') + '</div>';
+}
 function defLookup(term){
   const L = window.DEFINITIONS || []; const t = String(term||'').toLowerCase();
   return L.find(d => d.term.toLowerCase() === t || (d.aliases||[]).some(a => a.toLowerCase() === t)) || null;
@@ -434,7 +450,7 @@ function n400Html(c, mix){
   else if (V.step === 3) h += answersHtml(c, 'blank', false);
   if (c.term && (V.step === 2 || V.reveal)) {
     const d = c.term;
-    h += '<div class="defbox"><b>' + esc(d.term) + '</b>' + (d.pron ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') + '<br>' + (d.src && !/^No official/.test(d.src) ? 'Definición oficial' : 'Significado') + ': ' + esc(d.official.en) + '<br><span style="color:var(--soft)">' + esc(d.official.es) + '</span></div>';
+    h += '<div class="defbox"><b>' + esc(d.term) + '</b>' + (d.pron ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') + '<br>' + (d.src && !/^No official/.test(d.src) ? 'Definición oficial' : 'Significado') + ': ' + esc(d.official.en) + '<br><span style="color:var(--soft)">' + esc(d.official.es) + '</span>' + whereHtml(d, true) + '</div>';
   }
   if (c.def && (V.step <= 2 || V.reveal)) { const d = defLookup(c.def); if (d) h += '<div class="defbox">📖 <b>' + esc(d.term) + '</b>' + (d.pron ? ' (' + esc(d.pron) + ')' : '') + ': ' + esc(d.short.es) + '</div>'; }
   if (c.tip && V.step <= 3) h += '<div class="tip">💡 ' + esc(c.tip) + '</div>';

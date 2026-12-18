@@ -10,6 +10,7 @@
 //   gmc:true             officer gives this exact short definition if the applicant asks what the term means
 //   interview:true       officer may ask the applicant to explain this term
 //   quiz:false           hide from the student quiz/study list
+//   where {ref,en,es,q}  where the word appears on Form N-400 (edition 04/01/24) or other official source; q = exact form wording
 //   src                  where the "official" wording comes from (USCIS page, N-400 Instructions, law), or plain-language when USCIS gives none
 (function (root, factory) {
   var data = factory();
@@ -29,7 +30,12 @@
    "en": "Becoming a U.S. citizen.",
    "es": "Convertirse en ciudadano de EE. UU."
   },
-  "src": "USCIS – Citizenship and Naturalization (uscis.gov)"
+  "src": "USCIS – Citizenship and Naturalization (uscis.gov)",
+  "where": {
+   "ref": "Form N-400 — title: \"Application for Naturalization\"",
+   "en": "It is the name of the form you filed.",
+   "es": "Es el nombre del formulario que llenaste."
+  }
  },
  {
   "term": "lawful permanent resident",
@@ -52,7 +58,12 @@
    "en": "This is your status today. If the officer asks about your immigration status, say: \"I am a lawful permanent resident.\"",
    "es": "Este es tu estatus actual. Si el oficial pregunta por tu estatus migratorio, di: \"I am a lawful permanent resident.\""
   },
-  "src": "USCIS Glossary"
+  "src": "USCIS Glossary",
+  "where": {
+   "ref": "Form N-400, Part 1 and Part 2",
+   "en": "The form asks when you became a lawful permanent resident.",
+   "es": "El formulario pregunta cuándo te hiciste residente permanente legal."
+  }
  },
  {
   "term": "applicant",
@@ -64,7 +75,12 @@
    "en": "The person applying (you).",
    "es": "La persona que solicita (tú)."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400 (all parts)",
+   "en": "The form calls you \"the applicant\".",
+   "es": "El formulario te llama \"the applicant\" (el solicitante)."
+  }
  },
  {
   "term": "eligibility",
@@ -79,7 +95,12 @@
    "en": "Meeting the requirements.",
    "es": "Cumplir los requisitos."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 1 — Information About Your Eligibility",
+   "en": "The first part asks on what basis you are eligible.",
+   "es": "La primera parte pregunta con qué base eres elegible."
+  }
  },
  {
   "term": "Oath of Allegiance",
@@ -102,7 +123,12 @@
    "en": "You take the Oath at the naturalization ceremony. It is a solemn promise of loyalty to the United States.",
    "es": "Haces el juramento en la ceremonia de naturalización. Es una promesa solemne de lealtad a Estados Unidos."
   },
-  "src": "USCIS – A Guide to Naturalization (M-476); USCIS – Naturalization Oath of Allegiance (INA 337)"
+  "src": "USCIS – A Guide to Naturalization (M-476); USCIS – Naturalization Oath of Allegiance (INA 337)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 32 and 34",
+   "en": "Asks if you understand the full Oath of Allegiance and are willing to take it.",
+   "es": "Pregunta si entiendes el Juramento de Lealtad completo y si estás dispuesto a hacerlo."
+  }
  },
  {
   "term": "allegiance",
@@ -117,7 +143,12 @@
    "en": "Loyalty to a country.",
    "es": "Lealtad a un país."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 32 and 34",
+   "en": "Part of the Oath of Allegiance questions.",
+   "es": "Parte de las preguntas del Juramento de Lealtad."
+  }
  },
  {
   "term": "good moral character",
@@ -130,7 +161,12 @@
    "en": "Behaving honestly and following the law.",
    "es": "Comportarse con honestidad y respetar la ley."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24); USCIS – A Guide to Naturalization (M-476)"
+  "src": "USCIS – Form N-400 Instructions (04/01/24); USCIS – A Guide to Naturalization (M-476)",
+  "where": {
+   "ref": "Form N-400, Part 9 (Good Moral Character questions); N-400 Instructions",
+   "en": "All of Part 9 checks your good moral character.",
+   "es": "Toda la Parte 9 revisa tu buen carácter moral."
+  }
  },
  {
   "term": "persecution",
@@ -146,7 +182,12 @@
    "en": "Being treated badly for who you are.",
    "es": "Ser maltratado por quién eres."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 7.g",
+   "en": "Asks if you ever harmed people because of their race, religion, national origin, social group, or political opinion.",
+   "es": "Pregunta si alguna vez hiciste daño a personas por su raza, religión, origen nacional, grupo social u opinión política."
+  }
  },
  {
   "term": "totalitarian party",
@@ -165,7 +206,13 @@
    "en": "A government with total control.",
    "es": "Un gobierno con control total."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)"
+  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 5.a",
+   "en": "Asks about the Communist or totalitarian party.",
+   "es": "Pregunta por el partido comunista o totalitario.",
+   "q": "Have you EVER been a member of, involved in, or in any way associated with any Communist or totalitarian party anywhere in the world?"
+  }
  },
  {
   "term": "Communist party",
@@ -180,7 +227,13 @@
    "en": "A government with no private property.",
    "es": "Un gobierno sin propiedad privada."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)"
+  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 5.a",
+   "en": "Asks about the Communist or totalitarian party.",
+   "es": "Pregunta por el partido comunista o totalitario.",
+   "q": "Have you EVER been a member of, involved in, or in any way associated with any Communist or totalitarian party anywhere in the world?"
+  }
  },
  {
   "term": "terrorist",
@@ -199,7 +252,12 @@
    "terrorist organization",
    "terrorist group"
   ],
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 6.a to 6.c",
+   "en": "Asks about using weapons or explosives to harm people, kidnapping, hijacking, or sabotage.",
+   "es": "Pregunta por usar armas o explosivos para hacer daño, secuestros o sabotajes."
+  }
  },
  {
   "term": "genocide",
@@ -219,7 +277,12 @@
    "en": "Memory hook: killing a whole group of people because of who they are (race, religion, nationality).",
    "es": "Para recordarlo: matar a todo un grupo de personas por quiénes son (raza, religión, nacionalidad)."
   },
-  "src": "18 U.S.C. 1091 (federal law)"
+  "src": "18 U.S.C. 1091 (federal law)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 7.b",
+   "en": "Asks if you were ever involved in genocide.",
+   "es": "Pregunta si alguna vez participaste en genocidio."
+  }
  },
  {
   "term": "torture",
@@ -234,7 +297,12 @@
    "en": "Hurting someone on purpose.",
    "es": "Hacerle daño a alguien a propósito."
   },
-  "src": "18 U.S.C. 2340 (federal law)"
+  "src": "18 U.S.C. 2340 (federal law)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 7.a",
+   "en": "Asks if you were ever involved in torture.",
+   "es": "Pregunta si alguna vez participaste en tortura."
+  }
  },
  {
   "term": "arrested",
@@ -254,7 +322,12 @@
    "en": "It appears in the question \"Have you ever been arrested, cited, or detained?\" Answer honestly about any time, even if the charges were dropped or it was long ago.",
    "es": "Aparece en la pregunta \"Have you ever been arrested, cited, or detained?\" Responde con honestidad sobre cualquier ocasión, aunque se hayan retirado los cargos o haya pasado mucho tiempo."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b",
+   "en": "Asks if you were ever arrested, cited, detained, or charged.",
+   "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
+  }
  },
  {
   "term": "cited",
@@ -278,7 +351,12 @@
    "en": "It means both: a ticket (like a traffic ticket) and an official notice to appear in court. A traffic ticket counts, so be ready to explain it honestly: what happened, when, and how it ended.",
    "es": "Significa las dos cosas: una multa (como una de tráfico) y un aviso oficial para presentarte ante la corte. Una multa de tráfico cuenta, así que prepárate para explicarla con honestidad: qué pasó, cuándo y cómo terminó."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b",
+   "en": "Asks if you were ever arrested, cited, detained, or charged.",
+   "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
+  }
  },
  {
   "term": "detained",
@@ -294,7 +372,12 @@
    "en": "Held by authorities.",
    "es": "Retenido por las autoridades."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b",
+   "en": "Asks if you were ever arrested, cited, detained, or charged.",
+   "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
+  }
  },
  {
   "term": "convicted",
@@ -309,7 +392,16 @@
    "en": "Found guilty by a court.",
    "es": "Declarado culpable por un tribunal."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "en": "If you answer Yes to 15.b, you list what happened, for example if you were convicted.",
+   "es": "Si contestas Sí al 15.b, anotas qué pasó, por ejemplo si te declararon culpable."
+  },
+  "tip": {
+   "en": "Do not mix them up: arrested = the police took you; charged = you were formally accused; convicted = a court found you guilty.",
+   "es": "No las confundas: arrested = te detuvo la policía; charged = te acusaron formalmente; convicted = un juez te declaró culpable."
+  }
  },
  {
   "term": "crime",
@@ -329,7 +421,12 @@
    "en": "Memory hook: crime = an act that breaks the law.",
    "es": "Para recordarlo: crime = una acción que infringe la ley."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.a and 15.b",
+   "en": "Asks about crimes, even ones you were not arrested for.",
+   "es": "Pregunta por delitos, incluso si no te arrestaron."
+  }
  },
  {
   "term": "probation",
@@ -345,7 +442,16 @@
    "en": "Supervision instead of jail.",
    "es": "Supervisión en lugar de cárcel."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 16",
+   "en": "Asks if you finished any suspended sentence, probation, or parole.",
+   "es": "Pregunta si terminaste una sentencia suspendida, probatoria o libertad condicional."
+  },
+  "tip": {
+   "en": "Probation = supervised instead of jail. Parole = let out of prison early, under supervision.",
+   "es": "Probation = supervisado en vez de cárcel. Parole = salir de la cárcel antes de tiempo, con supervisión."
+  }
  },
  {
   "term": "parole",
@@ -360,7 +466,16 @@
    "en": "Early release from prison.",
    "es": "Salida anticipada de prisión."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 16",
+   "en": "Asks if you finished any suspended sentence, probation, or parole.",
+   "es": "Pregunta si terminaste una sentencia suspendida, probatoria o libertad condicional."
+  },
+  "tip": {
+   "en": "Probation = supervised instead of jail. Parole = let out of prison early, under supervision.",
+   "es": "Probation = supervisado en vez de cárcel. Parole = salir de la cárcel antes de tiempo, con supervisión."
+  }
  },
  {
   "term": "deport / removal",
@@ -381,7 +496,16 @@
    "en": "To be expelled from the United States.",
    "es": "Ser expulsado de Estados Unidos."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 20 and 21",
+   "en": "Asks if you were ever in removal or deportation proceedings, or deported.",
+   "es": "Pregunta si alguna vez estuviste en proceso de deportación o te deportaron."
+  },
+  "tip": {
+   "en": "Removal is the newer legal word for deportation. Both mean being ordered to leave the U.S.",
+   "es": "Removal es la palabra legal más nueva para deportación. Las dos significan que te ordenaron salir de EE. UU."
+  }
  },
  {
   "term": "asylum",
@@ -395,7 +519,12 @@
    "en": "Protection from persecution.",
    "es": "Protección contra la persecución."
   },
-  "src": "USCIS – Refugees and Asylum"
+  "src": "USCIS – Refugees and Asylum",
+  "where": {
+   "ref": "Form N-400, Part 1 (eligibility)",
+   "en": "Some applicants became permanent residents through asylum.",
+   "es": "Algunos solicitantes se hicieron residentes permanentes por asilo."
+  }
  },
  {
   "term": "refugee",
@@ -409,7 +538,12 @@
    "en": "Someone who flees war or persecution.",
    "es": "Alguien que huye de la guerra o persecución."
   },
-  "src": "INA 101(a)(42) – refugee definition"
+  "src": "INA 101(a)(42) – refugee definition",
+  "where": {
+   "ref": "Form N-400, Part 1 (eligibility)",
+   "en": "Some applicants became permanent residents as refugees.",
+   "es": "Algunos solicitantes se hicieron residentes permanentes como refugiados."
+  }
  },
  {
   "term": "affiliated",
@@ -430,7 +564,12 @@
    "en": "Connected to a group.",
    "es": "Conectado a un grupo."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 5.a and 8",
+   "en": "Asks if you were ever a member of or associated with certain parties or groups.",
+   "es": "Pregunta si alguna vez fuiste miembro o estuviste asociado a ciertos partidos o grupos."
+  }
  },
  {
   "term": "bear arms",
@@ -453,7 +592,12 @@
    "en": "\"Bear\" here means \"carry.\" If the officer asks whether you would bear arms for the United States if the law required it, answer honestly. If yes: \"Yes, I would.\"",
    "es": "\"Bear\" aquí significa \"portar\". Si el oficial pregunta si portarías armas por Estados Unidos en caso de que la ley lo exija, responde con honestidad. Si es así: \"Yes, I would.\""
   },
-  "src": "USCIS – Naturalization Oath of Allegiance (INA 337)"
+  "src": "USCIS – Naturalization Oath of Allegiance (INA 337)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 35",
+   "en": "Asks if you are willing to bear arms for the U.S. when the law requires it.",
+   "es": "Pregunta si estás dispuesto a portar armas por EE. UU. cuando la ley lo requiera."
+  }
  },
  {
   "term": "Selective Service",
@@ -472,7 +616,13 @@
    "en": "Most men who live in the U.S. must register between ages 18 and 25, including green card holders.",
    "es": "La mayoría de los hombres que viven en EE. UU. deben registrarse entre los 18 y 25 años, incluidos los residentes permanentes."
   },
-  "src": "USCIS – A Guide to Naturalization (M-476)"
+  "src": "USCIS – A Guide to Naturalization (M-476)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 22.a to 22.c",
+   "en": "Asks men who lived in the U.S. between ages 18 and 26 if they registered.",
+   "es": "Pregunta a los hombres que vivieron en EE. UU. entre los 18 y 26 años si se inscribieron.",
+   "q": "Are you a person born as a male who lived in the United States at any time between your 18th and 26th birthdays?"
+  }
  },
  {
   "term": "spouse",
@@ -488,7 +638,12 @@
    "en": "Your husband or wife.",
    "es": "Tu esposo o esposa."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "Asks about your current spouse.",
+   "es": "Pregunta por tu cónyuge actual."
+  }
  },
  {
   "term": "continuous residence",
@@ -503,7 +658,12 @@
    "en": "Living in the U.S. without long trips away.",
    "es": "Vivir en EE. UU. sin viajes largos."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24); USCIS – A Guide to Naturalization (M-476)"
+  "src": "USCIS – Form N-400 Instructions (04/01/24); USCIS – A Guide to Naturalization (M-476)",
+  "where": {
+   "ref": "Form N-400, Part 8 — Time Outside the United States; N-400 Instructions",
+   "en": "Your trips outside the U.S. show if you kept continuous residence.",
+   "es": "Tus viajes fuera de EE. UU. muestran si mantuviste la residencia continua."
+  }
  },
  {
   "term": "taxes",
@@ -521,7 +681,12 @@
    "en": "Be ready to say whether you filed your taxes and whether you owe any. Bring your tax records for the years that apply to you.",
    "es": "Prepárate para decir si presentaste tus impuestos y si debes alguno. Lleva tus registros de impuestos de los años que te corresponden."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 3 and 4",
+   "en": "Asks about overdue taxes and about calling yourself a nonresident on a tax return.",
+   "es": "Pregunta por impuestos atrasados y por declararte no residente en los impuestos."
+  }
  },
  {
   "term": "smuggling",
@@ -543,7 +708,12 @@
    "en": "Memory hook: secretly moving people, drugs or goods across a border.",
    "es": "Para recordarlo: pasar personas, drogas o mercancía por una frontera en secreto."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.b and 17.e",
+   "en": "Asks about smuggling drugs, and about helping anyone enter the U.S. illegally.",
+   "es": "Pregunta por pasar drogas y por ayudar a alguien a entrar ilegalmente a EE. UU."
+  }
  },
  {
   "term": "habitual drunkard",
@@ -558,7 +728,12 @@
    "en": "Someone often drunk.",
    "es": "Alguien que se emborracha seguido."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Law: INA 101(f) (good moral character)",
+   "en": "It is no longer a question on the current N-400 (edition 04/01/24), but the law still says a habitual drunkard cannot show good moral character.",
+   "es": "Ya no es una pregunta del N-400 actual (edición 04/01/24), pero la ley sigue diciendo que un \"habitual drunkard\" no puede demostrar buen carácter moral."
+  }
  },
  {
   "term": "misrepresentation",
@@ -572,7 +747,12 @@
    "en": "Lying to get a benefit.",
    "es": "Mentir para obtener un beneficio."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.h",
+   "en": "Asks if you ever misrepresented facts to get a public benefit.",
+   "es": "Pregunta si alguna vez diste datos falsos para obtener un beneficio público."
+  }
  },
  {
   "term": "religion",
@@ -585,7 +765,12 @@
    "en": "To believe in God.",
    "es": "Creer en Dios."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 7.f",
+   "en": "Asks if you ever stopped someone from practicing their religion.",
+   "es": "Pregunta si alguna vez le impediste a alguien practicar su religión."
+  }
  },
  {
   "term": "weapon",
@@ -601,7 +786,13 @@
    "en": "An object used to harm or kill.",
    "es": "Un objeto usado para dañar o matar."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 6.a, 10 and 11",
+   "en": "Asks if you ever used, sold, or gave weapons to harm people.",
+   "es": "Pregunta si alguna vez usaste, vendiste o diste armas para hacer daño.",
+   "q": "Have you EVER used a weapon or explosive with intent to harm another person or cause damage to property?"
+  }
  },
  {
   "term": "communism",
@@ -616,7 +807,12 @@
    "en": "No freedom.",
    "es": "Sin libertad."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)"
+  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 5.b",
+   "en": "Asks if you ever supported world communism or ending all government.",
+   "es": "Pregunta si alguna vez apoyaste el comunismo mundial o acabar con todo gobierno."
+  }
  },
  {
   "term": "oath",
@@ -630,7 +826,12 @@
    "en": "A promise to tell the truth.",
    "es": "Una promesa de decir la verdad."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 32 and 34",
+   "en": "Part of the Oath of Allegiance questions.",
+   "es": "Parte de las preguntas del Juramento de Lealtad."
+  }
  },
  {
   "term": "registered to vote",
@@ -648,7 +849,11 @@
    "en": "Only U.S. citizens may vote in federal elections. If you ever registered or voted, tell the truth and speak with an immigration attorney before your interview.",
    "es": "Solo los ciudadanos de EE. UU. pueden votar en elecciones federales. Si alguna vez te inscribiste o votaste, di la verdad y habla con un abogado de inmigración antes de tu entrevista."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 2",
+   "q": "Have you EVER registered to vote or voted in any Federal, state, or local election in the United States?"
+  }
  },
  {
   "term": "lie",
@@ -661,7 +866,12 @@
    "en": "Not the truth.",
    "es": "No es la verdad."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 19",
+   "en": "Asks if you ever lied to U.S. officials to enter the U.S. or get an immigration benefit.",
+   "es": "Pregunta si alguna vez le mentiste a funcionarios de EE. UU. para entrar al país o recibir un beneficio migratorio."
+  }
  },
  {
   "term": "prison / jail",
@@ -681,7 +891,12 @@
    "en": "A place for criminals.",
    "es": "Un lugar para criminales."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 9 and 15.b",
+   "en": "Asks about places where people were detained, and about your own arrests.",
+   "es": "Pregunta por lugares donde retenían a personas y por tus propios arrestos."
+  }
  },
  {
   "term": "the Constitution",
@@ -700,7 +915,12 @@
    "en": "The supreme law of the land.",
    "es": "La ley suprema del país."
   },
-  "src": "USCIS – A Guide to Naturalization (M-476); USCIS – Civics test, official answers"
+  "src": "USCIS – A Guide to Naturalization (M-476); USCIS – Civics test, official answers",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 31; Civics test",
+   "en": "Asks if you support the Constitution and form of government of the United States.",
+   "es": "Pregunta si apoyas la Constitución y la forma de gobierno de Estados Unidos."
+  }
  },
  {
   "term": "prior spouse",
@@ -719,7 +939,12 @@
    "en": "The form asks about every prior spouse. Know their names and when each marriage began and ended.",
    "es": "El formulario pregunta por cada cónyuge anterior. Sabe sus nombres y cuándo empezó y terminó cada matrimonio."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "Asks about your prior spouses.",
+   "es": "Pregunta por tus cónyuges anteriores."
+  }
  },
  {
   "term": "previous marriage",
@@ -738,7 +963,12 @@
    "en": "Do not mix them up: present marriage = your current marriage; previous marriage = one before it.",
    "es": "No los confundas: present marriage = tu matrimonio actual; previous marriage = uno anterior."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "Asks how your previous marriages ended.",
+   "es": "Pregunta cómo terminaron tus matrimonios anteriores."
+  }
  },
  {
   "term": "occupation",
@@ -757,7 +987,12 @@
    "en": "Say your job title (for example, \"cashier\" or \"driver\"). It must match what you wrote on your N-400.",
    "es": "Di el nombre de tu puesto (por ejemplo, \"cashier\" o \"driver\"). Debe coincidir con lo que escribiste en tu N-400."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Interview",
+   "en": "A common question in the interview; it is not a numbered item on Form N-400.",
+   "es": "Una pregunta común en la entrevista; no es un punto numerado del formulario N-400."
+  }
  },
  {
   "term": "employment",
@@ -776,7 +1011,12 @@
    "en": "The officer may ask where you work and how long you have worked there. Keep your dates consistent with your form.",
    "es": "El oficial puede preguntar dónde trabajas y desde cuándo. Mantén tus fechas iguales a las de tu formulario."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Interview",
+   "en": "A common question in the interview; it is not a numbered item on Form N-400.",
+   "es": "Una pregunta común en la entrevista; no es un punto numerado del formulario N-400."
+  }
  },
  {
   "term": "unemployed",
@@ -795,7 +1035,12 @@
    "en": "If you were not working during a period, say so honestly: \"I was not working at that time.\"",
    "es": "Si no trabajaste durante un periodo, dilo con honestidad: \"I was not working at that time.\""
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Interview",
+   "en": "A common question in the interview; it is not a numbered item on Form N-400.",
+   "es": "Una pregunta común en la entrevista; no es un punto numerado del formulario N-400."
+  }
  },
  {
   "term": "self-employed",
@@ -810,7 +1055,12 @@
    "en": "Working for yourself.",
    "es": "Trabajar para ti mismo."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Interview",
+   "en": "A common question in the interview; it is not a numbered item on Form N-400.",
+   "es": "Una pregunta común en la entrevista; no es un punto numerado del formulario N-400."
+  }
  },
  {
   "term": "nickname",
@@ -828,7 +1078,12 @@
    "en": "The form asks about other names you have used, which can include nicknames.",
    "es": "El formulario pregunta por otros nombres que hayas usado, que pueden incluir apodos."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 2 — Information About You",
+   "en": "Asks for other names you have used since birth.",
+   "es": "Pide otros nombres que hayas usado desde que naciste."
+  }
  },
  {
   "term": "interview",
@@ -841,7 +1096,12 @@
    "en": "A meeting where an officer asks questions.",
    "es": "Una reunión donde un oficial hace preguntas."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Interview",
+   "en": "A common question in the interview; it is not a numbered item on Form N-400.",
+   "es": "Una pregunta común en la entrevista; no es un punto numerado del formulario N-400."
+  }
  },
  {
   "term": "race",
@@ -854,7 +1114,12 @@
    "en": "A group with shared ancestry or culture.",
    "es": "Un grupo con ascendencia o cultura en común."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 3 — Biographic Information",
+   "en": "Asks your ethnicity and race.",
+   "es": "Pregunta tu etnia y raza."
+  }
  },
  {
   "term": "current residence",
@@ -873,7 +1138,12 @@
    "en": "Know your full address and how long you have lived there. Dates must match your N-400.",
    "es": "Sabe tu dirección completa y cuánto tiempo llevas viviendo allí. Las fechas deben coincidir con tu N-400."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 4 — Information About Your Residence",
+   "en": "Asks where you live now and where you lived before.",
+   "es": "Pregunta dónde vives ahora y dónde viviste antes."
+  }
  },
  {
   "term": "immigration benefit",
@@ -892,7 +1162,12 @@
    "en": "If you are asked whether you married to get an immigration benefit, answer truthfully. If you married for love and to build a family together, say that clearly.",
    "es": "Si te preguntan si te casaste para obtener un beneficio migratorio, responde con la verdad. Si te casaste por amor y para formar una familia, dilo con claridad."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.d and 19",
+   "en": "Asks about marrying, or lying, to get an immigration benefit.",
+   "es": "Pregunta por casarse, o mentir, para obtener un beneficio migratorio."
+  }
  },
  {
   "term": "USCIS",
@@ -910,7 +1185,12 @@
    "en": "The officer may point to the letters on the wall and ask what they stand for.",
    "es": "El oficial puede señalar las siglas en la pared y preguntar qué significan."
   },
-  "src": "USCIS (uscis.gov)"
+  "src": "USCIS (uscis.gov)",
+  "where": {
+   "ref": "Form N-400 header — \"U.S. Citizenship and Immigration Services\"",
+   "en": "The agency that receives your form.",
+   "es": "La agencia que recibe tu formulario."
+  }
  },
  {
   "term": "file a tax return",
@@ -933,7 +1213,12 @@
    "en": "Bring your tax records for the years that apply to you. The officer may ask whether you filed every year.",
    "es": "Lleva tus registros de impuestos de los años que te corresponden. El oficial puede preguntar si presentaste cada año."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 4",
+   "en": "Asks if you did not file a tax return because you considered yourself a nonresident.",
+   "es": "Pregunta si no declaraste impuestos por considerarte no residente."
+  }
  },
  {
   "term": "owe taxes",
@@ -956,7 +1241,11 @@
   "aliases": [
    "overdue taxes",
    "owe overdue taxes"
-  ]
+  ],
+  "where": {
+   "ref": "Form N-400, Part 9, Item 3",
+   "q": "Do you currently owe any overdue Federal, state, or local taxes in the United States?"
+  }
  },
  {
   "term": "vote",
@@ -975,7 +1264,11 @@
    "en": "Only U.S. citizens may vote in federal elections.",
    "es": "Solo los ciudadanos de EE. UU. pueden votar en elecciones federales."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 2",
+   "q": "Have you EVER registered to vote or voted in any Federal, state, or local election in the United States?"
+  }
  },
  {
   "term": "register",
@@ -990,7 +1283,12 @@
    "en": "To sign up.",
    "es": "Inscribirse."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 2 and 22.b",
+   "en": "Asks if you registered to vote, and (for men) if you registered with Selective Service.",
+   "es": "Pregunta si te inscribiste para votar y (los hombres) si se inscribieron en el Servicio Selectivo."
+  }
  },
  {
   "term": "form of government",
@@ -1012,7 +1310,12 @@
    "en": "The officer may ask: \"What is the form of government of the United States?\" Answer: \"A republic.\"",
    "es": "El oficial puede preguntar: \"What is the form of government of the United States?\" Respuesta: \"A republic.\""
   },
-  "src": "USCIS – Civics test, official answers"
+  "src": "USCIS – Civics test, official answers",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 31",
+   "en": "Asks if you support the Constitution and form of government of the United States.",
+   "es": "Pregunta si apoyas la Constitución y la forma de gobierno de Estados Unidos."
+  }
  },
  {
   "term": "physical presence",
@@ -1027,7 +1330,12 @@
    "en": "Time you spent inside the U.S.",
    "es": "Tiempo que estuviste dentro de EE. UU."
   },
-  "src": "USCIS – Form N-400 Instructions (04/01/24)"
+  "src": "USCIS – Form N-400 Instructions (04/01/24)",
+  "where": {
+   "ref": "Form N-400, Part 8 — Time Outside the United States; N-400 Instructions",
+   "en": "Your trips outside the U.S. are used to count your physical presence.",
+   "es": "Tus viajes fuera de EE. UU. se usan para contar tu presencia física."
+  }
  },
  {
   "term": "amendment",
@@ -1045,7 +1353,12 @@
    "en": "A change to the Constitution.",
    "es": "Un cambio a la Constitución."
   },
-  "src": "USCIS – Civics test, official answers"
+  "src": "USCIS – Civics test, official answers",
+  "where": {
+   "ref": "Civics test (official USCIS questions)",
+   "en": "A civics test question.",
+   "es": "Una pregunta del examen de cívica."
+  }
  },
  {
   "term": "Bill of Rights",
@@ -1063,7 +1376,12 @@
    "en": "The first 10 amendments.",
    "es": "Las primeras 10 enmiendas."
   },
-  "src": "USCIS – Civics test, official answers"
+  "src": "USCIS – Civics test, official answers",
+  "where": {
+   "ref": "Civics test (official USCIS questions)",
+   "en": "A civics test question.",
+   "es": "Una pregunta del examen de cívica."
+  }
  },
  {
   "term": "dependent",
@@ -1080,7 +1398,12 @@
    "en": "Someone you support financially.",
    "es": "Alguien a quien mantienes económicamente."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.g",
+   "en": "Asks if you ever failed to support your dependents or pay court-ordered alimony.",
+   "es": "Pregunta si alguna vez no mantuviste a tus dependientes o no pagaste la pensión ordenada por la corte."
+  }
  },
  {
   "term": "felony",
@@ -1099,7 +1422,16 @@
    "en": "A serious crime.",
    "es": "Un delito grave."
   },
-  "src": "18 U.S.C. 3559 (federal law)"
+  "src": "18 U.S.C. 3559 (federal law)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "en": "Used when you list the type of crime.",
+   "es": "Se usa al anotar el tipo de delito."
+  },
+  "tip": {
+   "en": "Felony = serious crime (more than 1 year in prison). Misdemeanor = less serious (1 year or less).",
+   "es": "Felony = delito grave (más de 1 año de cárcel). Misdemeanor = delito menor (1 año o menos)."
+  }
  },
  {
   "term": "misdemeanor",
@@ -1118,7 +1450,16 @@
    "en": "A less serious crime.",
    "es": "Un delito menor."
   },
-  "src": "18 U.S.C. 3559 (federal law)"
+  "src": "18 U.S.C. 3559 (federal law)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "en": "Used when you list the type of crime.",
+   "es": "Se usa al anotar el tipo de delito."
+  },
+  "tip": {
+   "en": "Felony = serious crime (more than 1 year in prison). Misdemeanor = less serious (1 year or less).",
+   "es": "Felony = delito grave (más de 1 año de cárcel). Misdemeanor = delito menor (1 año o menos)."
+  }
  },
  {
   "term": "claimed to be a U.S. citizen",
@@ -1133,7 +1474,11 @@
    "en": "Saying you are a citizen when you are not.",
    "es": "Decir que eres ciudadano sin serlo."
   },
-  "src": "Form N-400 (question wording)"
+  "src": "Form N-400 (question wording)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 1",
+   "q": "Have you EVER claimed to be a U.S. citizen (in writing or any other way)?"
+  }
  },
  {
   "term": "child support",
@@ -1148,7 +1493,12 @@
    "en": "Money paid to care for your child.",
    "es": "Dinero que se paga por el cuidado de tu hijo."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.g",
+   "en": "Asks if you ever failed to support your dependents.",
+   "es": "Pregunta si alguna vez no mantuviste a tus dependientes."
+  }
  },
  {
   "term": "hereditary title",
@@ -1162,7 +1512,12 @@
    "en": "A noble rank passed down in a family, like a lord or duke.",
    "es": "Un rango noble que se hereda en una familia, como lord o duque."
   },
-  "src": "USCIS – Naturalization Oath of Allegiance (INA 337) (must be given up at the oath)"
+  "src": "USCIS – Naturalization Oath of Allegiance (INA 337) (must be given up at the oath)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 30.a and 30.b",
+   "en": "Asks if you have a hereditary title or order of nobility, and if you will give it up.",
+   "es": "Pregunta si tienes un título hereditario u orden de nobleza, y si estás dispuesto a renunciar a él."
+  }
  },
  {
   "term": "order of nobility",
@@ -1176,7 +1531,12 @@
    "en": "An official noble rank granted by a king or government.",
    "es": "Un rango noble oficial otorgado por un rey o un gobierno."
   },
-  "src": "USCIS – Naturalization Oath of Allegiance (INA 337) (must be given up at the oath)"
+  "src": "USCIS – Naturalization Oath of Allegiance (INA 337) (must be given up at the oath)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 30.a and 30.b",
+   "en": "Asks if you have a hereditary title or order of nobility, and if you will give it up.",
+   "es": "Pregunta si tienes un título hereditario u orden de nobleza, y si estás dispuesto a renunciar a él."
+  }
  },
  {
   "term": "exemption",
@@ -1190,7 +1550,12 @@
    "en": "Being officially excused from doing something required by law.",
    "es": "Estar oficialmente excusado de hacer algo que exige la ley."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 24",
+   "en": "Asks if you ever applied for an exemption from military service.",
+   "es": "Pregunta si alguna vez pediste que te exoneraran del servicio militar."
+  }
  },
  {
   "term": "noncombatant service",
@@ -1204,7 +1569,12 @@
    "en": "Military service that does not involve fighting or combat.",
    "es": "Servicio militar que no incluye combatir."
   },
-  "src": "USCIS – Naturalization Oath of Allegiance (INA 337)"
+  "src": "USCIS – Naturalization Oath of Allegiance (INA 337)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 36",
+   "en": "Asks if you are willing to do noncombatant service in the armed forces when the law requires it.",
+   "es": "Pregunta si estás dispuesto a hacer servicio no combatiente cuando la ley lo requiera."
+  }
  },
  {
   "term": "alimony",
@@ -1218,7 +1588,12 @@
    "en": "Money a court orders one spouse to pay the other after divorce.",
    "es": "Dinero que un tribunal ordena que un cónyuge pague al otro después del divorcio."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.g",
+   "en": "Asks if you ever failed to pay court-ordered alimony.",
+   "es": "Pregunta si alguna vez no pagaste la pensión ordenada por la corte."
+  }
  },
  {
   "term": "charged",
@@ -1237,7 +1612,16 @@
    "en": "Formally accused of a crime.",
    "es": "Acusado formalmente de un delito."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b",
+   "en": "Asks if you were ever arrested, cited, detained, or charged.",
+   "es": "Pregunta si alguna vez te arrestaron, citaron, detuvieron o acusaron."
+  },
+  "tip": {
+   "en": "Do not mix them up: arrested = the police took you; charged = you were formally accused; convicted = a court found you guilty.",
+   "es": "No las confundas: arrested = te detuvo la policía; charged = te acusaron formalmente; convicted = un juez te declaró culpable."
+  }
  },
  {
   "term": "plead guilty",
@@ -1255,7 +1639,16 @@
    "en": "To say in court that you did it.",
    "es": "Decir en la corte que lo hiciste."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.b (table of results)",
+   "en": "If you answer Yes to 15.b, you list what happened in court.",
+   "es": "Si contestas Sí al 15.b, anotas qué pasó en la corte."
+  },
+  "tip": {
+   "en": "Pleading guilty counts as a conviction, even if you did not go to jail. Tell the truth on the form.",
+   "es": "Declararte culpable cuenta como condena, aunque no hayas ido a la cárcel. Di la verdad en el formulario."
+  }
  },
  {
   "term": "offense",
@@ -1274,7 +1667,12 @@
    "en": "Breaking a law.",
    "es": "Romper una ley."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 15.a",
+   "en": "Asks about any crime or offense you were not arrested for.",
+   "es": "Pregunta por cualquier delito o infracción por la que no te arrestaron."
+  }
  },
  {
   "term": "controlled substances",
@@ -1294,7 +1692,12 @@
    "en": "Illegal drugs.",
    "es": "Drogas ilegales."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.b",
+   "en": "Asks if you ever made, sold, or smuggled illegal drugs.",
+   "es": "Pregunta si alguna vez fabricaste, vendiste o pasaste drogas ilegales."
+  }
  },
  {
   "term": "trafficking",
@@ -1313,7 +1716,12 @@
    "en": "Selling or moving illegal drugs.",
    "es": "Vender o transportar drogas ilegales."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.b",
+   "en": "Asks if you ever made, sold, or smuggled illegal drugs.",
+   "es": "Pregunta si alguna vez fabricaste, vendiste o pasaste drogas ilegales."
+  }
  },
  {
   "term": "prostitution",
@@ -1331,7 +1739,12 @@
    "en": "Sex for money.",
    "es": "Sexo a cambio de dinero."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.a",
+   "en": "Asks about prostitution.",
+   "es": "Pregunta sobre prostitución."
+  }
  },
  {
   "term": "illegal gambling",
@@ -1350,7 +1763,12 @@
    "en": "Betting money illegally.",
    "es": "Apostar dinero de forma ilegal."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.f",
+   "en": "Asks about illegal gambling.",
+   "es": "Pregunta sobre apuestas ilegales."
+  }
  },
  {
   "term": "polygamy",
@@ -1369,7 +1787,16 @@
    "en": "Married to two people at once.",
    "es": "Casado con dos personas a la vez."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.c",
+   "en": "Asks if you were ever married to more than one person at the same time.",
+   "es": "Pregunta si alguna vez estuviste casado con más de una persona al mismo tiempo."
+  },
+  "tip": {
+   "en": "The officer usually asks the full question, not the word: \"Have you ever been married to more than one person at the same time?\"",
+   "es": "El oficial casi siempre hace la pregunta completa y no dice la palabra: \"Have you ever been married to more than one person at the same time?\""
+  }
  },
  {
   "term": "marital status",
@@ -1384,7 +1811,12 @@
    "en": "Single, married, divorced or widowed.",
    "es": "Soltero, casado, divorciado o viudo."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "Asks your current marital status.",
+   "es": "Pregunta tu estado civil actual."
+  }
  },
  {
   "term": "divorced",
@@ -1402,7 +1834,16 @@
    "en": "Marriage legally ended.",
    "es": "Matrimonio terminado legalmente."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "One of the marital status options.",
+   "es": "Una de las opciones de estado civil."
+  },
+  "tip": {
+   "en": "Divorced = a court ended the marriage. Widowed = your spouse died. Annulled = a court said the marriage was never valid.",
+   "es": "Divorced = un juez terminó el matrimonio. Widowed = tu cónyuge murió. Annulled = un juez dijo que el matrimonio nunca fue válido."
+  }
  },
  {
   "term": "widowed",
@@ -1421,7 +1862,16 @@
    "en": "Your spouse died.",
    "es": "Tu cónyuge murió."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "One of the marital status options.",
+   "es": "Una de las opciones de estado civil."
+  },
+  "tip": {
+   "en": "Divorced = a court ended the marriage. Widowed = your spouse died. Annulled = a court said the marriage was never valid.",
+   "es": "Divorced = un juez terminó el matrimonio. Widowed = tu cónyuge murió. Annulled = un juez dijo que el matrimonio nunca fue válido."
+  }
  },
  {
   "term": "annulled",
@@ -1439,7 +1889,16 @@
    "en": "Marriage declared not valid.",
    "es": "Matrimonio declarado no válido."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 6 — Information About Your Marital History",
+   "en": "One of the marital status options.",
+   "es": "Una de las opciones de estado civil."
+  },
+  "tip": {
+   "en": "Divorced = a court ended the marriage. Widowed = your spouse died. Annulled = a court said the marriage was never valid.",
+   "es": "Divorced = un juez terminó el matrimonio. Widowed = tu cónyuge murió. Annulled = un juez dijo que el matrimonio nunca fue válido."
+  }
  },
  {
   "term": "maiden name",
@@ -1453,7 +1912,12 @@
    "en": "Last name before marriage.",
    "es": "Apellido de soltera."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 2 — Information About You",
+   "en": "Asks for other names you have used since birth.",
+   "es": "Pide otros nombres que hayas usado desde que naciste."
+  }
  },
  {
   "term": "false or misleading information",
@@ -1474,7 +1938,12 @@
    "en": "Information that is not true.",
    "es": "Información que no es verdad."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 18",
+   "en": "Asks if you ever gave false, fraudulent, or misleading information to U.S. government officials.",
+   "es": "Pregunta si alguna vez diste información falsa, fraudulenta o engañosa a funcionarios del gobierno de EE. UU."
+  }
  },
  {
   "term": "U.S. government official",
@@ -1491,7 +1960,12 @@
    "en": "A person who works for the government.",
    "es": "Una persona que trabaja para el gobierno."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 18 and 19",
+   "en": "Asks about false information or lies told to U.S. government officials.",
+   "es": "Pregunta por información falsa o mentiras a funcionarios del gobierno de EE. UU."
+  }
  },
  {
   "term": "public benefit",
@@ -1508,7 +1982,12 @@
    "en": "Help from the government.",
    "es": "Ayuda del gobierno."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 17.h",
+   "en": "Asks if you ever misrepresented facts to get a public benefit.",
+   "es": "Pregunta si alguna vez diste datos falsos para obtener un beneficio público."
+  }
  },
  {
   "term": "armed group",
@@ -1533,7 +2012,12 @@
    "en": "A group with weapons that is not the army.",
    "es": "Un grupo con armas que no es el ejército."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 8.b",
+   "en": "Asks about armed groups that are not the official army, such as rebel or paramilitary groups.",
+   "es": "Pregunta por grupos armados que no son el ejército oficial, como grupos rebeldes o paramilitares."
+  }
  },
  {
   "term": "military unit",
@@ -1551,7 +2035,13 @@
    "en": "A group in the army or police.",
    "es": "Un grupo del ejército o la policía."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 8.a",
+   "en": "Asks if you ever served in a military or police unit.",
+   "es": "Pregunta si alguna vez serviste en una unidad militar o de policía.",
+   "q": "Have you EVER served in, been a member of, assisted (helped), or participated in any military or police unit?"
+  }
  },
  {
   "term": "labor camp",
@@ -1572,7 +2062,12 @@
    "en": "A place where people are held.",
    "es": "Un lugar donde retienen a personas."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 9",
+   "en": "Asks if you ever worked in a place where people were detained (forced to stay).",
+   "es": "Pregunta si alguna vez trabajaste en un lugar donde retenían a personas (las obligaban a quedarse)."
+  }
  },
  {
   "term": "recruit",
@@ -1590,7 +2085,12 @@
    "en": "To get someone to join.",
    "es": "Conseguir que alguien se una."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 13 and 14",
+   "en": "Asks if you ever recruited or used anyone under 15 in an armed group.",
+   "es": "Pregunta si alguna vez reclutaste o usaste a menores de 15 años en un grupo armado."
+  }
  },
  {
   "term": "military training",
@@ -1607,7 +2107,12 @@
    "en": "Training to use weapons or fight.",
    "es": "Entrenamiento para usar armas o pelear."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 12",
+   "en": "Asks if you ever received weapons or military-type training.",
+   "es": "Pregunta si alguna vez recibiste entrenamiento con armas o de tipo militar."
+  }
  },
  {
   "term": "deserted",
@@ -1626,7 +2131,12 @@
    "en": "Left the military without permission.",
    "es": "Dejó el ejército sin permiso."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 29",
+   "en": "Asks if you ever deserted from the U.S. armed forces.",
+   "es": "Pregunta si alguna vez desertaste de las fuerzas armadas de EE. UU."
+  }
  },
  {
   "term": "drafted",
@@ -1645,7 +2155,12 @@
    "en": "Ordered by law to join the military.",
    "es": "Obligado por la ley a unirse al ejército."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 23",
+   "en": "Asks if you ever left the U.S. to avoid being drafted.",
+   "es": "Pregunta si alguna vez saliste de EE. UU. para evitar que te reclutaran."
+  }
  },
  {
   "term": "work of national importance",
@@ -1659,7 +2174,12 @@
    "en": "Civilian work for the country.",
    "es": "Trabajo civil para el país."
   },
-  "src": "USCIS – Naturalization Oath of Allegiance (INA 337)"
+  "src": "USCIS – Naturalization Oath of Allegiance (INA 337)",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 37",
+   "en": "Asks if you are willing to do work of national importance under civilian direction when the law requires it.",
+   "es": "Pregunta si estás dispuesto a hacer trabajo de importancia nacional bajo dirección civil cuando la ley lo requiera."
+  }
  },
  {
   "term": "nonresident",
@@ -1678,7 +2198,16 @@
    "en": "Saying on taxes that you do not live in the U.S.",
    "es": "Decir en los impuestos que no vives en EE. UU."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 4",
+   "en": "Asks if, since becoming a permanent resident, you called yourself a \"nonresident alien\" on a tax return or did not file because you considered yourself a nonresident.",
+   "es": "Pregunta si, desde que eres residente permanente, te declaraste \"nonresident alien\" en tus impuestos o no los declaraste por considerarte no residente."
+  },
+  "tip": {
+   "en": "If you are a permanent resident, you normally file taxes as a resident. Filing as a \"nonresident\" can make USCIS think you gave up your residence.",
+   "es": "Si eres residente permanente, normalmente declaras impuestos como residente. Declararte \"nonresident\" puede hacer pensar a USCIS que abandonaste tu residencia."
+  }
  },
  {
   "term": "failed to file",
@@ -1695,7 +2224,12 @@
    "en": "Did not file your taxes.",
    "es": "No declaró sus impuestos."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 4",
+   "en": "Asks if you did not file a tax return because you considered yourself a nonresident.",
+   "es": "Pregunta si no declaraste impuestos por considerarte no residente."
+  }
  },
  {
   "term": "sexual contact",
@@ -1712,7 +2246,12 @@
    "en": "Touching someone in a sexual way.",
    "es": "Tocar a alguien de forma sexual."
   },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials"
+  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
+  "where": {
+   "ref": "Form N-400, Part 9, Item 7.e",
+   "en": "Asks if you ever forced someone into sexual contact.",
+   "es": "Pregunta si alguna vez obligaste a alguien a tener contacto sexual."
+  }
  }
 ];
   // Ways a real officer may ask for a definition ({t} = the term). Used by the quiz and by generate_audio.js.

@@ -427,6 +427,22 @@ const SENTENCES = [
     'We pay taxes and citizens can vote for Congress.',
     'People come here to be free and to vote.'
 ];
+// Where a definition word appears on Form N-400 (or other official source), from definitions.js "where".
+function whereRef(d, es){
+  if (!d || !d.where) return '';
+  let r = d.where.ref;
+  if (es) r = r.replace(/Form N-400/g,'Formulario N-400').replace(/N-400 Instructions/g,'Instrucciones del N-400').replace(/\bPart\b/g,'Parte').replace(/\bItems?\b/g,'punto').replace(/ and /g,' y ')
+    .replace('Civics test (official USCIS questions)','Examen de cívica (preguntas oficiales de USCIS)').replace('Civics test','examen de cívica').replace(/^Interview$/,'Entrevista').replace('table of results','tabla de resultados')
+    .replace('title:','título:').replace(/^Law:/,'Ley:').replace('header','encabezado').replace('all parts','todas las partes').replace('(eligibility)','(elegibilidad)').replace('Good Moral Character questions','preguntas de buen carácter moral');
+  if (/^Form N-400/.test(d.where.ref)) r += es ? ' (edición 04/01/24)' : ' (edition 04/01/24)';
+  return r;
+}
+function whereHtml(d, es, cls){
+  if (!d || !d.where) return '';
+  const w = d.where, txt = es ? (w.es || '') : (w.en || '');
+  return '<div class="' + (cls||'') + '" style="margin-top:8px">📄 <b>' + (es ? 'Dónde aparece' : 'Where it appears') + ':</b> ' + esc(whereRef(d, es)) +
+    (txt ? '<br>' + esc(txt) : '') + (w.q ? '<br><i lang="en">“' + esc(w.q) + '”</i>' : '') + '</div>';
+}
 const DEFS = (Array.isArray(window.DEFINITIONS) ? window.DEFINITIONS : []).filter(d => d.quiz !== false && d.short && d.short.en);
 
 // ===================== Saved progress (per user, this browser) =====================
@@ -968,12 +984,12 @@ function feedbackHtml(){
     body += '<div class="lbl">' + esc(t('theWord')) + '</div><div class="say" lang="en">' + esc(d.term) + '</div>' +
       (d.pron ? '<div><b>' + esc(t('pron')) + ':</b> ' + esc(d.pron) + '</div>' : '') +
       '<div class="lbl">' + esc(d.src && !/^No official/.test(d.src) ? t('officialDef') : t('meaningDef')) + '</div><div lang="en">' + esc(d.official.en) + '</div>' +
-      (lang === 'es' && d.official.es ? '<div>' + esc(d.official.es) + '</div>' : '');
+      (lang === 'es' && d.official.es ? '<div>' + esc(d.official.es) + '</div>' : '') + whereHtml(d, lang === 'es');
   } else if (it.kind === 'mc') {
     const d = it.d;
     body += '<div class="lbl">' + esc(t('sayIt')) + '</div><div class="say" lang="en">' + esc(d.short.en) + '</div>' +
       '<div class="lbl">' + esc(d.src && !/^No official/.test(d.src) ? t('officialDef') : t('meaningDef')) + '</div><div lang="en">' + esc(d.official.en) + '</div>' +
-      (lang === 'es' && d.official.es ? '<div>' + esc(d.official.es) + '</div>' : '') +
+      (lang === 'es' && d.official.es ? '<div>' + esc(d.official.es) + '</div>' : '') + whereHtml(d, lang === 'es') +
       (d.pron ? '<div><b>' + esc(t('pron')) + ':</b> ' + esc(d.pron) + '</div>' : '');
   } else {
     if (f.kind === 'bad') body += '<div class="sent" lang="en">' + markSentence(it.s, f.badIdx, 'w-bad') + '</div><div class="lbl">' + esc(t('yourAnswer')) + '</div><div lang="en">' + esc(R.typed) + '</div>';
