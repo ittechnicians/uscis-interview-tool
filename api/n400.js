@@ -20,6 +20,18 @@ const N400_SECTIONS = [
     ]
   },
   {
+    // New on the 01/30/26 edition of Form N-400 (Part 2): passports/IDs, phone and email history, social media.
+    title: 'Passports, contact information and social media',
+    pick: 1,
+    questions: [
+      'Do you have a passport? Which country issued it?',
+      'Besides your current nationality, have you ever been a citizen of any other country?',
+      'What phone numbers have you used in the past five years?',
+      'What email addresses have you used?',
+      'Have you used any social media accounts in the past five years, such as Facebook, Instagram, or X? Which ones?'
+    ]
+  },
+  {
     title: 'Address',
     pick: 1,
     questions: [
@@ -60,13 +72,25 @@ const N400_SECTIONS = [
     ]
   },
   {
+    // New on the 01/30/26 edition of Form N-400: separate parts for parents and for siblings.
+    title: 'Parents and siblings',
+    pick: 1,
+    questions: [
+      'What are your parents\' full names?',
+      'Where were your parents born?',
+      'Where do your parents live now?',
+      'Do you have any brothers or sisters? Where do they live?'
+    ]
+  },
+  {
     title: 'Employment',
     pick: 1,
     questions: [
       'What is your current job or occupation?',
       'Where do you currently work?',
       'Who has been your employer over the last five years?',
-      'Are you currently working, studying, or retired?'
+      'Are you currently working, studying, or retired?',
+      'Have you attended any school in the last five years?'
     ]
   },
   {
@@ -132,7 +156,8 @@ const N400_SECTIONS = [
       'Have you ever lied to a government official to gain entry into the U.S. or an immigration benefit?',
       'Have you ever been placed in removal or deportation proceedings, or been deported?',
       'Have you ever left the United States to avoid being drafted into the military?',
-      'Have you ever applied for an exemption from military service because you are not a U.S. citizen?',
+      'Have you ever applied for any kind of exemption from military service in the U.S. armed forces?',
+      'Have you ever deserted from the U.S. armed forces?',
       'Do you have a hereditary title or an order of nobility in any foreign country?'
     ]
   },
