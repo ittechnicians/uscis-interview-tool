@@ -130,7 +130,7 @@
                 cats: { people:'People', civics:'Civics', places:'Places', holidays:'Holidays', questions:'Question words', verbs:'Verbs', months:'Months', other:'Other (function & content words)' },
                 introTitle: 'N-400 Vocabulary Quiz',
                 introText: 'During the interview, the officer may ask you to explain what a word from your N-400 means. Practice the most important terms with this quiz.',
-                startQuiz: 'Start quiz \u2192', studyBtn: 'Study the words', studyTitle: 'Study the words', studyHint: 'Listen, read the official meaning, and memorize the short answer. Then take the quiz.', search: 'Search a word\u2026', noResults: 'No words found.', officialLbl: 'Official definition', sayLbl: 'Short answer to say', tipLbl: 'Officer tip', pronLbl: 'Say it like', officerSays: 'The officer may say', roundNote: 'Each round has 25 words chosen at random.',
+                startQuiz: 'Start quiz \u2192', studyBtn: 'Study the words', studyTitle: 'Study the words', studyHint: 'Listen, read the official meaning, and memorize the short answer. Then take the quiz.', search: 'Search a word\u2026', noResults: 'No words found.', officialLbl: 'Official definition', meaningLbl: 'Meaning', srcLbl: 'Source', sayLbl: 'Short answer to say', tipLbl: 'Officer tip', pronLbl: 'Say it like', officerSays: 'The officer may say', roundNote: 'Each round has 25 words chosen at random.',
                 whatMeans: (term) => 'What does <span class="term">' + term + '</span> mean?',
                 next: 'Next \u2192', finish: 'See results \u2192',
                 qof: (i,n) => 'Question ' + i + ' of ' + n,
@@ -145,7 +145,7 @@
                 cats: { people:'Personas', civics:'Civismo', places:'Lugares', holidays:'D\u00edas feriados', questions:'Palabras de pregunta', verbs:'Verbos', months:'Meses', other:'Otras (palabras funcionales y de contenido)' },
                 introTitle: 'Trivia de Vocabulario del N-400',
                 introText: 'En la entrevista, el oficial puede pedirte que expliques qu\u00e9 significa una palabra de tu N-400. Practica los t\u00e9rminos m\u00e1s importantes con esta trivia.',
-                startQuiz: 'Empezar trivia \u2192', studyBtn: 'Estudiar las palabras', studyTitle: 'Estudiar las palabras', studyHint: 'Escucha, lee el significado oficial y memoriza la respuesta corta. Luego haz la trivia.', search: 'Buscar una palabra\u2026', noResults: 'No se encontraron palabras.', officialLbl: 'Definici\u00f3n oficial', sayLbl: 'Respuesta corta para decir', tipLbl: 'Consejo del oficial', pronLbl: 'Se pronuncia', officerSays: 'El oficial puede decir', roundNote: 'Cada ronda tiene 25 palabras al azar.',
+                startQuiz: 'Empezar trivia \u2192', studyBtn: 'Estudiar las palabras', studyTitle: 'Estudiar las palabras', studyHint: 'Escucha, lee el significado oficial y memoriza la respuesta corta. Luego haz la trivia.', search: 'Buscar una palabra\u2026', noResults: 'No se encontraron palabras.', officialLbl: 'Definici\u00f3n oficial', meaningLbl: 'Significado', srcLbl: 'Fuente', sayLbl: 'Respuesta corta para decir', tipLbl: 'Consejo del oficial', pronLbl: 'Se pronuncia', officerSays: 'El oficial puede decir', roundNote: 'Cada ronda tiene 25 palabras al azar.',
                 whatMeans: (term) => '\u00bfQu\u00e9 significa <span class="term">' + term + '</span>?',
                 next: 'Siguiente \u2192', finish: 'Ver resultados \u2192',
                 qof: (i,n) => 'Pregunta ' + i + ' de ' + n,
@@ -186,7 +186,8 @@
         const ASK_ES = (DEFS_ALL.ASK_ES && DEFS_ALL.ASK_ES.length) ? DEFS_ALL.ASK_ES : ['\u00bfQu\u00e9 significa {t}?'];
         const VOCAB_N400 = DEFS_ALL.filter(function (d) { return d.quiz !== false; }).map(function (d) {
             return { term: d.term, group: d.group || null, pron: d.pron || '', tip: d.tip || null,
-                     official: d.official, short: d.short, en: d.official.en, es: d.official.es };
+                     official: d.official, short: d.short, en: d.official.en, es: d.official.es,
+                     src: (d.src && !/^No official/.test(d.src)) ? d.src : '' };
         });
         const ROUND_SIZE = 25;
 
@@ -304,8 +305,9 @@
 
         function revealHtml(it) {
             let h = '<div class="reveal">';
-            h += '<div class="rv-row"><span class="rv-lbl">' + t('officialLbl') + '</span>' + escapeHtml(cap(it.official[lang])) +
-                 (lang === 'es' ? '<div class="rv-muted">' + escapeHtml(cap(it.official.en)) + '</div>' : '') + '</div>';
+            h += '<div class="rv-row"><span class="rv-lbl">' + t(it.src ? 'officialLbl' : 'meaningLbl') + '</span>' + escapeHtml(cap(it.official[lang])) +
+                 (lang === 'es' ? '<div class="rv-muted">' + escapeHtml(cap(it.official.en)) + '</div>' : '') +
+                 (it.src ? '<div class="rv-muted">' + t('srcLbl') + ': ' + escapeHtml(it.src) + '</div>' : '') + '</div>';
             h += '<div class="rv-row"><span class="rv-lbl">' + t('sayLbl') + '</span><span class="rv-say">' + escapeHtml(it.short.en) + '</span> <button class="btn-speak" onclick="speakShortTerm(' + JSON.stringify(it.term).replace(/"/g, '&quot;') + ')" title="Hear">🔊</button>' +
                  (lang === 'es' ? '<div class="rv-muted">' + escapeHtml(it.short.es) + '</div>' : '') + '</div>';
             if (it.pron) h += '<div class="rv-row"><span class="rv-lbl">' + t('pronLbl') + '</span>' + escapeHtml(it.pron) + '</div>';

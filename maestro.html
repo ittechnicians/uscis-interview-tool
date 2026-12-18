@@ -433,7 +433,7 @@ function n400Card(c){
   if (c.term && (S.step === 2 || S.reveal)) {   // the definition is the answer: hidden in step 1 (listen), shown from step 2
     const d = c.term;
     h += '<div class="defbox"><b>' + esc(d.term) + '</b>' + (d.pron ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') +
-      '<br>Definición oficial: ' + esc(d.official.en) + '<br><span style="color:var(--soft)">' + esc(d.official.es) + '</span>' +
+      '<br>' + (d.src && !/^No official/.test(d.src) ? 'Definición oficial' : 'Significado') + ': ' + esc(d.official.en) + '<br><span style="color:var(--soft)">' + esc(d.official.es) + '</span>' +
       '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #bbf7d0;display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
       '<span><b>Respuesta corta:</b> <span style="font-weight:800;font-size:1.15em">' + esc(d.short.en) + '</span> <span style="color:var(--soft)">· ' + esc(d.short.es) + '</span></span>' +
       '<button class="mini" title="Oír la respuesta corta" data-act="short">🔊</button><button class="mini" title="Despacio" data-act="shortSlow">🐢</button></div></div>';

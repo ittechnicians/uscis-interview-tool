@@ -291,7 +291,7 @@ const T = {
     writeAsk:'Escucha y escribe la oración en inglés', check:'Comprobar', cont:'Continuar',
     right:['¡Correcto!','¡Muy bien!','¡Excelente!','¡Así se hace!','¡Perfecto!'],
     wrong:'Casi… esta es la respuesta', comesBack:'Esta pregunta volverá al final de la ronda.',
-    accepted:'Respuestas aceptadas', sayIt:'Dila en voz alta', officialDef:'Definición oficial', pron:'Se pronuncia',
+    accepted:'Respuestas aceptadas', sayIt:'Dila en voz alta', officialDef:'Definición oficial', meaningDef:'Significado', pron:'Se pronuncia',
     twoNote:'En la entrevista tienes que decir dos.',
     pickAtLeast:n=>'Elige al menos '+n+' respuestas correctas', picked:(a,n)=>a+' de '+n+' elegidas', alsoRight:'También era correcta',
     multiWrong:'Elegiste una que no es correcta. Estas son las respuestas:', multiFew:n=>'Tienes que elegir al menos '+n+'.',
@@ -341,7 +341,7 @@ const T = {
     writeAsk:'Listen and write the sentence in English', check:'Check', cont:'Continue',
     right:['Correct!','Great job!','Excellent!','Way to go!','Perfect!'],
     wrong:'Almost… this is the answer', comesBack:'This question will come back at the end of the round.',
-    accepted:'Accepted answers', sayIt:'Say it out loud', officialDef:'Official definition', pron:'Say it like',
+    accepted:'Accepted answers', sayIt:'Say it out loud', officialDef:'Official definition', meaningDef:'Meaning', pron:'Say it like',
     twoNote:'In the interview you must say two.',
     pickAtLeast:n=>'Pick at least '+n+' correct answers', picked:(a,n)=>a+' of '+n+' picked', alsoRight:'This one was also right',
     multiWrong:'You picked one that is not correct. These are the answers:', multiFew:n=>'You must pick at least '+n+'.',
@@ -967,12 +967,12 @@ function feedbackHtml(){
     const d = it.d;
     body += '<div class="lbl">' + esc(t('theWord')) + '</div><div class="say" lang="en">' + esc(d.term) + '</div>' +
       (d.pron ? '<div><b>' + esc(t('pron')) + ':</b> ' + esc(d.pron) + '</div>' : '') +
-      '<div class="lbl">' + esc(t('officialDef')) + '</div><div lang="en">' + esc(d.official.en) + '</div>' +
+      '<div class="lbl">' + esc(d.src && !/^No official/.test(d.src) ? t('officialDef') : t('meaningDef')) + '</div><div lang="en">' + esc(d.official.en) + '</div>' +
       (lang === 'es' && d.official.es ? '<div>' + esc(d.official.es) + '</div>' : '');
   } else if (it.kind === 'mc') {
     const d = it.d;
     body += '<div class="lbl">' + esc(t('sayIt')) + '</div><div class="say" lang="en">' + esc(d.short.en) + '</div>' +
-      '<div class="lbl">' + esc(t('officialDef')) + '</div><div lang="en">' + esc(d.official.en) + '</div>' +
+      '<div class="lbl">' + esc(d.src && !/^No official/.test(d.src) ? t('officialDef') : t('meaningDef')) + '</div><div lang="en">' + esc(d.official.en) + '</div>' +
       (lang === 'es' && d.official.es ? '<div>' + esc(d.official.es) + '</div>' : '') +
       (d.pron ? '<div><b>' + esc(t('pron')) + ':</b> ' + esc(d.pron) + '</div>' : '');
   } else {

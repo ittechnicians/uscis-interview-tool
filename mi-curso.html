@@ -434,7 +434,7 @@ function n400Html(c, mix){
   else if (V.step === 3) h += answersHtml(c, 'blank', false);
   if (c.term && (V.step === 2 || V.reveal)) {
     const d = c.term;
-    h += '<div class="defbox"><b>' + esc(d.term) + '</b>' + (d.pron ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') + '<br>Definición oficial: ' + esc(d.official.en) + '<br><span style="color:var(--soft)">' + esc(d.official.es) + '</span></div>';
+    h += '<div class="defbox"><b>' + esc(d.term) + '</b>' + (d.pron ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') + '<br>' + (d.src && !/^No official/.test(d.src) ? 'Definición oficial' : 'Significado') + ': ' + esc(d.official.en) + '<br><span style="color:var(--soft)">' + esc(d.official.es) + '</span></div>';
   }
   if (c.def && (V.step <= 2 || V.reveal)) { const d = defLookup(c.def); if (d) h += '<div class="defbox">📖 <b>' + esc(d.term) + '</b>' + (d.pron ? ' (' + esc(d.pron) + ')' : '') + ': ' + esc(d.short.es) + '</div>'; }
   if (c.tip && V.step <= 3) h += '<div class="tip">💡 ' + esc(c.tip) + '</div>';
