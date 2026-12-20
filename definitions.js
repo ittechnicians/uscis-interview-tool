@@ -395,8 +395,8 @@
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
    "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
-   "en": "If you answer Yes to 15.b, you list what happened, for example if you were convicted.",
-   "es": "Si contestas Sí al 15.b, anotas qué pasó, por ejemplo si te declararon culpable."
+   "en": "Related to the question about whether you were ever arrested, cited, detained, or charged, and what happened.",
+   "es": "Tiene que ver con la pregunta de si alguna vez te arrestaron, citaron, detuvieron o acusaron, y qué pasó."
   },
   "tip": {
    "en": "Do not mix them up: arrested = the police took you; charged = you were formally accused; convicted = a court found you guilty.",
@@ -691,7 +691,8 @@
  {
   "term": "smuggling",
   "aliases": [
-   "smuggle"
+   "smuggle",
+   "helped anyone enter"
   ],
   "gmc": true,
   "interview": true,
@@ -713,26 +714,6 @@
    "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks about smuggling drugs, and about helping anyone enter the U.S. illegally.",
    "es": "Pregunta por pasar drogas y por ayudar a alguien a entrar ilegalmente a EE. UU."
-  }
- },
- {
-  "term": "habitual drunkard",
-  "gmc": true,
-  "interview": true,
-  "pron": "ha-BÍ-chu-al DRÓN-kard",
-  "official": {
-   "en": "a person who is regularly or frequently drunk",
-   "es": "una persona que se emborracha habitual o frecuentemente"
-  },
-  "short": {
-   "en": "Someone often drunk.",
-   "es": "Alguien que se emborracha seguido."
-  },
-  "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
-  "where": {
-   "ref": "Law: INA 101(f) (good moral character)",
-   "en": "It is not a question on the current N-400, but the law still says a habitual drunkard cannot show good moral character.",
-   "es": "No es una pregunta del N-400 actual, pero la ley sigue diciendo que un \"habitual drunkard\" no puede demostrar buen carácter moral."
   }
  },
  {
@@ -1425,8 +1406,8 @@
   "src": "18 U.S.C. 3559 (federal law)",
   "where": {
    "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
-   "en": "Used when you list the type of crime.",
-   "es": "Se usa al anotar el tipo de delito."
+   "en": "Related to the question about whether you were ever arrested, cited, detained, or charged.",
+   "es": "Tiene que ver con la pregunta de si alguna vez te arrestaron, citaron, detuvieron o acusaron."
   },
   "tip": {
    "en": "Felony = serious crime (more than 1 year in prison). Misdemeanor = less serious (1 year or less).",
@@ -1453,8 +1434,8 @@
   "src": "18 U.S.C. 3559 (federal law)",
   "where": {
    "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
-   "en": "Used when you list the type of crime.",
-   "es": "Se usa al anotar el tipo de delito."
+   "en": "Related to the question about whether you were ever arrested, cited, detained, or charged.",
+   "es": "Tiene que ver con la pregunta de si alguna vez te arrestaron, citaron, detuvieron o acusaron."
   },
   "tip": {
    "en": "Felony = serious crime (more than 1 year in prison). Misdemeanor = less serious (1 year or less).",
@@ -1517,7 +1498,10 @@
    "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
    "en": "Asks if you have a hereditary title or order of nobility, and if you will give it up.",
    "es": "Pregunta si tienes un título hereditario u orden de nobleza, y si estás dispuesto a renunciar a él."
-  }
+  },
+  "aliases": [
+   "title of nobility"
+  ]
  },
  {
   "term": "order of nobility",
@@ -1642,8 +1626,8 @@
   "src": "No official USCIS definition; plain-language meaning used in N-400 study materials",
   "where": {
    "ref": "Form N-400 — \"Additional Information About You\" (good moral character questions)",
-   "en": "If you answer Yes to 15.b, you list what happened in court.",
-   "es": "Si contestas Sí al 15.b, anotas qué pasó en la corte."
+   "en": "Related to the question about whether you were ever arrested, cited, detained, or charged, and what happened.",
+   "es": "Tiene que ver con la pregunta de si alguna vez te arrestaron, citaron, detuvieron o acusaron, y qué pasó."
   },
   "tip": {
    "en": "Pleading guilty counts as a conviction, even if you did not go to jail. Tell the truth on the form.",
@@ -1702,15 +1686,14 @@
  {
   "term": "trafficking",
   "aliases": [
-   "trafficked",
-   "traffic"
+   "trafficked"
   ],
   "group": "drugs",
   "gmc": true,
   "pron": "TRÁ-fi-king",
   "official": {
-   "en": "making, selling, or moving illegal drugs or people for money",
-   "es": "fabricar, vender o transportar drogas ilegales o personas por dinero"
+   "en": "making, selling, or moving illegal drugs for money",
+   "es": "fabricar, vender o transportar drogas ilegales por dinero"
   },
   "short": {
    "en": "Selling or moving illegal drugs.",
