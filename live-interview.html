@@ -318,6 +318,16 @@
         let offTopicStrikes = 0;
         // Civics answers are graded by our server (tool check_civics_answer), never by the voice model alone.
         let civicsResults = [];          // [{ n, question, answer, correct }] — also sent to the report
+        // Half-duplex mic: while the officer's voice is playing, the microphone is paused, so the officer's own
+        // voice coming out of the speakers (or a TikTok live / people talking in the room) cannot cut the officer
+        // off mid-sentence and make it start over. The mic comes back as soon as the officer's audio stops.
+        let micTracks = [], micTimer = null, micSafety = null;
+        function setMic(on, delay) {
+            clearTimeout(micTimer);
+            micTimer = setTimeout(function () { micTracks.forEach(function (t) { t.enabled = on; }); }, delay || 0);
+            clearTimeout(micSafety);
+            if (!on) micSafety = setTimeout(function () { micTracks.forEach(function (t) { t.enabled = true; }); }, 45000);   // never leave it muted by mistake
+        }
         let responseActive = false;      // a response is being generated: wait before asking for the next one
         let afterResponse = [];          // things to send as soon as the current response finishes
         function whenIdle(fn) { if (responseActive) afterResponse.push(fn); else fn(); }
@@ -574,6 +584,7 @@
                     // Fallback to basic constraints if specific ones fail
                     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 }
+                micTracks = stream.getAudioTracks();
                 stream.getAudioTracks().forEach(function(track) {
                     console.log('Adding audio track:', track.label, 'enabled:', track.enabled, 'readyState:', track.readyState);
                     peerConnection.addTrack(track, stream);
@@ -881,6 +892,9 @@
                     forceWrapUp('SAFETY LIMIT REACHED: This interview has run long. If you have not yet done the WRITING part of the English test, do that now (briefly), then move straight to your closing (step 5) and final question (step 6) — do not ask any more N-400, civics, or vocabulary questions. Remember: speak your closing feedback and the final-question exchange out loud before calling end_interview.');
                 }
             }
+
+            if (type === 'output_audio_buffer.started') setMic(false);
+            if (type === 'output_audio_buffer.stopped' || type === 'output_audio_buffer.cleared') setMic(true, 300);
 
             if (type === 'input_audio_buffer.speech_started') {
                 setUserSpeaking(true);
