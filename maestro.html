@@ -275,7 +275,7 @@ function whereHtml(d, es, cls){
     (txt ? '<br>' + esc(txt) : '') + (w.q ? '<br><i lang="en">“' + esc(w.q) + '”</i>' : '') + '</div>';
 }
 // "Palabras de esta pregunta": the key words of an N-400 question with their definitions (from definitions.js), in a fold-out panel.
-let DEF_KEYS = null; const DEF_OPEN = {};
+let DEF_KEYS = null; const DEF_OPEN = {}; const TERM_HIT = new Map();   // word as it appears in the question
 function defKeys(){
   if (DEF_KEYS) return DEF_KEYS; DEF_KEYS = [];
   (window.DEFINITIONS || []).forEach(d => [d.term].concat(d.aliases || []).forEach(k => String(k).split(' / ').forEach(x => {
@@ -290,7 +290,7 @@ function termsIn(c){
   defKeys().forEach(({ k, d }) => {
     const re = new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es|d|ed)?(?=[^a-z]|$)');
     const m = t.match(re);
-    if (m) { if (!pos.has(d)) pos.set(d, m.index); t = t.replace(re, '$1 # '); }
+    if (m) { if (!pos.has(d)) { pos.set(d, m.index); TERM_HIT.set(d, m[0].replace(/^[^a-z]/, '').trim()); } t = t.replace(re, '$1 # '); }
   });
   return out.concat(Array.from(pos.keys()).filter(d => out.indexOf(d) === -1).sort((x, y) => pos.get(x) - pos.get(y)));   // in the order they appear in the question
 }
@@ -299,10 +299,11 @@ function termsPanel(c){
   const L = termsIn(c); if (!L.length) return '';
   const k = String(c.id || c.q);
   return '<details class="terms"' + (DEF_OPEN[k] ? ' open' : '') + ' data-k="' + esc(k) + '"><summary>📖 Palabras de esta pregunta (' + L.length + ')</summary>' +
-    L.map(d => '<div class="term"><b>' + esc(d.term) + '</b>' + (d.pron ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') +
+    L.map(d => { const hit = TERM_HIT.get(d) || ''; const T = d.term.toLowerCase().replace(/^(the|a|an) /, ''), same = !hit || T.indexOf(hit.replace(/(s|es|d|ed)$/, '')) === 0 || hit.indexOf(T) === 0;
+      return '<div class="term"><b>' + esc(same ? d.term : hit) + '</b>' + (same ? '' : ' <span class="tm-en">(en el vocabulario: ' + esc(d.term) + ')</span>') + (d.pron && same ? ' · se pronuncia <b>' + esc(d.pron) + '</b>' : '') +
       '<div>' + (d.src && !/^No official/.test(d.src) ? 'Definición oficial' : 'Significado') + ': ' + esc(d.official.es) + '<br><span class="tm-en" lang="en">' + esc(d.official.en) + '</span></div>' +
       '<div class="shortline">Respuesta corta: <b lang="en">' + esc(d.short.en) + '</b> <button class="mini" type="button" title="Oír" data-say="' + esc(d.short.en) + '">🔊</button> <span class="tm-en">· ' + esc(d.short.es) + '</span></div>' +
-      whereHtml(d, true) + '</div>').join('') + '</details>';
+      whereHtml(d, true) + '</div>'; }).join('') + '</details>';
 }
 function wireTerms(root){
   root.querySelectorAll('details.terms').forEach(x => x.ontoggle = () => { DEF_OPEN[x.dataset.k] = x.open; });

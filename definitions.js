@@ -548,10 +548,7 @@
  {
   "term": "affiliated",
   "aliases": [
-   "affiliation",
-   "member",
-   "membership",
-   "associated"
+   "affiliation"
   ],
   "gmc": true,
   "interview": true,
@@ -691,8 +688,7 @@
  {
   "term": "smuggling",
   "aliases": [
-   "smuggle",
-   "helped anyone enter"
+   "smuggle"
   ],
   "gmc": true,
   "interview": true,
