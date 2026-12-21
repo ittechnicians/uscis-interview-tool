@@ -772,7 +772,7 @@ async function hasAccess(){
     $('app').innerHTML = '<div class="center"><p>Activando tu curso… un momento ⏳</p></div>';
     for (let i = 0; i < 10 && !(await hasAccess()); i++) await new Promise(r => setTimeout(r, 2000));
   }
-  if (q.get('comprado')) WELCOME = '🎉 ¡Bienvenido al curso a tu ritmo! Ya tienes 60 días de Premium y 10 entrevistas en vivo. Empieza por la Semana 1.';
+  if (q.get('comprado')) WELCOME = '🎉 ¡Bienvenido al curso a tu ritmo! Ya tienes 90 días de Premium y 10 entrevistas en vivo. Empieza por la Semana 1.';
   if (q.get('pase')) WELCOME = '🎉 ¡Listo! Ya estás inscrito en el curso en vivo. Te enviaremos el enlace de Zoom por correo antes de la primera clase.';
   if (q.get('comprado') || q.get('pase')) history.replaceState(null, '', 'mi-curso.html');
   if (!(await hasAccess())) { locked('Esta parte es para los alumnos del curso. Aquí estudias a tu ritmo todo lo del curso: tu N-400 con pronunciación, cívica en bloques de 3, lectura, escritura y simulacros. Puedes comprar el curso a tu ritmo por $59.'); return; }

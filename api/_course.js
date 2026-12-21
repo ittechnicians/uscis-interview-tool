@@ -23,12 +23,12 @@ const COURSE = {
   nightGroup: 'Una noche entre semana, de 7:30 a 9:00 p. m. (hora del centro)'
 };
 
-// "Curso a tu ritmo" (self-paced): one payment, 60 days of Premium, 10 live interviews and the student course (mi-curso.html).
+// "Curso a tu ritmo" (self-paced): one payment, 90 days of Premium, 10 live interviews and the student course (mi-curso.html).
 // Its purchases are saved in course_enrollments with cohort 'self' (they do not use seats of the live groups).
 const SELF = {
   cohort: 'self',
   price: 59,
-  days: 60,
+  days: 90,
   liveInterviews: 10,
   upgradeWindowDays: 14            // they can move to the live course paying the difference within 14 days
 };

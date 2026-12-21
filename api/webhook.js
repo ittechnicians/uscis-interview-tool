@@ -150,7 +150,7 @@ async function activateCourse(userId, s) {
   console.log('Course enrollment', cohort, 'for user', userId, 'premium until', fields.plan_expires_at || 'no expiry', 'credits', fields.live_credits);
 }
 
-// "Curso a tu ritmo": save the purchase (cohort 'self') and add 60 days of Premium + 10 live interviews.
+// "Curso a tu ritmo": save the purchase (cohort 'self') and add 90 days of Premium + 10 live interviews.
 async function activateSelf(userId, s) {
   const { SELF, SUPABASE_URL: SB } = require('./_course.js');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

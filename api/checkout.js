@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ url: d.url });
     }
 
-    // ---- "Curso a tu ritmo" (self-paced, $59): 60 days of Premium + 10 live interviews + mi-curso.html ----
+    // ---- "Curso a tu ritmo" (self-paced, $59): 90 days of Premium + 10 live interviews + mi-curso.html ----
     if (body.plan === 'self') {
       if (!userId) return res.status(400).json({ error: 'Necesitas una cuenta para comprar el curso.' });
       const selfPrice = process.env.STRIPE_PRICE_ID_SELF;

@@ -201,7 +201,7 @@
         <div class="bf-box" data-bf hidden><div><h4>💻 Cyber Monday: 15% en todos los planes, solo hoy</h4><p>Premium, Professional, recargas y los dos cursos. Usa el código al pagar. Vence hoy a las 12:00 de la medianoche.</p></div><button class="bf-code" data-bf-copy title="Copiar">BLACKFRIDAY15</button></div>
         <div id="installCard" hidden></div>
         <a class="course-banner" id="courseBanner" href="curso.html#selfBox" hidden>
-            <div class="cb-main"><span class="cb-ic">📱</span><div><p class="cb-tag" id="cbTag">NUEVO · CURSO A TU RITMO · $59</p><h3 id="cbTitle">Tu entrevista dividida en 4 partes, para practicar mejor</h3><p id="cbSub">Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. Estudia cada parte en tu celular, a tu ritmo. 60 días de Premium y 10 entrevistas en vivo incluidas.</p></div></div>
+            <div class="cb-main"><span class="cb-ic">📱</span><div><p class="cb-tag" id="cbTag">NUEVO · CURSO A TU RITMO · $59</p><h3 id="cbTitle">Tu entrevista dividida en 4 partes, para practicar mejor</h3><p id="cbSub">Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. Estudia cada parte en tu celular, a tu ritmo. 90 días de Premium y 10 entrevistas en vivo incluidas.</p></div></div>
             <span class="cb-btn" id="cbBtn">Empieza hoy por $59 →</span>
         </a>
 
@@ -673,7 +673,7 @@ async function showOffer(card){
     card.classList.add('offer');
     card.querySelector('.cb-ic').textContent = '🎁';
     $('cbTitle').textContent = 'Solo para ti: el Curso a tu ritmo a $' + o.price + ' (antes $' + o.regularPrice + ')';
-    $('cbSub').textContent = 'Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. 60 días de Premium y 10 entrevistas en vivo. El descuento se aplica solo al pagar.';
+    $('cbSub').textContent = 'Cívica, Definiciones, Escritura y Entrevista con oficiales de IA. 90 días de Premium y 10 entrevistas en vivo. El descuento se aplica solo al pagar.';
     $('cbBtn').textContent = 'Empieza hoy por $' + o.price + ' →';
     const tick = () => {
       const left = end - Date.now();
