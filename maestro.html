@@ -575,6 +575,8 @@ function newSim(num){
   if (window.OfficerVoice) { sim.voice = OfficerVoice.get() === 'mix' ? null : OfficerVoice.forSim(num); OfficerVoice.force(sim.voice); audioCache.clear(); }
   saveProgress();
 }
+// The simulacro's civics questions come from the chosen test (100 or 128) and state: rebuild it when either changes.
+function rebuildSim(){ if (!sim) return; const keep = S.idx; newSim(sim.num); if (S.sec === 'simulacro') { S.idx = Math.min(keep, sim.items.length - 1); S.reveal = false; } }
 function goSim(num){ newSim(num); S.idx = 0; S.reveal = false; S.askFor = null; render(); }
 function simView(){
   if (!sim) newSim();
@@ -717,8 +719,8 @@ $('cleanBtn').onclick = toggleClean;
 $('helpBtn').onclick = () => toggleHelp(true);
 $('nextBtn').onclick = next;
 $('prevBtn').onclick = prev;
-$('test').onchange = async () => { S.test = $('test').value; civRevealed = {}; trivia = null; await loadCivics(); if (S.sec === 'civica') S.idx = Math.min(P.civ[S.test] || 0, Math.max(civBlocks().length - 1, 0)); renderSide(); render(); saveProgress(); };
-$('state').onchange = async () => { S.state = $('state').value; await loadCivics(); render(); saveProgress(); };
+$('test').onchange = async () => { S.test = $('test').value; civRevealed = {}; trivia = null; await loadCivics(); rebuildSim(); if (S.sec === 'civica') S.idx = Math.min(P.civ[S.test] || 0, Math.max(civBlocks().length - 1, 0)); renderSide(); render(); saveProgress(); };
+$('state').onchange = async () => { S.state = $('state').value; await loadCivics(); rebuildSim(); render(); saveProgress(); };
 // Officer voice for the recordings (voices.js): the teacher can switch voices in class.
 if (window.OfficerVoice) { $('voiceSel').value = OfficerVoice.get(); $('voiceSel').onchange = () => { OfficerVoice.set($('voiceSel').value); OfficerVoice.force(null); if (sim) sim.voice = null; audioCache.clear(); render(); }; }
 $('group').onchange = async () => {
